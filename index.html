@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="MYDAY personal routine and habit tracker. Build your best self, one day at a time.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MYDAY — Personal Performance</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#18233a;--line:#26334d;--text:#edf2ff;--muted:#91a0bb;--green:#42d392;--blue:#75a7ff;--amber:#ffca70;--red:#ff7c88}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2b4c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#42d392,#4d91ff);display:grid;place-items:center;color:#071322;font-weight:900;font-size:20px}.brand h1{font-size:19px;margin:0;letter-spacing:.08em}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:13px;text-align:right}
+h2{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px;font-size:13px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{background:linear-gradient(145deg,rgba(24,35,58,.96),rgba(17,26,44,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 30px #0002}.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:220px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.score{font-size:48px;font-weight:800;letter-spacing:-2px;margin:8px 0 0}.score small{font-size:17px;color:var(--muted);font-weight:500;letter-spacing:0}.muted{color:var(--muted)}.ring{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--pct,0%),#2b3851 0);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:11px;background:#141e32;border-radius:50%}.ring div{position:relative;text-align:center}.ring strong{font-size:27px;display:block}.ring span{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{background:#0d1628;border:1px solid #25334d;border-radius:14px;padding:13px}.stat strong{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h3{margin:0;font-size:16px}.pill{border:1px solid var(--line);background:#0d1628;color:var(--muted);padding:6px 10px;border-radius:99px;font-size:11px}
+.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;background:#0e1729;border:1px solid #25334d;border-radius:13px;padding:12px}.task.done{opacity:.68}.check{width:23px;height:23px;border:1.5px solid #60718e;border-radius:7px;background:transparent;color:#061321;cursor:pointer;flex-shrink:0}.task.done .check{background:var(--green);border-color:var(--green)}.task-info{flex:1;min-width:0}.task-info strong{display:block;font-size:13px}.task-info span{font-size:11px;color:var(--muted)}.points{font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}
+.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--green);color:#071a17;font-weight:800;cursor:pointer;font-size:12px}.btn.secondary{background:#243451;color:var(--text);border:1px solid #354663}.btn:active{transform:scale(.98)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.barrow{display:grid;grid-template-columns:90px 1fr 35px;gap:9px;align-items:center;margin:13px 0;font-size:12px}.bar{height:8px;border-radius:20px;background:#29364e;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#42d392,#75a7ff);border-radius:20px}.journal{width:100%;min-height:94px;background:#0d1628;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit;resize:vertical}.journal:focus,input:focus{outline:1px solid var(--blue)}.saved{font-size:11px;color:var(--green);min-height:18px;margin-top:6px}
+.addrow{display:flex;gap:8px;margin-top:12px}.addrow input{min-width:0;flex:1;background:#0d1628;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.addrow input[type=number]{max-width:82px}
+footer{text-align:center;color:#687894;font-size:11px;margin-top:25px}
+@media(max-width:760px){.wrap{padding:18px 14px 40px}.grid,.lower{grid-template-columns:1fr}.hero{min-height:190px}.ring{width:120px;height:120px}.score{font-size:42px}.stats{gap:7px}.stat{padding:10px}.top{align-items:flex-start}}
+@media(max-width:390px){.hero{align-items:flex-start;flex-direction:column}.ring{width:105px;height:105px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">M</div><div><h1>MYDAY</h1><p>Build your best self, one day at a time.</p></div></div>
+    <div class="date" id="today"></div>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <div class="hero">
+        <div><div class="eyebrow">Today's performance</div><div class="score"><span id="score">0</span><small> / 100</small></div><p class="muted" id="feedback">Start small. Build consistency.</p></div>
+        <div class="ring" id="ring"><div><strong id="percent">0%</strong><span>DAILY SCORE</span></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="completed">0/0</strong><span>Tasks completed</span></div>
+        <div class="stat"><strong id="xp">0 XP</strong><span>XP earned today</span></div>
+        <div class="stat"><strong id="streak">0 days</strong><span>Current streak*</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-head"><h3>Daily focus</h3><span class="pill">Your priorities</span></div>
+      <p class="muted" style="font-size:13px;margin-top:0">A balanced day is built from small actions. Tick each activity when you finish it.</p>
+      <div class="barrow"><span>Health</span><div class="bar"><i id="healthbar" style="width:0%"></i></div><b id="healthval">0%</b></div>
+      <div class="barrow"><span>Learning</span><div class="bar"><i id="learnbar" style="width:0%"></i></div><b id="learnval">0%</b></div>
+      <div class="barrow"><span>Personal</span><div class="bar"><i id="personalbar" style="width:0%"></i></div><b id="personalval">0%</b></div>
+      <p class="muted" style="font-size:10px;margin:18px 0 0">*Streak is a demo counter for completed days; connect a calendar/history service for full streak tracking.</p>
+    </section>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <div class="section-head"><div><h3>Today's routine</h3><p class="sub" style="margin:3px 0 0">Complete tasks to earn points and XP.</p></div><span class="pill" id="taskcount">0 tasks</span></div>
+    <div class="task-list" id="tasks"></div>
+    <div class="addrow"><input id="newtask" placeholder="Add a new routine (e.g. Read 20 minutes)"><input id="newpoints" type="number" min="1" max="50" value="10" aria-label="Points"><button class="btn" onclick="addTask()">+ Add</button></div>
+  </section>
+  <div class="lower">
+    <section class="card">
+      <div class="section-head"><h3>Daily reflection</h3><span class="pill">Journal</span></div>
+      <p class="muted" style="font-size:12px;margin-top:0">What went well? What can you improve tomorrow?</p>
+      <textarea class="journal" id="journal" placeholder="Write a few lines about your day..."></textarea>
+      <div class="saved" id="saved"></div>
+      <button class="btn secondary" onclick="saveJournal()">Save reflection</button>
+    </section>
+    <section class="card">
+      <div class="section-head"><h3>Score guide</h3><span class="pill">Out of 100</span></div>
+      <div class="barrow"><span>Excellent</span><div class="bar"><i style="width:100%"></i></div><b>90+</b></div>
+      <div class="barrow"><span>Very good</span><div class="bar"><i style="width:80%"></i></div><b>75+</b></div>
+      <div class="barrow"><span>Good</span><div class="bar"><i style="width:65%"></i></div><b>60+</b></div>
+      <div class="barrow"><span>Improve</span><div class="bar"><i style="width:40%"></i></div><b>40+</b></div>
+      <p class="muted" style="font-size:11px;margin:16px 0 0">Score = points earned ÷ total available points × 100. Keep your goals realistic and adjust point values to match their importance.</p>
+    </section>
+  </div>
+  <footer>MYDAY prototype · Your routine data is saved in this browser on this device.</footer>
+</div>
+<script>
+const todayKey = new Date().toISOString().slice(0,10);
+document.getElementById('today').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+const defaults=[
+ {id:1,name:'Morning prayer / mindful start',cat:'Personal',points:10,done:false},
+ {id:2,name:'Exercise or 20-minute walk',cat:'Health',points:15,done:false},
+ {id:3,name:'Read for 20 minutes',cat:'Learning',points:10,done:false},
+ {id:4,name:'Complete office priority task',cat:'Personal',points:20,done:false},
+ {id:5,name:'Learning / coding practice',cat:'Learning',points:20,done:false},
+ {id:6,name:'Drink enough water',cat:'Health',points:10,done:false},
+ {id:7,name:'Evening reflection',cat:'Personal',points:10,done:false},
+ {id:8,name:'Plan tomorrow',cat:'Personal',points:5,done:false}
+];
+let state;
+try{state=JSON.parse(localStorage.getItem('myday-'+todayKey))||{tasks:defaults,journal:''}}catch(e){state={tasks:defaults,journal:''}}
+if(!state.tasks)state.tasks=defaults;
+document.getElementById('journal').value=state.journal||'';
+function persist(){localStorage.setItem('myday-'+todayKey,JSON.stringify(state))}
+function render(){
+ const list=document.getElementById('tasks');list.innerHTML='';
+ state.tasks.forEach(t=>{
+  const el=document.createElement('div');el.className='task'+(t.done?' done':'');
+  const btn=document.createElement('button');btn.className='check';btn.textContent=t.done?'✓':'';btn.setAttribute('aria-label','Toggle '+t.name);btn.onclick=()=>{t.done=!t.done;persist();render()};
+  const info=document.createElement('div');info.className='task-info';
+  const name=document.createElement('strong');name.textContent=t.name;
+  const meta=document.createElement('span');meta.textContent=t.cat+' · '+t.points+' points';
+  info.append(name,meta);
+  const pts=document.createElement('div');pts.className='points';pts.textContent=(t.done?'+':'')+t.points+' XP';
+  el.append(btn,info,pts);list.append(el);
+ });
+ const total=state.tasks.reduce((s,t)=>s+t.points,0),earned=state.tasks.filter(t=>t.done).reduce((s,t)=>s+t.points,0);
+ const score=total?Math.round(earned/total*100):0;
+ document.getElementById('score').textContent=score;document.getElementById('percent').textContent=score+'%';
+ document.getElementById('ring').style.setProperty('--pct',score+'%');
+ document.getElementById('completed').textContent=state.tasks.filter(t=>t.done).length+'/'+state.tasks.length;
+ document.getElementById('xp').textContent=earned+' XP';document.getElementById('taskcount').textContent=state.tasks.length+' tasks';
+ document.getElementById('feedback').textContent=score>=90?'Excellent work. Keep the rhythm going!':score>=75?'Very good progress. You are building consistency.':score>=60?'Good effort. One more task can move you forward.':score>0?'Every completed task counts. Keep going.':'Start with one small task today.';
+ const streak=Number(localStorage.getItem('myday-streak')||0);document.getElementById('streak').textContent=streak+' days';
+ ['Health','Learning','Personal'].forEach(cat=>{
+  const ts=state.tasks.filter(t=>t.cat===cat),max=ts.reduce((s,t)=>s+t.points,0),got=ts.filter(t=>t.done).reduce((s,t)=>s+t.points,0),p=max?Math.round(got/max*100):0;
+  const id=cat==='Health'?'health':cat==='Learning'?'learn':'personal';
+  document.getElementById(id+'bar').style.width=p+'%';document.getElementById(id+'val').textContent=p+'%';
+ });
+}
+function addTask(){
+ const input=document.getElementById('newtask'),points=document.getElementById('newpoints');
+ const name=input.value.trim(),value=Math.max(1,Math.min(50,Number(points.value)||10));if(!name){input.focus();return}
+ state.tasks.push({id:Date.now(),name,cat:'Personal',points:value,done:false});input.value='';persist();render();
+}
+function saveJournal(){state.journal=document.getElementById('journal').value;persist();document.getElementById('saved').textContent='Saved on this device ✓';}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
