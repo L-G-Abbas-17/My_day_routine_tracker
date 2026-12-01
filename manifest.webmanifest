@@ -1,0 +1,11 @@
+{
+  "name": "MYDAY - Personal Routine Tracker",
+  "short_name": "MYDAY",
+  "description": "Build your best self, one day at a time.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": []
+}
