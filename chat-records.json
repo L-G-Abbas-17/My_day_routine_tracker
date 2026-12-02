@@ -1,4 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "records": []
+  "records": [
+    {
+      "id": "rec_20261202_hosur_visit_001",
+      "date": "2026-12-02",
+      "timeOfDay": "afternoon",
+      "category": "Travel",
+      "title": "Visited Hosur",
+      "description": "Innaiku mathiyam Hosur-ku ponen.",
+      "tags": [
+        "Hosur",
+        "Travel",
+        "Personal"
+      ],
+      "source": "ChatGPT",
+      "createdAt": "2026-12-02T22:49:00+05:30"
+    }
+  ]
 }
