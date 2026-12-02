@@ -1,18 +1,11 @@
 {
-  "name": "MYDAY - Personal Routine Tracker",
+  "name": "MYDAY - Your Personal Life",
   "short_name": "MYDAY",
-  "description": "Build your best self, one day at a time.",
+  "description": "Your daily performance, activities, selfies and life history.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
