@@ -9,6 +9,7 @@ type ActivityCard = { id:string; title:string; createdAt:string; system?:boolean
 type ActivityEntry = { id:string; cardId:string; title:string; note?:string; createdAt:string };
 type Selfie = { id:string; title:string; note:string; createdAt:string; imageUri:string };
 type Data = { version:2; tasks:Task[]; cards:ActivityCard[]; entries:ActivityEntry[]; selfies:Selfie[] };
+type HistoryItem = { id:string; at:string; title:string; detail:string; kind:string; imageUri?:string };
 const DEFAULT_CARDS:ActivityCard[] = [
   {id:"daily-task",title:"Daily Task",createdAt:new Date(0).toISOString(),system:true},
   {id:"selfie-pick",title:"Selfie Pick",createdAt:new Date(0).toISOString(),system:true}
@@ -45,11 +46,10 @@ export default function App(){
     const found=files.find((u:string)=>decodeURIComponent(u).endsWith("/"+DATA_FILE));
     return found||await FileSystem.StorageAccessFramework.createFileAsync(dir,DATA_FILE,"application/json");
   }
-  async function persist(next:Data){
-    setData(next);
-    if(!folder)return;
-    try{const uri=await findDataFile(folder);await FileSystem.writeAsStringAsync(uri,JSON.stringify(next,null,2));}
-    catch{Alert.alert("Save failed","MYDAY couldn't save to this folder. Please reconnect it from the menu.");}
+  async function persist(next:Data):Promise<boolean>{
+    if(!folder){Alert.alert("Connect folder first","Open Menu and connect your MYDAY folder. All records are saved in that folder.");return false;}
+    try{const uri=await findDataFile(folder);await FileSystem.writeAsStringAsync(uri,JSON.stringify(next,null,2));setData(next);return true;}
+    catch{Alert.alert("Save failed","MYDAY couldn't save to this folder. Please reconnect it from the menu.");return false;}
   }
   async function connectFolder(){
     try{
@@ -69,8 +69,7 @@ export default function App(){
   }
   async function addTask(){
     if(!taskText.trim())return;
-    await persist({...data,tasks:[{id:id(),title:taskText.trim(),createdAt:stamp(),completed:false},...data.tasks]});
-    setTaskText("");
+    if(await persist({...data,tasks:[{id:id(),title:taskText.trim(),createdAt:stamp(),completed:false},...data.tasks]}))setTaskText("");
   }
   async function toggleTask(task:Task){
     const now=stamp();
@@ -79,11 +78,11 @@ export default function App(){
   async function addCard(){
     if(!newCardText.trim())return;
     const card={id:id(),title:newCardText.trim(),createdAt:stamp()};
-    await persist({...data,cards:[...data.cards,card]});setNewCardText("");
+    if(await persist({...data,cards:[...data.cards,card]}))setNewCardText("");
   }
   async function logCard(card:ActivityCard){
     const note=noteByCard[card.id]?.trim()||"";
-    await persist({...data,entries:[{id:id(),cardId:card.id,title:card.title,note,createdAt:stamp()},...data.entries]});
+    if(!await persist({...data,entries:[{id:id(),cardId:card.id,title:card.title,note,createdAt:stamp()},...data.entries]}))return;
     setNoteByCard(v=>({...v,[card.id]:""}));
     Alert.alert("Activity saved",card.title+" added to your history.");
   }
@@ -100,7 +99,7 @@ export default function App(){
       const photoUri=await FileSystem.StorageAccessFramework.createFileAsync(folder,fileName,"image/jpeg");
       await FileSystem.writeAsStringAsync(photoUri,base64,{encoding:FileSystem.EncodingType.Base64});
       const selfie:Selfie={id:id(),title:selfieTitle.trim()||"My selfie",note:selfieNote.trim(),createdAt:stamp(),imageUri:photoUri};
-      await persist({...data,selfies:[selfie,...data.selfies]});
+      if(!await persist({...data,selfies:[selfie,...data.selfies]}))return;
       setSelfieTitle("");setSelfieNote("");
       Alert.alert("Selfie saved","Photo and notes saved in your connected folder.");
     }catch{Alert.alert("Couldn't save selfie","Please try again or reconnect your folder.");}
@@ -109,7 +108,7 @@ export default function App(){
   const todayTasks=data.tasks.filter(t=>new Date(t.createdAt).toDateString()===todayKey());
   const completedToday=todayTasks.filter(t=>t.completed).length;
   const score=todayTasks.length?Math.round(completedToday/todayTasks.length*100):0;
-  const history=useMemo(()=>[
+  const history=useMemo<HistoryItem[]>(()=>[
     ...data.tasks.map(t=>({id:"task-"+t.id,at:t.completedAt||t.createdAt,title:t.title,detail:t.completed?"Task completed":"Task added",kind:"Task"})),
     ...data.entries.map(e=>({id:"entry-"+e.id,at:e.createdAt,title:e.title,detail:e.note||"Activity recorded",kind:"Activity"})),
     ...data.selfies.map(m=>({id:"selfie-"+m.id,at:m.createdAt,title:m.title,detail:m.note||"Selfie saved",kind:"Selfie",imageUri:m.imageUri}))
