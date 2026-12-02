@@ -1,131 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="MYDAY personal routine and habit tracker. Build your best self, one day at a time.">
-<link rel="manifest" href="manifest.webmanifest">
-<title>MYDAY — Personal Performance</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><meta name="description" content="MYDAY — your personal life journal and daily performance tracker">
+<link rel="manifest" href="./manifest.webmanifest"><title>MYDAY — Your Personal Life</title>
 <style>
-:root{--bg:#0b1020;--panel:#131b2e;--panel2:#18233a;--line:#26334d;--text:#edf2ff;--muted:#91a0bb;--green:#42d392;--blue:#75a7ff;--amber:#ffca70;--red:#ff7c88}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2b4c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#42d392,#4d91ff);display:grid;place-items:center;color:#071322;font-weight:900;font-size:20px}.brand h1{font-size:19px;margin:0;letter-spacing:.08em}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:13px;text-align:right}
-h2{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px;font-size:13px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{background:linear-gradient(145deg,rgba(24,35,58,.96),rgba(17,26,44,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 30px #0002}.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:220px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.score{font-size:48px;font-weight:800;letter-spacing:-2px;margin:8px 0 0}.score small{font-size:17px;color:var(--muted);font-weight:500;letter-spacing:0}.muted{color:var(--muted)}.ring{width:142px;height:142px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--pct,0%),#2b3851 0);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:11px;background:#141e32;border-radius:50%}.ring div{position:relative;text-align:center}.ring strong{font-size:27px;display:block}.ring span{font-size:11px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{background:#0d1628;border:1px solid #25334d;border-radius:14px;padding:13px}.stat strong{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h3{margin:0;font-size:16px}.pill{border:1px solid var(--line);background:#0d1628;color:var(--muted);padding:6px 10px;border-radius:99px;font-size:11px}
-.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;background:#0e1729;border:1px solid #25334d;border-radius:13px;padding:12px}.task.done{opacity:.68}.check{width:23px;height:23px;border:1.5px solid #60718e;border-radius:7px;background:transparent;color:#061321;cursor:pointer;flex-shrink:0}.task.done .check{background:var(--green);border-color:var(--green)}.task-info{flex:1;min-width:0}.task-info strong{display:block;font-size:13px}.task-info span{font-size:11px;color:var(--muted)}.points{font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}
-.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--green);color:#071a17;font-weight:800;cursor:pointer;font-size:12px}.btn.secondary{background:#243451;color:var(--text);border:1px solid #354663}.btn:active{transform:scale(.98)}
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.barrow{display:grid;grid-template-columns:90px 1fr 35px;gap:9px;align-items:center;margin:13px 0;font-size:12px}.bar{height:8px;border-radius:20px;background:#29364e;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#42d392,#75a7ff);border-radius:20px}.journal{width:100%;min-height:94px;background:#0d1628;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit;resize:vertical}.journal:focus,input:focus{outline:1px solid var(--blue)}.saved{font-size:11px;color:var(--green);min-height:18px;margin-top:6px}
-.addrow{display:flex;gap:8px;margin-top:12px}.addrow input{min-width:0;flex:1;background:#0d1628;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.addrow input[type=number]{max-width:82px}
-footer{text-align:center;color:#687894;font-size:11px;margin-top:25px}
-@media(max-width:760px){.wrap{padding:18px 14px 40px}.grid,.lower{grid-template-columns:1fr}.hero{min-height:190px}.ring{width:120px;height:120px}.score{font-size:42px}.stats{gap:7px}.stat{padding:10px}.top{align-items:flex-start}}
-@media(max-width:390px){.hero{align-items:flex-start;flex-direction:column}.ring{width:105px;height:105px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">M</div><div><h1>MYDAY</h1><p>Build your best self, one day at a time.</p></div></div>
-    <div class="date" id="today"></div>
-  </header>
-  <div class="grid">
-    <section class="card">
-      <div class="hero">
-        <div><div class="eyebrow">Today's performance</div><div class="score"><span id="score">0</span><small> / 100</small></div><p class="muted" id="feedback">Start small. Build consistency.</p></div>
-        <div class="ring" id="ring"><div><strong id="percent">0%</strong><span>DAILY SCORE</span></div></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong id="completed">0/0</strong><span>Tasks completed</span></div>
-        <div class="stat"><strong id="xp">0 XP</strong><span>XP earned today</span></div>
-        <div class="stat"><strong id="streak">0 days</strong><span>Current streak*</span></div>
-      </div>
-    </section>
-    <section class="card">
-      <div class="section-head"><h3>Daily focus</h3><span class="pill">Your priorities</span></div>
-      <p class="muted" style="font-size:13px;margin-top:0">A balanced day is built from small actions. Tick each activity when you finish it.</p>
-      <div class="barrow"><span>Health</span><div class="bar"><i id="healthbar" style="width:0%"></i></div><b id="healthval">0%</b></div>
-      <div class="barrow"><span>Learning</span><div class="bar"><i id="learnbar" style="width:0%"></i></div><b id="learnval">0%</b></div>
-      <div class="barrow"><span>Personal</span><div class="bar"><i id="personalbar" style="width:0%"></i></div><b id="personalval">0%</b></div>
-      <p class="muted" style="font-size:10px;margin:18px 0 0">*Streak is a demo counter for completed days; connect a calendar/history service for full streak tracking.</p>
-    </section>
-  </div>
-  <section class="card" style="margin-top:16px">
-    <div class="section-head"><div><h3>Today's routine</h3><p class="sub" style="margin:3px 0 0">Complete tasks to earn points and XP.</p></div><span class="pill" id="taskcount">0 tasks</span></div>
-    <div class="task-list" id="tasks"></div>
-    <div class="addrow"><input id="newtask" placeholder="Add a new routine (e.g. Read 20 minutes)"><input id="newpoints" type="number" min="1" max="50" value="10" aria-label="Points"><button class="btn" onclick="addTask()">+ Add</button></div>
-  </section>
-  <div class="lower">
-    <section class="card">
-      <div class="section-head"><h3>Daily reflection</h3><span class="pill">Journal</span></div>
-      <p class="muted" style="font-size:12px;margin-top:0">What went well? What can you improve tomorrow?</p>
-      <textarea class="journal" id="journal" placeholder="Write a few lines about your day..."></textarea>
-      <div class="saved" id="saved"></div>
-      <button class="btn secondary" onclick="saveJournal()">Save reflection</button>
-    </section>
-    <section class="card">
-      <div class="section-head"><h3>Score guide</h3><span class="pill">Out of 100</span></div>
-      <div class="barrow"><span>Excellent</span><div class="bar"><i style="width:100%"></i></div><b>90+</b></div>
-      <div class="barrow"><span>Very good</span><div class="bar"><i style="width:80%"></i></div><b>75+</b></div>
-      <div class="barrow"><span>Good</span><div class="bar"><i style="width:65%"></i></div><b>60+</b></div>
-      <div class="barrow"><span>Improve</span><div class="bar"><i style="width:40%"></i></div><b>40+</b></div>
-      <p class="muted" style="font-size:11px;margin:16px 0 0">Score = points earned ÷ total available points × 100. Keep your goals realistic and adjust point values to match their importance.</p>
-    </section>
-  </div>
-  <footer>MYDAY prototype · Your routine data is saved in this browser on this device.</footer>
-</div>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151f33;--panel2:#1b2942;--line:#2b3a55;--text:#edf3ff;--muted:#9aa9c2;--green:#43d49a;--blue:#80aaff;--red:#ff8993}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1d3458 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(86px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:19px 4px 16px}.brand{font-size:24px;font-weight:950;letter-spacing:3px}.tagline,.muted{color:var(--muted);font-size:12px}.menu{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;font-weight:750}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#101a2c;border:1px solid var(--line);padding:5px;border-radius:14px;position:sticky;top:0;z-index:4}.tab{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:11px 5px;font-weight:800}.tab.active{background:#1d3c38;color:var(--green)}
+main{padding-top:15px}.view{display:none}.view.active{display:block}.card{background:linear-gradient(145deg,#18243a,#131d30);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:900}.scoreline{display:flex;align-items:end;justify-content:space-between;gap:10px}.score{font-size:54px;line-height:1.15;font-weight:900}.score small{font-size:16px;color:var(--muted);font-weight:500}.track{height:9px;border-radius:20px;background:#2b3a55;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:20px;transition:width .2s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#0e182a;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.stat strong{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted)}h2{font-size:20px;margin:5px 0}h3{font-size:16px;margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{width:100%;background:#0c1628;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none;margin:7px 0}.field:focus{border-color:var(--blue)}textarea.field{min-height:84px;resize:vertical}.btn{border:0;background:var(--green);color:#082016;border-radius:11px;padding:12px 14px;font-weight:850;width:100%;margin-top:7px}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.small{width:auto;padding:8px 11px;font-size:12px;margin:0}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.check{width:25px;height:25px;flex-shrink:0;border:1px solid #62738e;border-radius:8px;background:transparent;color:#092016;font-weight:900}.check.done{background:var(--green);border-color:var(--green)}.taskname{flex:1;min-width:0}.taskname.done{text-decoration:line-through;color:var(--muted)}.taskmeta{font-size:10px;color:var(--muted)}.activity-title{font-weight:850;font-size:16px}.badge{font-size:9px;color:var(--green);background:#164b3b;padding:5px 8px;border-radius:20px;letter-spacing:1px}.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.entry-title{font-weight:800}.entry-photo{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-top:9px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:flex-start;justify-content:center;padding:60px 14px 20px;overflow:auto}.modal.open{display:flex}.sheet{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}.sheet video{width:100%;border-radius:12px;background:#05080f;max-height:55vh}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.status{font-size:11px;color:var(--green);margin-top:8px;min-height:17px}.footer{text-align:center;color:#71819d;font-size:10px;padding:16px 0}.photoThumb{width:68px;height:68px;border-radius:10px;object-fit:cover}.historyHead{font-size:11px;color:var(--muted);margin:14px 2px 8px}
+@media(min-width:650px){.app{padding-left:22px;padding-right:22px}.card{padding:20px}}
+</style></head>
+<body><div class="app">
+<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><button class="menu" id="menuBtn">☰ Menu</button></header>
+<nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button></nav>
+<main>
+<section class="view active" id="home">
+<div class="card"><div class="eyebrow">TODAY'S PERFORMANCE</div><div class="scoreline"><div><div class="score"><span id="score">0</span><small> / 100</small></div><div class="muted" id="scoreText">Start your day with one small task.</div></div><div style="font-size:32px">🎯</div></div><div class="track"><div class="fill" id="scoreFill"></div></div><div class="stats"><div class="stat"><strong id="taskStat">0/0</strong><span>Tasks done</span></div><div class="stat"><strong id="activityStat">0</strong><span>Activities</span></div><div class="stat"><strong id="selfieStat">0</strong><span>Selfies</span></div></div></div>
+<div class="card"><div class="row"><h3>Today's progress</h3><span class="badge" id="todayLabel"></span></div><div id="homeTasks" class="empty">Daily tasks inga show aagum.</div></div>
+<div class="card"><h3>Recent moments</h3><div id="recent" class="empty">Un latest activity inga varum.</div></div>
+</section>
+<section class="view" id="activity">
+<div class="row" style="margin:4px 2px 12px"><h2>Your activity cards</h2><span class="muted">Add & track</span></div>
+<div class="card"><div class="row"><div class="activity-title">☑ Daily Task</div><span class="badge">DEFAULT</span></div><input id="taskInput" class="field" placeholder="Add a task for today..." maxlength="120"><button class="btn" id="addTask">＋ Add task</button><div id="taskList" style="margin-top:12px"></div></div>
+<div class="card"><div class="row"><div class="activity-title">📸 Selfie Pick</div><span class="badge">DEFAULT</span></div><input id="selfieTitle" class="field" placeholder="Selfie title (optional)" maxlength="100"><textarea id="selfieNote" class="field" placeholder="Write notes about this moment..."></textarea><button class="btn" id="cameraBtn">📸 Open camera & take selfie</button><div class="note">Camera permission browser-la ketkum. Selfie + notes connected folder-la save aagum.</div></div>
+<div id="customCards"></div>
+<div class="card"><h3>＋ Add new activity card</h3><input id="newCard" class="field" placeholder="e.g. Gym, Reading, Coding..." maxlength="60"><button class="btn" id="createCard">Create activity card</button></div>
+</section>
+<section class="view" id="history">
+<div class="row" style="margin:4px 2px 12px"><h2>Your history</h2><span class="muted" id="historyCount">0 records</span></div><div id="historyList"></div>
+</section>
+</main><div class="footer" id="storageStatus">Connect a folder from Menu to start saving your MYDAY data.</div></div>
+<div class="modal" id="menuModal"><div class="sheet"><div class="row"><h3>MYDAY Menu</h3><button class="btn secondary small" data-close="menuModal">Close</button></div><div class="card" style="margin-top:14px"><div class="eyebrow">DATA STORAGE</div><p id="folderStatus" class="muted">No folder connected yet.</p><button class="btn" id="connectFolder">📁 Connect folder</button><div class="note">Tasks, activity logs, selfies and notes ellam selected folder-la save aagum. Folder permission browser support-ai depend pannum.</div></div><button class="btn secondary" id="refreshFolder">Reconnect saved folder</button></div></div>
+<div class="modal" id="cameraModal"><div class="sheet"><div class="row"><h3>Take a selfie</h3><button class="btn secondary small" data-close="cameraModal">Close</button></div><video id="cameraVideo" autoplay playsinline muted></video><canvas id="cameraCanvas" hidden></canvas><button class="btn" id="captureBtn">Capture selfie</button><div class="note">Front camera use panna try pannum. Camera permission allow pannu.</div></div></div>
 <script>
-const todayKey = new Date().toISOString().slice(0,10);
-document.getElementById('today').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
-const defaults=[
- {id:1,name:'Morning prayer / mindful start',cat:'Personal',points:10,done:false},
- {id:2,name:'Exercise or 20-minute walk',cat:'Health',points:15,done:false},
- {id:3,name:'Read for 20 minutes',cat:'Learning',points:10,done:false},
- {id:4,name:'Complete office priority task',cat:'Personal',points:20,done:false},
- {id:5,name:'Learning / coding practice',cat:'Learning',points:20,done:false},
- {id:6,name:'Drink enough water',cat:'Health',points:10,done:false},
- {id:7,name:'Evening reflection',cat:'Personal',points:10,done:false},
- {id:8,name:'Plan tomorrow',cat:'Personal',points:5,done:false}
-];
-let state;
-try{state=JSON.parse(localStorage.getItem('myday-'+todayKey))||{tasks:defaults,journal:''}}catch(e){state={tasks:defaults,journal:''}}
-if(!state.tasks)state.tasks=defaults;
-document.getElementById('journal').value=state.journal||'';
-function persist(){localStorage.setItem('myday-'+todayKey,JSON.stringify(state))}
-function render(){
- const list=document.getElementById('tasks');list.innerHTML='';
- state.tasks.forEach(t=>{
-  const el=document.createElement('div');el.className='task'+(t.done?' done':'');
-  const btn=document.createElement('button');btn.className='check';btn.textContent=t.done?'✓':'';btn.setAttribute('aria-label','Toggle '+t.name);btn.onclick=()=>{t.done=!t.done;persist();render()};
-  const info=document.createElement('div');info.className='task-info';
-  const name=document.createElement('strong');name.textContent=t.name;
-  const meta=document.createElement('span');meta.textContent=t.cat+' · '+t.points+' points';
-  info.append(name,meta);
-  const pts=document.createElement('div');pts.className='points';pts.textContent=(t.done?'+':'')+t.points+' XP';
-  el.append(btn,info,pts);list.append(el);
- });
- const total=state.tasks.reduce((s,t)=>s+t.points,0),earned=state.tasks.filter(t=>t.done).reduce((s,t)=>s+t.points,0);
- const score=total?Math.round(earned/total*100):0;
- document.getElementById('score').textContent=score;document.getElementById('percent').textContent=score+'%';
- document.getElementById('ring').style.setProperty('--pct',score+'%');
- document.getElementById('completed').textContent=state.tasks.filter(t=>t.done).length+'/'+state.tasks.length;
- document.getElementById('xp').textContent=earned+' XP';document.getElementById('taskcount').textContent=state.tasks.length+' tasks';
- document.getElementById('feedback').textContent=score>=90?'Excellent work. Keep the rhythm going!':score>=75?'Very good progress. You are building consistency.':score>=60?'Good effort. One more task can move you forward.':score>0?'Every completed task counts. Keep going.':'Start with one small task today.';
- const streak=Number(localStorage.getItem('myday-streak')||0);document.getElementById('streak').textContent=streak+' days';
- ['Health','Learning','Personal'].forEach(cat=>{
-  const ts=state.tasks.filter(t=>t.cat===cat),max=ts.reduce((s,t)=>s+t.points,0),got=ts.filter(t=>t.done).reduce((s,t)=>s+t.points,0),p=max?Math.round(got/max*100):0;
-  const id=cat==='Health'?'health':cat==='Learning'?'learn':'personal';
-  document.getElementById(id+'bar').style.width=p+'%';document.getElementById(id+'val').textContent=p+'%';
- });
-}
-function addTask(){
- const input=document.getElementById('newtask'),points=document.getElementById('newpoints');
- const name=input.value.trim(),value=Math.max(1,Math.min(50,Number(points.value)||10));if(!name){input.focus();return}
- state.tasks.push({id:Date.now(),name,cat:'Personal',points:value,done:false});input.value='';persist();render();
-}
-function saveJournal(){state.journal=document.getElementById('journal').value;persist();document.getElementById('saved').textContent='Saved on this device ✓';}
-render();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script>
-</body>
-</html>
+const DB_NAME='myday-folder-handles',STORE='handles',HANDLE_KEY='main';
+let dirHandle=null,stream=null;
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const defaults=()=>({version:3,tasks:[],cards:[{id:'daily-task',title:'Daily Task',system:true},{id:'selfie-pick',title:'Selfie Pick',system:true}],entries:[],selfies:[]});
+let data=defaults();
+const $=id=>document.getElementById(id);
+function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function saveHandle(handle){const db=await dbOpen();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(handle,HANDLE_KEY);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close()}
+async function readHandle(){const db=await dbOpen();const v=await new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get(HANDLE_KEY);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});db.close();return v}
+async function getDataFile(create=true){if(!dirHandle)return null;return dirHandle.getFileHandle('myday-life-data.json',{create})}
+async function writeData(next){if(!dirHandle){alert('First Menu → Connect folder pannu. Data save panna folder mandatory.');return false}try{const fh=await getDataFile(true),w=await fh.createWritable();await w.write(JSON.stringify(next,null,2));await w.close();data=next;render();return true}catch(e){alert('Folder-la save panna mudiyala. Menu-la folder reconnect pannu. '+e.message);return false}}
+async function loadFolder(handle){dirHandle=handle;const permission=await handle.queryPermission({mode:'readwrite'});if(permission!=='granted'){const p=await handle.requestPermission({mode:'readwrite'});if(p!=='granted')throw new Error('Folder permission denied')}try{const fh=await getDataFile(false),file=await fh.getFile(),parsed=JSON.parse(await file.text());if(parsed.version===3)data={...defaults(),...parsed,cards:parsed.cards?.length?parsed.cards:defaults().cards}}catch(e){if(e.name!=='NotFoundError')console.warn(e);data=defaults();await writeData(data)}await saveHandle(handle);$('folderStatus').textContent='Connected: '+handle.name;$('storageStatus').textContent='Folder connected · Records saved in '+handle.name;render()}
+async function connectFolder(){if(!window.showDirectoryPicker){alert('Intha browser-la direct folder connect support illa. Latest Chrome browser-la GitHub Pages link open panni try pannu.');return}try{const handle=await window.showDirectoryPicker({id:'myday-data',mode:'readwrite'});await loadFolder(handle);$('menuModal').classList.remove('open')}catch(e){if(e.name!=='AbortError')alert('Folder connect aagala: '+e.message)}}
+async function reconnect(){try{const h=await readHandle();if(!h){alert('Folder connect pannala. Connect folder press pannu.');return}await loadFolder(h)}catch(e){alert('Folder permission expire aagirukkalam. Connect folder again pannu. '+e.message)}}
+function todayTasks(){return data.tasks.filter(t=>t.date===today())}
+function makeHistory(){return [...data.tasks.map(t=>({id:'t'+t.id,at:t.createdAt,title:t.title,detail:t.completed?'Task completed':'Task added',kind:'Task'})),...data.entries.map(e=>({id:'e'+e.id,at:e.createdAt,title:e.title,detail:e.note||'Activity recorded',kind:'Activity'})),...data.selfies.map(m=>({id:'s'+m.id,at:m.createdAt,title:m.title,detail:m.note||'Selfie saved',kind:'Selfie',photo:m.photo}))].sort((a,b)=>b.at.localeCompare(a.at))}
+function render(){const tasks=todayTasks(),done=tasks.filter(t=>t.completed).length,score=tasks.length?Math.round(done/tasks.length*100):0;$('score').textContent=score;$('scoreFill').style.width=score+'%';$('scoreText').textContent=score===100&&tasks.length?'All tasks completed. Super!':score?'Keep going — every task counts.':'Start your day with one small task.';$('taskStat').textContent=done+'/'+tasks.length;$('activityStat').textContent=data.entries.filter(e=>e.date===today()).length;$('selfieStat').textContent=data.selfies.filter(m=>m.date===today()).length;$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const taskHtml=tasks.slice(0,6).map(t=>'<div class="task"><span class="taskname '+(t.completed?'done':'')+'">'+esc(t.title)+'</span><span class="taskmeta">'+(t.completed?'Done':'Pending')+'</span></div>').join('');$('homeTasks').innerHTML=taskHtml||'<div class="empty">Innum daily task add pannala.</div>';
+$('taskList').innerHTML=data.tasks.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(t=>'<div class="task"><button class="check '+(t.completed?'done':'')+'" data-task="'+t.id+'">'+(t.completed?'✓':'')+'</button><div class="taskname '+(t.completed?'done':'')+'">'+esc(t.title)+'<div class="taskmeta">'+new Date(t.createdAt).toLocaleString()+'</div></div></div>').join('')||'<div class="empty">Add your first task above.</div>';
+$('customCards').innerHTML=data.cards.filter(c=>!c.system).map(c=>'<div class="card"><div class="activity-title">✦ '+esc(c.title)+'</div><textarea class="field" id="note-'+c.id+'" placeholder="What did you do? (optional)"></textarea><button class="btn log-card" data-card="'+c.id+'">＋ Log '+esc(c.title)+'</button></div>').join('');
+const hist=makeHistory();$('historyCount').textContent=hist.length+' records';$('historyList').innerHTML=hist.map(h=>'<div class="card"><div class="row"><div class="activity-title">'+esc(h.title)+'</div><span class="badge">'+h.kind.toUpperCase()+'</span></div><div class="muted">'+new Date(h.at).toLocaleString()+'</div><div style="margin-top:7px;font-size:13px">'+esc(h.detail)+'</div>'+(h.photo?'<img class="entry-photo" src="'+h.photo+'">':'')+'</div>').join('')||'<div class="card empty">History inga empty-ah irukku. Activity add pannumbothu records varum.</div>';
+$('recent').innerHTML=hist.slice(0,3).map(h=>'<div class="entry"><div class="entry-title">'+esc(h.title)+'</div><div class="muted">'+h.kind+' · '+new Date(h.at).toLocaleString()+'</div></div>').join('')||'<div class="empty">No recent moments yet.</div>'}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+$('menuBtn').onclick=()=>$('menuModal').classList.add('open');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
+$('connectFolder').onclick=connectFolder;$('refreshFolder').onclick=reconnect;
+$('addTask').onclick=async()=>{const title=$('taskInput').value.trim();if(!title)return;const next={...data,tasks:[{id:uid(),title,date:today(),createdAt:new Date().toISOString(),completed:false},...data.tasks]};if(await writeData(next))$('taskInput').value=''};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+$('taskList').addEventListener('click',async e=>{const b=e.target.closest('[data-task]');if(!b)return;const next={...data,tasks:data.tasks.map(t=>t.id===b.dataset.task?{...t,completed:!t.completed,completedAt:!t.completed?new Date().toISOString():null}:t)};await writeData(next)});
+$('createCard').onclick=async()=>{const title=$('newCard').value.trim();if(!title)return;const next={...data,cards:[...data.cards,{id:uid(),title,createdAt:new Date().toISOString()}]};if(await writeData(next))$('newCard').value=''};
+$('customCards').addEventListener('click',async e=>{const b=e.target.closest('[data-card]');if(!b)return;const card=data.cards.find(c=>c.id===b.dataset.card),note=$('note-'+b.dataset.card).value.trim();const next={...data,entries:[{id:uid(),title:card.title,note,createdAt:new Date().toISOString(),date:today()},...data.entries]};if(await writeData(next))$('note-'+b.dataset.card).value=''});
+async function startCamera(){if(!dirHandle){alert('First Menu-la folder connect pannu.');return}if(!navigator.mediaDevices?.getUserMedia){alert('Intha browser camera access support pannala. Chrome-la open pannu.');return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('cameraVideo').srcObject=stream;$('cameraModal').classList.add('open')}catch(e){alert('Camera permission allow pannu. '+e.message)}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('cameraVideo').srcObject=null;$('cameraModal').classList.remove('open')}
+$('cameraBtn').onclick=startCamera;$('cameraModal').querySelector('[data-close]').onclick=stopCamera;
+$('captureBtn').onclick=async()=>{const video=$('cameraVideo'),canvas=$('cameraCanvas');if(!video.videoWidth)return;canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0);const photo=canvas.toDataURL('image/jpeg',0.82);const next={...data,selfies:[{id:uid(),title:$('selfieTitle').value.trim()||'My selfie',note:$('selfieNote').value.trim(),photo,createdAt:new Date().toISOString(),date:today()},...data.selfies]};if(await writeData(next)){$('selfieTitle').value='';$('selfieNote').value='';stopCamera()}};
+(async()=>{try{const h=await readHandle();if(h){dirHandle=h;const p=await h.queryPermission({mode:'readwrite'});if(p==='granted')await loadFolder(h);else{$('folderStatus').textContent='Saved folder found. Tap Reconnect saved folder to grant access.';$('storageStatus').textContent='Folder permission needs reconnecting.'}}}catch(e){console.warn(e)}render()})();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
