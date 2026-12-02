@@ -23,7 +23,7 @@ main{padding-top:15px}.view{display:none}.view.active{display:block}.card{backgr
 @media(min-width:650px){.app{padding-left:22px;padding-right:22px}.card{padding:20px}}
 </style></head>
 <body><div class="app">
-<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.0.8</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
+<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.0.9</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
 <nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button></nav>
 <main>
 <section class="view active" id="home">
@@ -48,6 +48,15 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const defaults=()=>({version:3,tasks:[],cards:[{id:'daily-task',title:'Daily Task',system:true},{id:'selfie-pick',title:'Selfie Pick',system:true}],entries:[],selfies:[]});
 let data=defaults();
+let chatRecords=[];
+async function loadChatRecords(){
+  try {
+    const response=await fetch('./chat-records.json?ts='+Date.now(),{cache:'no-store'});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const payload=await response.json();
+    chatRecords=Array.isArray(payload.records)?payload.records:[];
+  } catch(error) { console.warn('Chat records could not be loaded',error); chatRecords=[]; }
+}
 const $=id=>document.getElementById(id);
 function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function saveHandle(handle){const db=await dbOpen();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(handle,HANDLE_KEY);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close()}
@@ -69,7 +78,7 @@ async function loadFolder(handle,allowPermissionPrompt=false){for(const url of p
 async function connectFolder(){if(!window.showDirectoryPicker){alert('Intha browser-la direct folder connect support illa. Latest Chrome browser-la GitHub Pages link open panni try pannu.');return}try{const handle=await window.showDirectoryPicker({id:'myday-data',mode:'readwrite'});await loadFolder(handle,true);$('menuModal').classList.remove('open')}catch(e){if(e.name!=='AbortError')alert('Folder connect aagala: '+e.message)}}
 async function reconnect(){try{const h=await readHandle();if(!h){alert('Folder connect pannala. Connect folder press pannu.');return}await loadFolder(h,true);$('menuModal').classList.remove('open')}catch(e){alert('Folder access restore aagala. Connect folder use panni folder-ah select pannunga. '+e.message)}}
 function todayTasks(){return data.tasks.filter(t=>t.date===today())}
-function makeHistory(){return [...data.tasks.map(t=>({id:'t'+t.id,at:t.completedAt||t.createdAt,title:t.title,detail:t.completed?'Task completed':'Task added',kind:'Task'})),...data.entries.map(e=>({id:'e'+e.id,at:e.createdAt,title:e.title,detail:e.note||'Activity recorded',kind:'Activity'})),...data.selfies.map(m=>({id:'s'+m.id,at:m.createdAt,title:m.title,detail:m.note||'Selfie saved',kind:'Selfie',photoFile:m.photoFile}))].sort((a,b)=>b.at.localeCompare(a.at))}
+function makeHistory(){return [...chatRecords.map(r=>({id:'chat-'+r.id,at:r.createdAt||r.date+'T12:00:00.000Z',title:r.title,detail:r.description||'',kind:r.category||'Chat Record',tags:r.tags||[]})),...data.tasks.map(t=>({id:'t'+t.id,at:t.completedAt||t.createdAt,title:t.title,detail:t.completed?'Task completed':'Task added',kind:'Task'})),...data.entries.map(e=>({id:'e'+e.id,at:e.createdAt,title:e.title,detail:e.note||'Activity recorded',kind:'Activity'})),...data.selfies.map(m=>({id:'s'+m.id,at:m.createdAt,title:m.title,detail:m.note||'Selfie saved',kind:'Selfie',photoFile:m.photoFile}))].sort((a,b)=>b.at.localeCompare(a.at))}
 function render(){const tasks=todayTasks(),done=tasks.filter(t=>t.completed).length,score=tasks.length?Math.round(done/tasks.length*100):0;$('score').textContent=score;$('scoreFill').style.width=score+'%';$('scoreText').textContent=score===100&&tasks.length?'All tasks completed. Super!':score?'Keep going — every task counts.':'Start your day with one small task.';$('taskStat').textContent=done+'/'+tasks.length;$('activityStat').textContent=data.entries.filter(e=>e.date===today()).length;$('selfieStat').textContent=data.selfies.filter(m=>m.date===today()).length;$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const taskHtml=tasks.slice(0,6).map(t=>'<div class="task"><span class="taskname '+(t.completed?'done':'')+'">'+esc(t.title)+'</span><span class="taskmeta">'+(t.completed?'Done':'Pending')+'</span></div>').join('');$('homeTasks').innerHTML=taskHtml||'<div class="empty">Innum daily task add pannala.</div>';
 $('taskList').innerHTML=data.tasks.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(t=>'<div class="task"><button class="check '+(t.completed?'done':'')+'" data-task="'+t.id+'">'+(t.completed?'✓':'')+'</button><div class="taskname '+(t.completed?'done':'')+'">'+esc(t.title)+'<div class="taskmeta">'+new Date(t.createdAt).toLocaleString()+'</div></div></div>').join('')||'<div class="empty">Add your first task above.</div>';
@@ -100,6 +109,6 @@ async function startCamera(){if(!dirHandle){alert('First Menu-la folder connect 
 function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('cameraVideo').srcObject=null;$('cameraModal').classList.remove('open')}
 $('cameraBtn').onclick=startCamera;$('cameraModal').querySelector('[data-close]').onclick=stopCamera;
 $('captureBtn').onclick=async()=>{const video=$('cameraVideo'),canvas=$('cameraCanvas');if(!video.videoWidth)return;try{const selfieId=uid(),fileName='Images/Selfie Pick/selfie-'+selfieId+'.jpg';const preparedHandle=await getFilePath(fileName,true);canvas.width=video.videoWidth;canvas.height=video.videoHeight;const ctx=canvas.getContext('2d');ctx.drawImage(video,0,0);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.84));if(!blob)throw new Error('Could not create selfie image');await savePhotoFile(blob,fileName,preparedHandle);const selfie={id:selfieId,title:$('selfieTitle').value.trim()||'My selfie',note:$('selfieNote').value.trim(),photoFile:fileName,createdAt:new Date().toISOString(),date:today()};if(await writeData({...data,selfies:[selfie,...data.selfies]})){$('selfieTitle').value='';$('selfieNote').value='';stopCamera()}}catch(e){alert('Selfie connected folder-la save aagala: '+e.message)}};
-(async()=>{try{const cached=await readLocalData();if(cached)data={...defaults(),...cached};const h=await readHandle();if(h){dirHandle=h;const p=await h.queryPermission({mode:'readwrite'});if(p==='granted')await loadFolder(h,false);else{$('folderStatus').textContent='Saved folder: '+h.name+' · Permission pending';$('storageStatus').textContent='Local backup restored · Tap Reconnect Saved Folder to restore folder access.';dirHandle=null}}else{$('storageStatus').textContent='Local backup active · Connect a folder for device file storage.'}}catch(e){console.warn(e)}render()})();
+(async()=>{try{await loadChatRecords();const cached=await readLocalData();if(cached)data={...defaults(),...cached};const h=await readHandle();if(h){dirHandle=h;const p=await h.queryPermission({mode:'readwrite'});if(p==='granted')await loadFolder(h,false);else{$('folderStatus').textContent='Saved folder: '+h.name+' · Permission pending';$('storageStatus').textContent='Local backup restored · Tap Reconnect Saved Folder to restore folder access.';dirHandle=null}}else{$('storageStatus').textContent='Local backup active · Connect a folder for device file storage.'}}catch(e){console.warn(e)}render()})();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
