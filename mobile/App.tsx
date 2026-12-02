@@ -1,140 +1,183 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Alert, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View, Image, Platform } from "react-native";
+import { Alert, Image, Modal, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
-import * as Location from "expo-location";
 
-type Activity = { id:string; title:string; category:string; startedAt:string; endedAt?:string; note?:string; latitude?:number; longitude?:number };
-type Plan = { id:string; title:string; dueAt:string; done:boolean };
-type Memory = { id:string; title:string; note:string; createdAt:string; imageUri?:string; place?:string };
-type Data = { activities:Activity[]; plans:Plan[]; memories:Memory[]; journal:string; selectedFolder?:string };
-const EMPTY:Data = { activities:[], plans:[], memories:[], journal:"" };
-const POINTER_KEY = "myday.folder.uri.v1";
-const DATA_FILE = "myday-data.json";
-const C = { bg:"#0b1020", panel:"#151f33", panel2:"#1b2942", line:"#2b3a55", text:"#edf3ff", muted:"#9aa9c2", green:"#43d49a", blue:"#80aaff", red:"#ff8993" };
-
-function id(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
-function stamp(){ return new Date().toISOString(); }
-function dateLabel(){ return new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}); }
+type Task = { id:string; title:string; createdAt:string; completed:boolean; completedAt?:string };
+type ActivityCard = { id:string; title:string; createdAt:string; system?:boolean };
+type ActivityEntry = { id:string; cardId:string; title:string; note?:string; createdAt:string };
+type Selfie = { id:string; title:string; note:string; createdAt:string; imageUri:string };
+type Data = { version:2; tasks:Task[]; cards:ActivityCard[]; entries:ActivityEntry[]; selfies:Selfie[] };
+const DEFAULT_CARDS:ActivityCard[] = [
+  {id:"daily-task",title:"Daily Task",createdAt:new Date(0).toISOString(),system:true},
+  {id:"selfie-pick",title:"Selfie Pick",createdAt:new Date(0).toISOString(),system:true}
+];
+const EMPTY:Data = {version:2,tasks:[],cards:DEFAULT_CARDS,entries:[],selfies:[]};
+const POINTER_KEY = "myday.folder.uri.v2";
+const DATA_FILE = "myday-life-data-v2.json";
+const C = {bg:"#0b1020",panel:"#151f33",panel2:"#1b2942",line:"#2b3a55",text:"#edf3ff",muted:"#9aa9c2",green:"#43d49a",blue:"#80aaff",red:"#ff8993"};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const stamp=()=>new Date().toISOString();
+const todayKey=()=>new Date().toDateString();
 
 export default function App(){
-  const [data,setData] = useState<Data>(EMPTY);
-  const [folder,setFolder] = useState<string>("");
-  const [tab,setTab] = useState<"Today"|"Timeline"|"Planner"|"Memories">("Today");
-  const [activity,setActivity] = useState("");
-  const [category,setCategory] = useState("Personal");
-  const [plan,setPlan] = useState("");
-  const [memoryTitle,setMemoryTitle] = useState("");
-  const [journal,setJournal] = useState("");
-  const [busy,setBusy] = useState(false);
-  const [activeId,setActiveId] = useState<string|undefined>();
+  const [data,setData]=useState<Data>(EMPTY);
+  const [folder,setFolder]=useState("");
+  const [tab,setTab]=useState<"Home"|"Activity"|"History">("Home");
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [taskText,setTaskText]=useState("");
+  const [newCardText,setNewCardText]=useState("");
+  const [noteByCard,setNoteByCard]=useState<Record<string,string>>({});
+  const [selfieTitle,setSelfieTitle]=useState("");
+  const [selfieNote,setSelfieNote]=useState("");
+  const [busy,setBusy]=useState(false);
 
-  useEffect(()=>{ (async()=>{
-    const savedFolder = await AsyncStorage.getItem(POINTER_KEY);
-    if(savedFolder){ setFolder(savedFolder); try { const uri = await findOrCreateDataFile(savedFolder); const raw=await FileSystem.readAsStringAsync(uri); const parsed=JSON.parse(raw) as Data; setData(parsed); setJournal(parsed.journal||""); } catch { setData(EMPTY); } }
-  })(); },[]);
+  useEffect(()=>{(async()=>{
+    try{
+      const saved=await AsyncStorage.getItem(POINTER_KEY);
+      if(saved){setFolder(saved);const uri=await findDataFile(saved);if(uri){const parsed=JSON.parse(await FileSystem.readAsStringAsync(uri));if(parsed?.version===2)setData({...EMPTY,...parsed,cards:parsed.cards?.length?parsed.cards:DEFAULT_CARDS});}}
+    }catch{ /* Keep a clean in-memory start if the folder is unavailable. */ }
+  })();},[]);
 
-  async function findOrCreateDataFile(dir:string){
-    const entries = await FileSystem.StorageAccessFramework.readDirectoryAsync(dir);
-    const found = entries.find((u:string)=>u.endsWith("/"+DATA_FILE) || u.endsWith("%2F"+DATA_FILE));
-    if(found) return found;
-    return FileSystem.StorageAccessFramework.createFileAsync(dir,DATA_FILE,"application/json");
+  async function findDataFile(dir:string):Promise<string>{
+    const files=await FileSystem.StorageAccessFramework.readDirectoryAsync(dir);
+    const found=files.find((u:string)=>decodeURIComponent(u).endsWith("/"+DATA_FILE));
+    return found||await FileSystem.StorageAccessFramework.createFileAsync(dir,DATA_FILE,"application/json");
   }
   async function persist(next:Data){
     setData(next);
-    if(!folder) return;
-    try{
-      const fileUri = await findOrCreateDataFile(folder);
-      await FileSystem.writeAsStringAsync(fileUri,JSON.stringify({...next,selectedFolder:undefined},null,2));
-    }catch(e){ Alert.alert("Save failed","MYDAY couldn't write to the selected folder. Please reconnect the folder in Settings."); }
+    if(!folder)return;
+    try{const uri=await findDataFile(folder);await FileSystem.writeAsStringAsync(uri,JSON.stringify(next,null,2));}
+    catch{Alert.alert("Save failed","MYDAY couldn't save to this folder. Please reconnect it from the menu.");}
   }
-  async function chooseFolder(){
+  async function connectFolder(){
     try{
-      const result = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
-      if(!result.granted) return;
+      const result=await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
+      if(!result.granted)return;
       setBusy(true);
-      const dir=result.directoryUri;
-      await AsyncStorage.setItem(POINTER_KEY,dir);
-      setFolder(dir);
-      const uri=await findOrCreateDataFile(dir);
-      let loaded=EMPTY;
-      try{ loaded=JSON.parse(await FileSystem.readAsStringAsync(uri)) as Data; }catch{}
-      setData(loaded); setJournal(loaded.journal||"");
+      const uri=await findDataFile(result.directoryUri);
+      let loaded:Data=EMPTY;
+      try{const parsed=JSON.parse(await FileSystem.readAsStringAsync(uri));if(parsed?.version===2)loaded={...EMPTY,...parsed,cards:parsed.cards?.length?parsed.cards:DEFAULT_CARDS};}catch{}
+      await AsyncStorage.setItem(POINTER_KEY,result.directoryUri);
+      setFolder(result.directoryUri);setData(loaded);
       await FileSystem.writeAsStringAsync(uri,JSON.stringify(loaded,null,2));
-      Alert.alert("Folder connected","MYDAY data will be saved in this folder as myday-data.json. Photo files are saved beside it.");
-    }catch{ Alert.alert("Folder access","Unable to connect this folder. Please try again."); }
-    finally{ setBusy(false); }
+      setMenuOpen(false);
+      Alert.alert("Folder connected","MYDAY will save tasks, activity history, selfies and notes in this folder.");
+    }catch{Alert.alert("Folder error","Unable to connect this folder. Please try again.");}
+    finally{setBusy(false);}
   }
-  async function addActivity(){
-    if(!activity.trim()) return;
-    const item:Activity={id:id(),title:activity.trim(),category,startedAt:stamp()};
-    await persist({...data,activities:[item,...data.activities]}); setActivity("");
+  async function addTask(){
+    if(!taskText.trim())return;
+    await persist({...data,tasks:[{id:id(),title:taskText.trim(),createdAt:stamp(),completed:false},...data.tasks]});
+    setTaskText("");
   }
-  async function togglePlan(p:Plan){ await persist({...data,plans:data.plans.map(x=>x.id===p.id?{...x,done:!x.done}:x)}); }
-  async function addPlan(){
-    if(!plan.trim()) return;
-    await persist({...data,plans:[{id:id(),title:plan.trim(),dueAt:stamp(),done:false},...data.plans]}); setPlan("");
+  async function toggleTask(task:Task){
+    const now=stamp();
+    await persist({...data,tasks:data.tasks.map(t=>t.id===task.id?{...t,completed:!t.completed,completedAt:!t.completed?now:undefined}:t)});
   }
-  async function saveJournal(){ await persist({...data,journal}); Alert.alert("Saved","Your reflection has been saved."); }
-  async function addMemory(){
-    if(!folder){ Alert.alert("Connect a folder first","Choose your MYDAY folder in Settings before saving memories."); return; }
-    const permission=await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if(!permission.granted){ Alert.alert("Permission needed","Allow photo access to attach a memory."); return; }
-    const picked=await ImagePicker.launchImageLibraryAsync({mediaTypes:["images"],quality:0.75});
-    if(picked.canceled) return;
-    const asset=picked.assets[0];
+  async function addCard(){
+    if(!newCardText.trim())return;
+    const card={id:id(),title:newCardText.trim(),createdAt:stamp()};
+    await persist({...data,cards:[...data.cards,card]});setNewCardText("");
+  }
+  async function logCard(card:ActivityCard){
+    const note=noteByCard[card.id]?.trim()||"";
+    await persist({...data,entries:[{id:id(),cardId:card.id,title:card.title,note,createdAt:stamp()},...data.entries]});
+    setNoteByCard(v=>({...v,[card.id]:""}));
+    Alert.alert("Activity saved",card.title+" added to your history.");
+  }
+  async function takeSelfie(){
+    if(!folder){Alert.alert("Connect folder first","Open the menu and connect your MYDAY folder before saving a selfie.");return;}
+    const permission=await ImagePicker.requestCameraPermissionsAsync();
+    if(!permission.granted){Alert.alert("Camera permission","Allow camera access to take a selfie.");return;}
+    const result=await ImagePicker.launchCameraAsync({mediaTypes:["images"],cameraType:ImagePicker.CameraType.front,quality:0.8});
+    if(result.canceled)return;
     try{
+      const asset=result.assets[0];
       const base64=await FileSystem.readAsStringAsync(asset.uri,{encoding:FileSystem.EncodingType.Base64});
-      const photoUri=await FileSystem.StorageAccessFramework.createFileAsync(folder,"memory-"+Date.now()+".jpg","image/jpeg");
+      const fileName="selfie-"+Date.now()+".jpg";
+      const photoUri=await FileSystem.StorageAccessFramework.createFileAsync(folder,fileName,"image/jpeg");
       await FileSystem.writeAsStringAsync(photoUri,base64,{encoding:FileSystem.EncodingType.Base64});
-      const mem:Memory={id:id(),title:memoryTitle.trim()||"A moment from my day",note:"",createdAt:stamp(),imageUri:photoUri};
-      await persist({...data,memories:[mem,...data.memories]}); setMemoryTitle("");
-      Alert.alert("Memory saved","Photo and memory record saved to your MYDAY folder.");
-    }catch{ Alert.alert("Photo save failed","Could not copy the photo to your selected folder."); }
+      const selfie:Selfie={id:id(),title:selfieTitle.trim()||"My selfie",note:selfieNote.trim(),createdAt:stamp(),imageUri:photoUri};
+      await persist({...data,selfies:[selfie,...data.selfies]});
+      setSelfieTitle("");setSelfieNote("");
+      Alert.alert("Selfie saved","Photo and notes saved in your connected folder.");
+    }catch{Alert.alert("Couldn't save selfie","Please try again or reconnect your folder.");}
   }
-  async function capturePlace(){
-    const permission=await Location.requestForegroundPermissionsAsync();
-    if(permission.status!=="granted"){ Alert.alert("Location permission","Allow location access when using MYDAY to record a place."); return; }
-    try{
-      const loc=await Location.getCurrentPositionAsync({accuracy:Location.Accuracy.Balanced});
-      const places=await Location.reverseGeocodeAsync(loc.coords);
-      const place=places[0]?[places[0].name,places[0].city,places[0].region].filter(Boolean).join(", "):"Saved location";
-      const item:Activity={id:id(),title:"Visited: "+place,category:"Location",startedAt:stamp(),latitude:loc.coords.latitude,longitude:loc.coords.longitude};
-      await persist({...data,activities:[item,...data.activities]});
-      Alert.alert("Place recorded",place);
-    }catch{ Alert.alert("Location unavailable","Please try again outdoors or check location settings."); }
-  }
-  async function endActivity(item:Activity){
-    await persist({...data,activities:data.activities.map(a=>a.id===item.id?{...a,endedAt:stamp()}:a)});
-    setActiveId(undefined);
-  }
-  const completed=data.plans.filter(p=>p.done).length;
-  const score=data.plans.length?Math.round(completed/data.plans.length*100):0;
-  const active=data.activities.find(a=>a.id===activeId);
-  const duration=(a:Activity)=>{const end=a.endedAt?new Date(a.endedAt).getTime():Date.now();const mins=Math.max(0,Math.floor((end-new Date(a.startedAt).getTime())/60000));return mins<60?mins+" min":Math.floor(mins/60)+"h "+mins%60+"m";};
 
+  const todayTasks=data.tasks.filter(t=>new Date(t.createdAt).toDateString()===todayKey());
+  const completedToday=todayTasks.filter(t=>t.completed).length;
+  const score=todayTasks.length?Math.round(completedToday/todayTasks.length*100):0;
+  const history=useMemo(()=>[
+    ...data.tasks.map(t=>({id:"task-"+t.id,at:t.completedAt||t.createdAt,title:t.title,detail:t.completed?"Task completed":"Task added",kind:"Task"})),
+    ...data.entries.map(e=>({id:"entry-"+e.id,at:e.createdAt,title:e.title,detail:e.note||"Activity recorded",kind:"Activity"})),
+    ...data.selfies.map(m=>({id:"selfie-"+m.id,at:m.createdAt,title:m.title,detail:m.note||"Selfie saved",kind:"Selfie",imageUri:m.imageUri}))
+  ].sort((a,b)=>new Date(b.at).getTime()-new Date(a.at).getTime()),[data]);
   const Card=({children}:{children:React.ReactNode})=><View style={s.card}>{children}</View>;
-  const Btn=({label,onPress,secondary=false}:{label:string;onPress:()=>void;secondary?:boolean})=><TouchableOpacity onPress={onPress} style={[s.btn,secondary&&s.btnSecondary]}><Text style={s.btnText}>{label}</Text></TouchableOpacity>;
-  const Field=({value,onChangeText,placeholder}:{value:string;onChangeText:(v:string)=>void;placeholder:string})=><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={C.muted} style={s.input}/>;
+  const Btn=({label,onPress,secondary=false,disabled=false}:{label:string;onPress:()=>void;secondary?:boolean;disabled?:boolean})=><TouchableOpacity disabled={disabled} onPress={onPress} style={[s.btn,secondary&&s.btnSecondary,disabled&&{opacity:0.5}]}><Text style={s.btnText}>{label}</Text></TouchableOpacity>;
+  const Field=({value,onChangeText,placeholder,multiline=false}:{value:string;onChangeText:(v:string)=>void;placeholder:string;multiline?:boolean})=><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={C.muted} multiline={multiline} textAlignVertical={multiline?"top":"center"} style={[s.input,multiline&&s.multiline]}/>;
 
-  return <SafeAreaView style={s.safe}><StatusBar barStyle="light-content" backgroundColor={C.bg}/>
-    <View style={s.header}><View><Text style={s.brand}>MYDAY</Text><Text style={s.muted}>Your Personal Life OS</Text></View><Text style={s.date}>{dateLabel()}</Text></View>
-    <View style={s.tabs}>{(["Today","Timeline","Planner","Memories"] as const).map(t=><TouchableOpacity key={t} onPress={()=>setTab(t)} style={[s.tab,tab===t&&s.tabActive]}><Text style={[s.tabText,tab===t&&{color:C.green}]}>{t}</Text></TouchableOpacity>)}</View>
+  return <SafeAreaView style={s.safe}>
+    <StatusBar barStyle="light-content" backgroundColor={C.bg}/>
+    <View style={s.header}>
+      <View><Text style={s.brand}>MYDAY</Text><Text style={s.muted}>Your day. Your progress.</Text></View>
+      <TouchableOpacity style={s.menuButton} onPress={()=>setMenuOpen(true)}><Text style={s.menuText}>☰  Menu</Text></TouchableOpacity>
+    </View>
+    <View style={s.tabs}>{(["Home","Activity","History"] as const).map(t=><TouchableOpacity key={t} onPress={()=>setTab(t)} style={[s.tab,tab===t&&s.tabActive]}><Text style={[s.tabText,tab===t&&{color:C.green}]}>{t}</Text></TouchableOpacity>)}</View>
     <ScrollView contentContainerStyle={s.content}>
-      {tab==="Today"&&<><Card><Text style={s.eyebrow}>TODAY'S LIFE SCORE</Text><Text style={s.score}>{score}<Text style={s.scoreSmall}> / 100</Text></Text><Text style={s.muted}>{completed} of {data.plans.length} planned tasks completed</Text><View style={s.track}><View style={[s.fill,{width:score+"%"}]}/></View><View style={s.metrics}><Text style={s.metric}>{data.activities.length}{"\n"}<Text style={s.muted}>Life logs</Text></Text><Text style={s.metric}>{data.memories.length}{"\n"}<Text style={s.muted}>Memories</Text></Text><Text style={s.metric}>{data.plans.length}{"\n"}<Text style={s.muted}>Plans</Text></Text></View></Card>
-      <Card><Text style={s.heading}>Quick activity log</Text><Field value={activity} onChangeText={setActivity} placeholder="What are you doing now?"/><View style={s.chips}>{["Personal","Work","Health","Learning","Travel"].map(c=><TouchableOpacity key={c} onPress={()=>setCategory(c)} style={[s.chip,category===c&&s.chipActive]}><Text style={s.chipText}>{c}</Text></TouchableOpacity>)}</View><Btn label="＋ Save activity with timestamp" onPress={addActivity}/><View style={{height:10}}/><Btn label="⌖ Record my current place" onPress={capturePlace} secondary/></Card>
-      <Card><Text style={s.heading}>Today's plan</Text>{data.plans.slice(0,5).map(p=><TouchableOpacity key={p.id} onPress={()=>togglePlan(p)} style={s.listRow}><Text style={{color:p.done?C.green:C.text,fontSize:16}}>{p.done?"☑":"◯"}  {p.title}</Text></TouchableOpacity>)}{data.plans.length===0&&<Text style={s.muted}>No plans yet. Add your first task in Planner.</Text>}</Card>
-      <Card><Text style={s.heading}>Daily reflection</Text><Field value={journal} onChangeText={setJournal} placeholder="What happened today? What did you learn?"/><Btn label="Save reflection" onPress={saveJournal} secondary/></Card></>}
-      {tab==="Timeline"&&<><Text style={s.heading}>Life timeline</Text><Text style={s.muted}>Every activity is saved with its exact date and time.</Text>{data.activities.map(a=><Card key={a.id}><View style={s.rowBetween}><Text style={s.heading}>{a.title}</Text><Text style={s.muted}>{new Date(a.startedAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</Text></View><Text style={s.muted}>{a.category} · {new Date(a.startedAt).toLocaleDateString()} · {duration(a)}</Text>{a.latitude!==undefined&&<Text style={s.muted}>GPS: {a.latitude.toFixed(5)}, {a.longitude?.toFixed(5)}</Text>}{!a.endedAt&&a.category!=="Location"&&<Btn label="End activity" onPress={()=>endActivity(a)} secondary/>}</Card>)}</>}
-      {tab==="Planner"&&<><Card><Text style={s.heading}>Plan something</Text><Field value={plan} onChangeText={setPlan} placeholder="What should I do next?"/><Btn label="＋ Add to planner" onPress={addPlan}/></Card>{data.plans.map(p=><Card key={p.id}><TouchableOpacity onPress={()=>togglePlan(p)}><Text style={s.heading}>{p.done?"☑":"◯"}  {p.title}</Text><Text style={s.muted}>{p.done?"Completed":"Pending"} · Added {new Date(p.dueAt).toLocaleString()}</Text></TouchableOpacity></Card>)}</>}
-      {tab==="Memories"&&<><Card><Text style={s.heading}>Save a photo memory</Text><Field value={memoryTitle} onChangeText={setMemoryTitle} placeholder="Give this moment a title"/><Btn label="＋ Choose photo and save to folder" onPress={addMemory}/></Card>{data.memories.map(m=><Card key={m.id}>{m.imageUri&&<Image source={{uri:m.imageUri}} style={s.photo}/>}<Text style={s.heading}>{m.title}</Text><Text style={s.muted}>{new Date(m.createdAt).toLocaleString()}</Text></Card>)}</>}
-      <Card><Text style={s.heading}>MYDAY data folder</Text><Text style={s.muted}>{folder?"Connected. Your records are written to this folder.":"No folder connected yet. Connect a folder to enable persistent life logs and photo storage."}</Text><Btn label={folder?"Reconnect / Change folder":"Choose MYDAY folder"} onPress={chooseFolder} secondary/></Card>
+      {tab==="Home"&&<>
+        <Card><Text style={s.eyebrow}>TODAY'S PERFORMANCE</Text><View style={s.scoreRow}><Text style={s.score}>{score}<Text style={s.scoreSmall}> / 100</Text></Text><Text style={s.scoreCaption}>Daily task score</Text></View><View style={s.track}><View style={[s.fill,{width:score+"%"}]}/></View><Text style={s.muted}>{completedToday} completed out of {todayTasks.length} tasks added today</Text></Card>
+        <View style={s.metricGrid}><View style={s.metricBox}><Text style={s.metric}>{todayTasks.length}</Text><Text style={s.muted}>Today's tasks</Text></View><View style={s.metricBox}><Text style={s.metric}>{data.entries.filter(e=>new Date(e.createdAt).toDateString()===todayKey()).length}</Text><Text style={s.muted}>Activities</Text></View><View style={s.metricBox}><Text style={s.metric}>{data.selfies.filter(m=>new Date(m.createdAt).toDateString()===todayKey()).length}</Text><Text style={s.muted}>Selfies</Text></View></View>
+        <Card><Text style={s.heading}>Today's task progress</Text>{todayTasks.length===0?<Text style={s.muted}>Innum task add pannala. Activity tab-la Daily Task card use pannu.</Text>:todayTasks.slice(0,5).map(t=><TouchableOpacity key={t.id} onPress={()=>toggleTask(t)} style={s.taskRow}><Text style={[s.taskText,t.completed&&s.doneText]}>{t.completed?"☑":"◯"}  {t.title}</Text><Text style={s.muted}>{t.completed?"Done":"Pending"}</Text></TouchableOpacity>)}</Card>
+        <Card><Text style={s.heading}>Recent activity</Text>{history.slice(0,4).length===0?<Text style={s.muted}>Un activity inga show aagum.</Text>:history.slice(0,4).map(item=><View key={item.id} style={s.historyRow}><Text style={s.historyTitle}>{item.title}</Text><Text style={s.muted}>{item.kind} · {new Date(item.at).toLocaleString()}</Text></View>)}</Card>
+      </>}
+      {tab==="Activity"&&<>
+        <Text style={s.sectionTitle}>Your activity cards</Text>
+        {data.cards.map(card=><Card key={card.id}>
+          <View style={s.cardTitleRow}><Text style={s.heading}>{card.title==="Daily Task"?"☑  ":card.title==="Selfie Pick"?"📸  ":"✦  "}{card.title}</Text>{card.system&&<Text style={s.tag}>DEFAULT</Text>}</View>
+          {card.id==="daily-task"?<>
+            <Field value={taskText} onChangeText={setTaskText} placeholder="Add a task for today..."/>
+            <Btn label="＋ Add task" onPress={addTask}/>
+            {data.tasks.slice(0,8).map(t=><TouchableOpacity key={t.id} onPress={()=>toggleTask(t)} style={s.taskRow}><Text style={[s.taskText,t.completed&&s.doneText]}>{t.completed?"☑":"◯"}  {t.title}</Text><Text style={s.muted}>{t.completed?"Done":"Pending"}</Text></TouchableOpacity>)}
+            {data.tasks.length===0&&<Text style={s.muted}>Your daily tasks will appear here.</Text>}
+          </>:card.id==="selfie-pick"?<>
+            <Field value={selfieTitle} onChangeText={setSelfieTitle} placeholder="Selfie title (optional)"/>
+            <Field value={selfieNote} onChangeText={setSelfieNote} placeholder="Write notes about this moment..." multiline/>
+            <Btn label="📸 Open camera & take selfie" onPress={takeSelfie} disabled={busy}/>
+            {!folder&&<Text style={s.warning}>Connect a folder from Menu before saving selfies.</Text>}
+          </>:<>
+            <Field value={noteByCard[card.id]||""} onChangeText={v=>setNoteByCard(old=>({...old,[card.id]:v}))} placeholder={"What did you do in "+card.title+"? (optional)"}/>
+            <Btn label="＋ Log this activity" onPress={()=>logCard(card)}/>
+          </>}
+        </Card>)}
+        <Card><Text style={s.heading}>＋ Add new activity card</Text><Field value={newCardText} onChangeText={setNewCardText} placeholder="e.g. Gym, Reading, Coding..."/><Btn label="Create activity card" onPress={addCard}/></Card>
+      </>}
+      {tab==="History"&&<>
+        <Text style={s.sectionTitle}>Your history</Text><Text style={s.muted}>Tasks, activity logs, selfies and notes — newest first.</Text>
+        {history.length===0?<Card><Text style={s.heading}>No history yet</Text><Text style={s.muted}>Nee task, activity illa selfie save pannumbothu inga automatically varum.</Text></Card>:history.map(item=><Card key={item.id}>
+          <View style={s.cardTitleRow}><Text style={s.heading}>{item.title}</Text><Text style={s.tag}>{item.kind.toUpperCase()}</Text></View>
+          <Text style={s.muted}>{new Date(item.at).toLocaleString()}</Text>
+          <Text style={s.bodyText}>{item.detail}</Text>
+          {item.imageUri&&<Image source={{uri:item.imageUri}} style={s.photo}/>}
+        </Card>)}
+      </>}
     </ScrollView>
-    <View style={s.footer}><Text style={s.footerText}>MYDAY · Your life, one timeline</Text></View>
+    <View style={s.footer}><Text style={s.footerText}>{folder?"Folder connected · Data saved locally in your folder":"Connect a folder from Menu to keep your data safe"}</Text></View>
+    <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={()=>setMenuOpen(false)}>
+      <TouchableOpacity style={s.modalShade} activeOpacity={1} onPress={()=>setMenuOpen(false)}>
+        <TouchableOpacity activeOpacity={1} style={s.menuPanel} onPress={()=>{}}>
+          <View style={s.cardTitleRow}><Text style={s.heading}>MYDAY Menu</Text><TouchableOpacity onPress={()=>setMenuOpen(false)}><Text style={s.close}>✕</Text></TouchableOpacity></View>
+          <Text style={s.muted}>DATA STORAGE</Text>
+          <Text style={s.bodyText}>{folder?"A folder is connected. Your records are saved there.":"No folder connected. Connect one to save your records permanently."}</Text>
+          <Btn label={busy?"Connecting...":folder?"Change connected folder":"Connect folder"} onPress={connectFolder} disabled={busy}/>
+          <Text style={s.smallNote}>Tasks, activity logs, selfies and notes are stored in myday-life-data-v2.json and photo files inside the selected folder.</Text>
+        </TouchableOpacity>
+      </TouchableOpacity>
+    </Modal>
   </SafeAreaView>;
 }
 
 const s=StyleSheet.create({
- safe:{flex:1,backgroundColor:C.bg},header:{paddingHorizontal:18,paddingTop:12,paddingBottom:14,flexDirection:"row",justifyContent:"space-between",alignItems:"center"},brand:{fontSize:25,fontWeight:"900",letterSpacing:3,color:C.text},muted:{color:C.muted,fontSize:12,marginTop:3},date:{color:C.muted,fontSize:12},tabs:{flexDirection:"row",paddingHorizontal:12,gap:6,borderBottomWidth:1,borderColor:C.line},tab:{flex:1,paddingVertical:12,alignItems:"center"},tabActive:{borderBottomWidth:2,borderColor:C.green},tabText:{color:C.muted,fontSize:12,fontWeight:"700"},content:{padding:14,gap:12,paddingBottom:30},card:{backgroundColor:C.panel,borderRadius:17,borderWidth:1,borderColor:C.line,padding:16,gap:10},eyebrow:{color:C.green,fontSize:10,fontWeight:"900",letterSpacing:2},score:{fontSize:46,fontWeight:"900",color:C.text},scoreSmall:{fontSize:17,color:C.muted,fontWeight:"500"},track:{height:8,backgroundColor:C.line,borderRadius:20,overflow:"hidden"},fill:{height:8,backgroundColor:C.green},metrics:{flexDirection:"row",justifyContent:"space-around",marginTop:12},metric:{color:C.text,fontSize:19,fontWeight:"800",textAlign:"center"},heading:{color:C.text,fontWeight:"800",fontSize:16},input:{backgroundColor:C.bg,borderColor:C.line,borderWidth:1,borderRadius:11,padding:12,color:C.text,minHeight:46},btn:{backgroundColor:C.green,padding:13,borderRadius:11,alignItems:"center"},btnSecondary:{backgroundColor:C.panel2,borderWidth:1,borderColor:C.line},btnText:{color:C.text,fontWeight:"800",fontSize:13},chips:{flexDirection:"row",flexWrap:"wrap",gap:7},chip:{paddingHorizontal:10,paddingVertical:7,borderRadius:20,backgroundColor:C.panel2},chipActive:{backgroundColor:"#164b3b"},chipText:{color:C.text,fontSize:11},listRow:{paddingVertical:9,borderBottomWidth:1,borderColor:C.line},rowBetween:{flexDirection:"row",justifyContent:"space-between",gap:8},photo:{width:"100%",height:220,borderRadius:12,backgroundColor:C.panel2},footer:{padding:9,alignItems:"center",borderTopWidth:1,borderColor:C.line},footerText:{color:C.muted,fontSize:10}
+ safe:{flex:1,backgroundColor:C.bg},header:{paddingHorizontal:18,paddingTop:12,paddingBottom:14,flexDirection:"row",justifyContent:"space-between",alignItems:"center"},brand:{fontSize:25,fontWeight:"900",letterSpacing:3,color:C.text},muted:{color:C.muted,fontSize:12,marginTop:3},menuButton:{backgroundColor:C.panel2,borderColor:C.line,borderWidth:1,paddingHorizontal:14,paddingVertical:10,borderRadius:11},menuText:{color:C.text,fontWeight:"700",fontSize:12},tabs:{flexDirection:"row",paddingHorizontal:12,gap:6,borderBottomWidth:1,borderColor:C.line},tab:{flex:1,paddingVertical:13,alignItems:"center"},tabActive:{borderBottomWidth:2,borderColor:C.green},tabText:{color:C.muted,fontSize:13,fontWeight:"800"},content:{padding:14,gap:12,paddingBottom:30},card:{backgroundColor:C.panel,borderRadius:17,borderWidth:1,borderColor:C.line,padding:16,gap:11},eyebrow:{color:C.green,fontSize:10,fontWeight:"900",letterSpacing:2},scoreRow:{flexDirection:"row",alignItems:"baseline",justifyContent:"space-between"},score:{fontSize:48,fontWeight:"900",color:C.text},scoreSmall:{fontSize:17,color:C.muted,fontWeight:"500"},scoreCaption:{color:C.muted,fontSize:12},track:{height:9,backgroundColor:C.line,borderRadius:20,overflow:"hidden"},fill:{height:9,backgroundColor:C.green},metricGrid:{flexDirection:"row",gap:9},metricBox:{flex:1,backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:14,padding:13,alignItems:"center"},metric:{color:C.text,fontSize:22,fontWeight:"900"},heading:{color:C.text,fontWeight:"800",fontSize:16,flexShrink:1},sectionTitle:{color:C.text,fontWeight:"900",fontSize:20},input:{backgroundColor:C.bg,borderColor:C.line,borderWidth:1,borderRadius:11,padding:12,color:C.text,minHeight:46},multiline:{minHeight:84},btn:{backgroundColor:C.green,padding:13,borderRadius:11,alignItems:"center"},btnSecondary:{backgroundColor:C.panel2,borderWidth:1,borderColor:C.line},btnText:{color:C.text,fontWeight:"800",fontSize:13},taskRow:{paddingVertical:10,borderTopWidth:1,borderColor:C.line,flexDirection:"row",justifyContent:"space-between",gap:8,alignItems:"center"},taskText:{color:C.text,fontSize:14,flex:1},doneText:{color:C.green,textDecorationLine:"line-through"},historyRow:{paddingVertical:9,borderTopWidth:1,borderColor:C.line},historyTitle:{color:C.text,fontWeight:"700",fontSize:14},bodyText:{color:C.text,fontSize:13,lineHeight:19},cardTitleRow:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",gap:8},tag:{color:C.green,fontSize:9,fontWeight:"900",letterSpacing:1,backgroundColor:"#164b3b",paddingHorizontal:8,paddingVertical:5,borderRadius:20,overflow:"hidden"},warning:{color:C.red,fontSize:11},photo:{width:"100%",height:250,borderRadius:12,backgroundColor:C.panel2},footer:{padding:9,alignItems:"center",borderTopWidth:1,borderColor:C.line},footerText:{color:C.muted,fontSize:10},modalShade:{flex:1,backgroundColor:"#0009",justifyContent:"flex-start",alignItems:"flex-end",paddingTop:58,paddingHorizontal:14},menuPanel:{width:"88%",maxWidth:360,backgroundColor:C.panel,borderRadius:17,borderWidth:1,borderColor:C.line,padding:17,gap:14},close:{color:C.muted,fontSize:20,paddingHorizontal:5},smallNote:{color:C.muted,fontSize:10,lineHeight:16}
 });
