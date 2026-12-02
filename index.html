@@ -23,8 +23,8 @@ main{padding-top:15px}.view{display:none}.view.active{display:block}.card{backgr
 @media(min-width:650px){.app{padding-left:22px;padding-right:22px}.card{padding:20px}}
 </style></head>
 <body><div class="app">
-<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.0.5</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
-<nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="chat">Chat ✦</button></nav>
+<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.0.6</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
+<nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button></nav>
 <main>
 <section class="view active" id="home">
 <div class="card"><div class="eyebrow">TODAY'S PERFORMANCE</div><div class="scoreline"><div><div class="score"><span id="score">0</span><small> / 100</small></div><div class="muted" id="scoreText">Start your day with one small task.</div></div><div style="font-size:32px">🎯</div></div><div class="track"><div class="fill" id="scoreFill"></div></div><div class="stats"><div class="stat"><strong id="taskStat">0/0</strong><span>Tasks done</span></div><div class="stat"><strong id="activityStat">0</strong><span>Activities</span></div><div class="stat"><strong id="selfieStat">0</strong><span>Selfies</span></div></div></div>
@@ -41,31 +41,16 @@ main{padding-top:15px}.view{display:none}.view.active{display:block}.card{backgr
 <section class="view" id="history">
 <div class="row" style="margin:4px 2px 12px"><h2>Your history</h2><span class="muted" id="historyCount">0 records</span></div><div id="historyList"></div>
 </section>
-<section class="view" id="chat">
-  <div class="row" style="margin:4px 2px 12px"><h2>MYDAY AI Chat</h2><span class="badge">GEMINI AI</span></div>
-  <div class="card">
-    <div class="chatHint">First time setup: Google AI Studio-la create panna NEW API key inga enter panni save pannu. Key indha browser-la mattum store aagum.</div>
-    <input id="geminiKeyInput" class="field" type="password" placeholder="Paste your new Gemini API key">
-    <div class="row"><button class="btn secondary" id="saveGeminiKey">Save API key</button><span class="muted" id="geminiKeyStatus">Not configured</span></div>
-    <div class="chatHint">Un daily activities-a normal-ah sollu. Example: "Innaiku gym ponen", "Hosur ponen", "30 mins walking panninen". AI identify panni MYDAY History-la save pannum.</div>
-    <div class="chatBox" id="chatMessages"><div class="chatBubble ai">Hey machan! Innaiku enna pannina? Sollu, naan MYDAY-la note pannuren. 😊</div></div>
-    <div class="chatComposer"><textarea id="chatInput" class="field" placeholder="Innaiku enna pannina machan?" maxlength="1500"></textarea><button class="btn" id="chatSend">Send ↑</button></div>
-    <div class="status" id="chatStatus"></div>
-    <div class="chatHint">Chat messages and recognized activities are saved in your connected MYDAY folder.</div>
-  </div>
-</section>
 </main><div class="footer" id="storageStatus">Connect a folder from Menu to start saving your MYDAY data.</div></div>
 <div class="modal" id="menuModal"><div class="sheet"><div class="row"><h3>MYDAY Menu</h3><button class="btn secondary small" data-close="menuModal">Close</button></div><div class="menuSection"><div class="menuSectionTitle">FILE MANAGEMENT</div><button class="menuAction" id="openFileManager"><span class="menuIcon">📂</span><span>File Manager<span class="menuDesc">Browse folders, manage files and selfies</span></span></button><button class="menuAction" id="connectFolder"><span class="menuIcon">📁</span><span>Connect Device Folder<span class="menuDesc">Choose where MYDAY stores your data</span></span></button><button class="menuAction" id="refreshFolder"><span class="menuIcon">↻</span><span>Reconnect Saved Folder<span class="menuDesc">Restore access if browser permission is needed</span></span></button><p id="folderStatus" class="muted">No folder connected yet.</p></div><div class="menuSection"><div class="menuSectionTitle">MY DATA</div><div class="menuAction" style="cursor:default"><span class="menuIcon">🗂️</span><span>MYDAY Data<span class="menuDesc">Tasks, activity logs, notes and selfie images are saved in your connected folder</span></span></div></div><div class="menuSection"><div class="menuSectionTitle">BACKUP & TRANSFER</div><button class="menuAction" id="exportData"><span class="menuIcon">⬇️</span><span>Export MYDAY Data<span class="menuDesc">Download a JSON backup of your records</span></span></button></div></div></div>
 <div class="modal" id="fileManagerModal"><div class="fileSheet"><div class="row"><div><h3>📂 File Manager</h3><div class="muted" id="fileFolderName">No folder connected</div></div><button class="btn secondary small" id="closeFileManager">Close</button></div><div class="filePath" id="filePath">/</div><div class="fileToolbar"><button class="btn secondary small" id="fileUp">↑ Back</button><button class="btn secondary small" id="fileRefresh">↻ Refresh</button><button class="btn secondary small" id="fileNewFolder">＋ New folder</button></div><div id="fileList"><div class="fileEmpty">Connect a folder to browse its files.</div></div><div class="note">Files are managed directly inside your selected device folder. Delete action asks for confirmation.</div></div></div>
 <div class="modal" id="cameraModal"><div class="sheet"><div class="row"><h3>Take a selfie</h3><button class="btn secondary small" data-close="cameraModal">Close</button></div><video id="cameraVideo" autoplay playsinline muted></video><canvas id="cameraCanvas" hidden></canvas><button class="btn" id="captureBtn">Capture selfie</button><div class="note">Front camera use panna try pannum. Camera permission allow pannu.</div></div></div>
 <script>
 const DB_NAME='myday-folder-handles',STORE='handles',HANDLE_KEY='main';
-const GEMINI_API_KEY=()=>localStorage.getItem('myday-gemini-api-key')||'';
-const GEMINI_MODEL='gemini-3.7-flash';
 let dirHandle=null,stream=null;const photoUrls=new Map();
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const defaults=()=>({version:3,tasks:[],cards:[{id:'daily-task',title:'Daily Task',system:true},{id:'selfie-pick',title:'Selfie Pick',system:true}],entries:[],selfies:[],chatMessages:[]});
+const defaults=()=>({version:3,tasks:[],cards:[{id:'daily-task',title:'Daily Task',system:true},{id:'selfie-pick',title:'Selfie Pick',system:true}],entries:[],selfies:[]});
 let data=defaults();
 const $=id=>document.getElementById(id);
 function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
@@ -87,49 +72,12 @@ async function connectFolder(){if(!window.showDirectoryPicker){alert('Intha brow
 async function reconnect(){try{const h=await readHandle();if(!h){alert('Folder connect pannala. Connect folder press pannu.');return}await loadFolder(h,true);$('menuModal').classList.remove('open')}catch(e){alert('Folder access restore aagala. Connect folder use panni folder-ah select pannunga. '+e.message)}}
 function todayTasks(){return data.tasks.filter(t=>t.date===today())}
 function makeHistory(){return [...data.tasks.map(t=>({id:'t'+t.id,at:t.completedAt||t.createdAt,title:t.title,detail:t.completed?'Task completed':'Task added',kind:'Task'})),...data.entries.map(e=>({id:'e'+e.id,at:e.createdAt,title:e.title,detail:e.note||'Activity recorded',kind:'Activity'})),...data.selfies.map(m=>({id:'s'+m.id,at:m.createdAt,title:m.title,detail:m.note||'Selfie saved',kind:'Selfie',photoFile:m.photoFile}))].sort((a,b)=>b.at.localeCompare(a.at))}
-function render(){renderChat();const tasks=todayTasks(),done=tasks.filter(t=>t.completed).length,score=tasks.length?Math.round(done/tasks.length*100):0;$('score').textContent=score;$('scoreFill').style.width=score+'%';$('scoreText').textContent=score===100&&tasks.length?'All tasks completed. Super!':score?'Keep going — every task counts.':'Start your day with one small task.';$('taskStat').textContent=done+'/'+tasks.length;$('activityStat').textContent=data.entries.filter(e=>e.date===today()).length;$('selfieStat').textContent=data.selfies.filter(m=>m.date===today()).length;$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+function render(){const tasks=todayTasks(),done=tasks.filter(t=>t.completed).length,score=tasks.length?Math.round(done/tasks.length*100):0;$('score').textContent=score;$('scoreFill').style.width=score+'%';$('scoreText').textContent=score===100&&tasks.length?'All tasks completed. Super!':score?'Keep going — every task counts.':'Start your day with one small task.';$('taskStat').textContent=done+'/'+tasks.length;$('activityStat').textContent=data.entries.filter(e=>e.date===today()).length;$('selfieStat').textContent=data.selfies.filter(m=>m.date===today()).length;$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const taskHtml=tasks.slice(0,6).map(t=>'<div class="task"><span class="taskname '+(t.completed?'done':'')+'">'+esc(t.title)+'</span><span class="taskmeta">'+(t.completed?'Done':'Pending')+'</span></div>').join('');$('homeTasks').innerHTML=taskHtml||'<div class="empty">Innum daily task add pannala.</div>';
 $('taskList').innerHTML=data.tasks.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(t=>'<div class="task"><button class="check '+(t.completed?'done':'')+'" data-task="'+t.id+'">'+(t.completed?'✓':'')+'</button><div class="taskname '+(t.completed?'done':'')+'">'+esc(t.title)+'<div class="taskmeta">'+new Date(t.createdAt).toLocaleString()+'</div></div></div>').join('')||'<div class="empty">Add your first task above.</div>';
 $('customCards').innerHTML=data.cards.filter(c=>!c.system).map(c=>'<div class="card"><div class="activity-title">✦ '+esc(c.title)+'</div><textarea class="field" id="note-'+c.id+'" placeholder="What did you do? (optional)"></textarea><button class="btn log-card" data-card="'+c.id+'">＋ Log '+esc(c.title)+'</button></div>').join('');
 const hist=makeHistory();$('historyCount').textContent=hist.length+' records';$('historyList').innerHTML=hist.map(h=>'<div class="card"><div class="row"><div class="activity-title">'+esc(h.title)+'</div><span class="badge">'+h.kind.toUpperCase()+'</span></div><div class="muted">'+new Date(h.at).toLocaleString()+'</div><div style="margin-top:7px;font-size:13px">'+esc(h.detail)+'</div>'+(h.photoFile?'<img class="entry-photo" data-photo="'+esc(h.photoFile)+'" alt="Saved selfie" hidden>':'')+'</div>').join('')||'<div class="card empty">History inga empty-ah irukku. Activity add pannumbothu records varum.</div>';
 $('recent').innerHTML=hist.slice(0,3).map(h=>'<div class="entry"><div class="entry-title">'+esc(h.title)+'</div><div class="muted">'+h.kind+' · '+new Date(h.at).toLocaleString()+'</div></div>').join('')||'<div class="empty">No recent moments yet.</div>';hydratePhotos()}
-
-function renderChat(){
- const box=$('chatMessages');if(!box)return;
- const msgs=data.chatMessages||[];
- box.innerHTML=msgs.map(m=>'<div class="chatBubble '+(m.role==='user'?'user':'ai')+'">'+esc(m.text)+'<div class="chatTime">'+new Date(m.at).toLocaleString()+'</div></div>').join('')||'<div class="chatBubble ai">Hey machan! Innaiku enna pannina? Sollu, naan MYDAY-la note pannuren. 😊</div>';
- box.scrollTop=box.scrollHeight;
-}
-function parseAIJson(raw){const clean=String(raw||'').trim();const start=clean.indexOf('{'),end=clean.lastIndexOf('}');if(start<0||end<start)throw new Error('AI response format puriyala. Please try once more.');return JSON.parse(clean.slice(start,end+1))}
-function updateGeminiKeyStatus(){const saved=GEMINI_API_KEY();$('geminiKeyStatus').textContent=saved?'API key saved in this browser ✓':'Not configured'}
-$('saveGeminiKey').onclick=()=>{const key=$('geminiKeyInput').value.trim();if(!key){$('geminiKeyStatus').textContent='Paste a key first';return}localStorage.setItem('myday-gemini-api-key',key);$('geminiKeyInput').value='';updateGeminiKeyStatus();$('chatStatus').textContent='Gemini API ready machan!';};
-async function sendChat(){
- const input=$('chatInput'),message=input.value.trim();if(!message)return;
- if(!dirHandle){$('chatStatus').textContent='First Menu → Connect Device Folder pannu. Chat history save aaganum.';return}
- const apiKey=GEMINI_API_KEY();if(!apiKey){$('chatStatus').textContent='First Gemini API key enter panni Save API key click pannu.';return}
- const now=new Date().toISOString();
- const prior=[...(data.chatMessages||[]),{id:uid(),role:'user',text:message,at:now}];
- data={...data,chatMessages:prior};input.value='';renderChat();$('chatSend').disabled=true;$('chatStatus').textContent='Gemini AI yosichitu irukku...';
- try{
-  const history=prior.slice(-12).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}));
-  const prompt='You are MYDAY personal activity journal assistant. User speaks casual Tanglish, Tamil transliteration, or English. Understand daily life statements. Extract only activities the user says they actually did. Do not invent. Return ONLY valid JSON: {"reply":"short friendly Tanglish reply","activities":[{"title":"short activity title","note":"useful detail from message","date":"YYYY-MM-DD","location":"place or empty","category":"fitness|travel|work|learning|personal|other"}]}. If the message is a question, greeting, correction, or not a completed activity, activities must be []. For relative dates use current date '+today()+'. If user says today use '+today()+'. If location mentioned include it in location and note. Do not treat future plans as completed activities. Keep reply in friendly Tanglish.';
-  const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:prompt}]},contents:history,generationConfig:{temperature:0.2,responseMimeType:'application/json',maxOutputTokens:700}})});
-  const result=await response.json();if(!response.ok)throw new Error(result?.error?.message||('Gemini API error '+response.status));
-  const raw=result?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
-  const parsed=parseAIJson(raw),at=new Date().toISOString();
-  const newEntries=(Array.isArray(parsed.activities)?parsed.activities:[]).map(a=>({id:uid(),title:String(a.title||'Activity').slice(0,100),note:[a.note,a.location?'Location: '+a.location:''].filter(Boolean).join(' · ').slice(0,500),createdAt:at,date:/^\d{4}-\d{2}-\d{2}$/.test(a.date)?a.date:today(),source:'chat',category:a.category||'other'}));
-  const assistantMsg={id:uid(),role:'assistant',text:String(parsed.reply||'Seri machan, note panniten!').slice(0,1500),at:new Date().toISOString()};
-  const next={...data,entries:[...newEntries,...data.entries],chatMessages:[...prior,assistantMsg]};
-  if(await writeData(next))$('chatStatus').textContent=newEntries.length?newEntries.length+' activity saved in History ✓':'Chat saved ✓';
- }catch(e){
-  const msg='AI connect aagala: '+e.message;
-  const next={...data,chatMessages:[...prior,{id:uid(),role:'assistant',text:msg,at:new Date().toISOString()}]};
-  await writeData(next);$('chatStatus').textContent=msg;
- }finally{$('chatSend').disabled=false;renderChat()}
-}
-$('chatSend').onclick=sendChat;
-$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
-updateGeminiKeyStatus();
 
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
