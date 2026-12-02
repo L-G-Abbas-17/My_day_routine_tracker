@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "MYDAY Life OS",
+    "slug": "myday-life-os",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.abbas.myday",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#0b1020"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MYDAY needs photo access so you can save memories in your selected MYDAY folder.",
+          "cameraPermission": "MYDAY uses your camera when you choose to capture a memory."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MYDAY uses your location when you choose to record a place."
+        }
+      ]
+    ]
+  }
+}
