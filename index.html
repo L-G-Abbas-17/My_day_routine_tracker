@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020"><meta name="description" content="MYDAY — your personal life journal and daily performance tracker">
+<meta name="theme-color" content="#f7f8fc"><meta name="description" content="MYDAY — your personal life journal and daily performance tracker">
 <link rel="manifest" href="./manifest.webmanifest"><title>MYDAY — Your Personal Life</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151f33;--panel2:#1b2942;--line:#2b3a55;--text:#edf3ff;--muted:#9aa9c2;--green:#43d49a;--blue:#80aaff;--red:#ff8993}
@@ -21,9 +21,40 @@ main{padding-top:15px}.view{display:none}.view.active{display:block}.card{backgr
 .chatComposer button{width:78px;min-height:48px;margin:0}
 .chatHint{font-size:10px;color:var(--muted);margin:6px 2px}
 @media(min-width:650px){.app{padding-left:22px;padding-right:22px}.card{padding:20px}}.newsControls{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}.newsSearch{display:grid;grid-template-columns:1fr auto;gap:7px}.newsSearch .field{min-width:0}.newsSearch .btn{width:auto;margin:5px 0}.newsMeta{gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.newsCard{background:linear-gradient(145deg,#18243a,#131d30);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.newsCard h3{font-size:15px;line-height:1.45;margin:7px 0}.newsCard a{color:var(--text);text-decoration:none}.newsCard a:hover{color:var(--green)}.newsSource{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.5px}.newsDate{font-size:10px;color:var(--muted)}.newsAttribution{text-align:center;color:var(--muted);font-size:10px;padding:8px 4px 18px}.newsAttribution a{color:var(--green)}.newsEmpty{padding:22px;text-align:center;color:var(--muted);font-size:13px}@media(min-width:650px){.newsControls{grid-template-columns:180px 1fr}}.paperGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.paperOption{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#0e182a;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);min-height:68px}.paperOption.active{border-color:var(--green);background:#12352f;box-shadow:inset 0 0 0 1px #43d49a55}.paperTamil{font-weight:850;font-size:16px}.paperEnglish{font-size:10px;color:var(--muted)}.paperHeadlinesTitle{font-size:17px;font-weight:850}.paperHeadline{padding:13px 0;border-top:1px solid var(--line)}.paperHeadline:first-child{border-top:0}.paperHeadline a{color:var(--text);text-decoration:none;font-weight:750;font-size:14px;line-height:1.5}.paperHeadline a:hover{color:var(--green)}.paperHeadlineMeta{font-size:10px;color:var(--muted);margin-top:5px}.paperHeadlinesHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.paperHeadlinesHead .btn{width:auto}.newsEmpty{padding:18px 4px;text-align:center;color:var(--muted);font-size:13px}@media(min-width:650px){.paperGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* MYDAY v1.2.0 — clean white theme */
+:root{color-scheme:light;--bg:#f5f7fb;--panel:#ffffff;--panel2:#f0f3f8;--line:#e1e6ef;--text:#172033;--muted:#68758a;--green:#167a55;--blue:#3976d4;--red:#c83d4d}
+body{background:#f5f7fb;color:#172033}
+.menuSection,.tabs,.card,.newsCard,.sheet,.fileSheet,.stat,.paperOption,.filePath,.chatBubble.ai{background:#fff!important;color:#172033;border-color:#e1e6ef}
+.card{background:#fff!important;box-shadow:0 3px 14px #182b4510}
+.tabs{box-shadow:0 3px 12px #182b450b}
+.tab{color:#68758a}.tab.active{background:#e6f3ed;color:#167a55}
+.menu{background:#fff;color:#172033;border-color:#e1e6ef}
+.menuAction{color:#172033}.menuIcon{background:#f0f3f8}
+.menuSectionTitle,.eyebrow{color:#167a55}
+.versionTag{color:#167a55;background:#e8f5ef;border-color:#c9e7d8}
+.field{background:#f8fafc!important;color:#172033!important;border-color:#dce3ed}
+.field:focus{border-color:#6a9bda}
+.btn{background:#167a55;color:#fff}.btn.secondary{background:#f1f4f8;color:#263349;border-color:#dce3ed}
+.track{background:#e6ebf2}.stat{background:#f8fafc!important}
+.check{border-color:#9aa7b8;color:#fff}.check.done{background:#167a55;border-color:#167a55}
+.badge{color:#167a55;background:#e8f5ef}
+.chatBubble.user{background:#e8f5ef;border-color:#c9e7d8;color:#173b2d}
+.footer{color:#8792a3}
+.paperOption{border-color:#e1e6ef;border-left:4px solid var(--paper-accent,#cbd5e1);box-shadow:0 2px 8px #182b4508}
+.paperOption.active{border-color:var(--paper-accent);background:color-mix(in srgb,var(--paper-accent) 9%,white)!important;box-shadow:inset 0 0 0 1px var(--paper-accent)}
+.paperTamil{color:var(--paper-accent,#172033)}
+.paperEnglish,.paperHeadlineMeta{color:#68758a}
+#paperHeadlines{background:#fff;border:1px solid #e1e6ef;border-top:4px solid var(--paper-accent,#167a55);border-radius:15px;padding:15px}
+.paperHeadlinesTitle{color:var(--paper-accent,#172033)}
+.paperHeadline a{color:#172033}
+.paperHeadline a:hover,.paperHeadlineMeta a{color:var(--paper-accent)}
+#refreshPaper{background:color-mix(in srgb,var(--paper-accent) 10%,white);color:var(--paper-accent);border-color:color-mix(in srgb,var(--paper-accent) 28%,white)}
+.paperGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:650px){.paperGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
 <body><div class="app">
-<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.1.1</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
+<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.2.0</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
 <nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="news">News</button></nav>
 <main>
 <section class="view active" id="home">
@@ -39,6 +70,13 @@ main{padding-top:15px}.view{display:none}.view.active{display:block}.card{backgr
 <button class="paperOption" data-paper="hindutamil"><span class="paperTamil">இந்து தமிழ்</span><span class="paperEnglish">Hindu Tamil</span></button>
 <button class="paperOption" data-paper="vikatan"><span class="paperTamil">விகடன்</span><span class="paperEnglish">Vikatan</span></button>
 <button class="paperOption" data-paper="oneindia"><span class="paperTamil">ஒன் இந்தியா</span><span class="paperEnglish">Oneindia Tamil</span></button>
+<button class="paperOption" data-paper="bbctamil"><span class="paperTamil">பிபிசி தமிழ்</span><span class="paperEnglish">BBC Tamil</span></button>
+<button class="paperOption" data-paper="news18tamil"><span class="paperTamil">நியூஸ்18 தமிழ்</span><span class="paperEnglish">News18 Tamil</span></button>
+<button class="paperOption" data-paper="puthiyathalaimurai"><span class="paperTamil">புதிய தலைமுறை</span><span class="paperEnglish">Puthiya Thalaimurai</span></button>
+<button class="paperOption" data-paper="polimer"><span class="paperTamil">பாலிமர் நியூஸ்</span><span class="paperEnglish">Polimer News</span></button>
+<button class="paperOption" data-paper="maalaimalar"><span class="paperTamil">மாலை மலர்</span><span class="paperEnglish">Maalaimalar</span></button>
+<button class="paperOption" data-paper="abpnadu"><span class="paperTamil">ஏபிபி நாடு</span><span class="paperEnglish">ABP Nadu</span></button>
+<button class="paperOption" data-paper="zeetamil"><span class="paperTamil">ஜீ தமிழ் செய்திகள்</span><span class="paperEnglish">Zee Tamil News</span></button>
 </div></div>
 <div class="card" id="paperHeadlines"><div class="newsEmpty">Mela irukkura newspaper-la onna select pannunga.</div></div>
 <div class="newsAttribution">Headlines mattum display aagum. Full article original newspaper website-la open aagum.</div>
@@ -99,22 +137,32 @@ const hist=makeHistory();$('historyCount').textContent=hist.length+' records';$(
 $('recent').innerHTML=hist.slice(0,3).map(h=>'<div class="entry"><div class="entry-title">'+esc(h.title)+'</div><div class="muted">'+h.kind+' · '+new Date(h.at).toLocaleString()+'</div></div>').join('')||'<div class="empty">No recent moments yet.</div>';hydratePhotos()}
 
 const PAPERS={
- dinamalar:{name:'தினமலர்',english:'Dinamalar',domain:'dinamalar.com'},
- dailythanthi:{name:'தினத்தந்தி',english:'Daily Thanthi',domain:'dailythanthi.com'},
- dinamani:{name:'தினமணி',english:'Dinamani',domain:'dinamani.com'},
- hindutamil:{name:'இந்து தமிழ்',english:'Hindu Tamil',domain:'hindutamil.in'},
- vikatan:{name:'விகடன்',english:'Vikatan',domain:'vikatan.com'},
- oneindia:{name:'ஒன் இந்தியா',english:'Oneindia Tamil',domain:'tamil.oneindia.com',feed:'https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml'}
+ dinamalar:{name:'தினமலர்',english:'Dinamalar',domain:'dinamalar.com',color:'#d71920'},
+ dailythanthi:{name:'தினத்தந்தி',english:'Daily Thanthi',domain:'dailythanthi.com',color:'#e21d2b'},
+ dinamani:{name:'தினமணி',english:'Dinamani',domain:'dinamani.com',color:'#1671b8'},
+ hindutamil:{name:'இந்து தமிழ்',english:'Hindu Tamil',domain:'hindutamil.in',color:'#cf2027'},
+ vikatan:{name:'விகடன்',english:'Vikatan',domain:'vikatan.com',color:'#ed6b22'},
+ oneindia:{name:'ஒன் இந்தியா',english:'Oneindia Tamil',domain:'tamil.oneindia.com',color:'#e84b32',feed:'https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml'},
+ bbctamil:{name:'பிபிசி தமிழ்',english:'BBC Tamil',domain:'bbc.com/tamil',color:'#b80000'},
+ news18tamil:{name:'நியூஸ்18 தமிழ்',english:'News18 Tamil',domain:'tamil.news18.com',color:'#e31e24'},
+ puthiyathalaimurai:{name:'புதிய தலைமுறை',english:'Puthiya Thalaimurai',domain:'puthiyathalaimurai.com',color:'#087b55'},
+ polimer:{name:'பாலிமர் நியூஸ்',english:'Polimer News',domain:'polimernews.com',color:'#184c9b'},
+ maalaimalar:{name:'மாலை மலர்',english:'Maalaimalar',domain:'maalaimalar.com',color:'#c51f32'},
+ abpnadu:{name:'ஏபிபி நாடு',english:'ABP Nadu',domain:'tamil.abplive.com',color:'#8b2f91'},
+ zeetamil:{name:'ஜீ தமிழ் செய்திகள்',english:'Zee Tamil News',domain:'zeenews.india.com/tamil',color:'#6a3fa0'}
 };
 let activePaper=localStorage.getItem('myday-selected-tamil-paper')||'';
-let paperBusy=false;
-function paperFeedUrl(id){const p=PAPERS[id];if(p.feed)return p.feed;const q='site:'+p.domain;const u=new URL('https://news.google.com/rss/search');u.searchParams.set('q',q);u.searchParams.set('hl','ta');u.searchParams.set('gl','IN');u.searchParams.set('ceid','IN:ta');return u.toString()}
+let paperRequestId=0;
+function paperFeedUrl(id){const p=PAPERS[id];const u=new URL('https://news.google.com/rss/search');u.searchParams.set('q','site:'+p.domain+' Tamil news');u.searchParams.set('hl','ta');u.searchParams.set('gl','IN');u.searchParams.set('ceid','IN:ta');return u.toString()}
+function paperFeedUrls(id){const p=PAPERS[id],google=paperFeedUrl(id);return p.feed?[p.feed,google]:[google]}
 function parsePaperXml(xml){const doc=new DOMParser().parseFromString(xml,'text/xml');if(doc.querySelector('parsererror'))throw new Error('RSS feed format invalid');return [...doc.querySelectorAll('item')].map(item=>({title:item.querySelector('title')?.textContent?.trim()||'',link:item.querySelector('link')?.textContent?.trim()||'',date:item.querySelector('pubDate')?.textContent?.trim()||item.querySelector('dc\\:date')?.textContent?.trim()||''})).filter(x=>x.title&&x.link)}
 function paperDate(value){if(!value)return 'Date unavailable';const d=new Date(value);return Number.isNaN(d.getTime())?'Date unavailable':d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
-function renderPaperSelection(){document.querySelectorAll('[data-paper]').forEach(b=>b.classList.toggle('active',b.dataset.paper===activePaper))}
-function renderPaperHeadlines(paper,items){const box=$('paperHeadlines');const title=esc(PAPERS[paper].name);if(!items.length){box.innerHTML='<div class="paperHeadlinesHead"><div class="paperHeadlinesTitle">'+title+'</div><button class="btn secondary small" id="refreshPaper">↻ Refresh</button></div><div class="newsEmpty">Ippo headlines kidaikkala. Konjam neram kazhichu refresh pannunga.</div>';bindPaperRefresh();return}box.innerHTML='<div class="paperHeadlinesHead"><div><div class="paperHeadlinesTitle">'+title+'</div><div class="muted">'+items.length+' headlines</div></div><button class="btn secondary small" id="refreshPaper">↻ Refresh</button></div>'+items.slice(0,25).map(item=>{let link='#';try{const u=new URL(item.link);if(u.protocol==='https:'||u.protocol==='http:')link=u.href}catch{}return '<article class="paperHeadline"><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a><div class="paperHeadlineMeta">'+esc(paperDate(item.date))+' · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Read original ↗</a></div></article>'}).join('');bindPaperRefresh()}
+function applyPaperTheme(id){const p=PAPERS[id];document.querySelectorAll('[data-paper]').forEach(b=>{const selected=b.dataset.paper===id;b.classList.toggle('active',selected);b.style.setProperty('--paper-accent',PAPERS[b.dataset.paper]?.color||'#64748b')});const box=$('paperHeadlines');box.style.setProperty('--paper-accent',p?.color||'#64748b');box.style.borderTop='4px solid '+(p?.color||'#64748b')}
+function renderPaperSelection(){applyPaperTheme(activePaper)}
+function renderPaperHeadlines(paper,items){const box=$('paperHeadlines');const title=esc(PAPERS[paper].name);box.style.setProperty('--paper-accent',PAPERS[paper].color);if(!items.length){box.innerHTML='<div class="paperHeadlinesHead"><div class="paperHeadlinesTitle">'+title+'</div><button class="btn secondary small" id="refreshPaper">↻ Refresh</button></div><div class="newsEmpty">Ippo headlines kidaikkala. Konjam neram kazhichu refresh pannunga.</div>';bindPaperRefresh();return}box.innerHTML='<div class="paperHeadlinesHead"><div><div class="paperHeadlinesTitle">'+title+'</div><div class="muted">'+items.length+' headlines</div></div><button class="btn secondary small" id="refreshPaper">↻ Refresh</button></div>'+items.slice(0,25).map(item=>{let link='#';try{const u=new URL(item.link);if(u.protocol==='https:'||u.protocol==='http:')link=u.href}catch{}return '<article class="paperHeadline"><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a><div class="paperHeadlineMeta">'+esc(paperDate(item.date))+' · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Read original ↗</a></div></article>'}).join('');bindPaperRefresh()}
 function bindPaperRefresh(){const b=$('refreshPaper');if(b)b.onclick=()=>loadPaper(activePaper,true)}
-async function loadPaper(id,force=false){if(!PAPERS[id]||paperBusy)return;activePaper=id;localStorage.setItem('myday-selected-tamil-paper',id);renderPaperSelection();const box=$('paperHeadlines');box.innerHTML='<div class="paperHeadlinesTitle">'+esc(PAPERS[id].name)+'</div><div class="newsEmpty">Latest headlines load aagudhu…</div>';paperBusy=true;try{const feed=paperFeedUrl(id);const response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store'});if(!response.ok)throw new Error('News feed HTTP '+response.status);const xml=await response.text();const items=parsePaperXml(xml);if(activePaper!==id)return;renderPaperHeadlines(id,items);if(!items.length)throw new Error('Indha newspaper feed-la headlines available illa.');}catch(error){if(activePaper===id){box.innerHTML='<div class="paperHeadlinesHead"><div class="paperHeadlinesTitle">'+esc(PAPERS[id].name)+'</div><button class="btn secondary small" id="refreshPaper">↻ Retry</button></div><div class="newsEmpty">Headlines load panna mudiyala.<br>'+esc(error.message)+'<br><span class="muted">Internet connection check pannitu retry pannunga.</span></div>';bindPaperRefresh()}}finally{paperBusy=false}}
+async function fetchPaperFeed(id){let lastError;for(const feed of paperFeedUrls(id)){const urls=['https://proxy.cors.dev/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];for(const url of urls){try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('Feed HTTP '+response.status);const items=parsePaperXml(await response.text());if(items.length)return items;lastError=new Error('Feed returned no headlines')}catch(error){lastError=error}}}throw lastError||new Error('News feed unavailable')}
+async function loadPaper(id,force=false){if(!PAPERS[id])return;activePaper=id;const requestId=++paperRequestId;localStorage.setItem('myday-selected-tamil-paper',id);renderPaperSelection();const box=$('paperHeadlines');box.innerHTML='<div class="paperHeadlinesTitle">'+esc(PAPERS[id].name)+'</div><div class="newsEmpty">Latest headlines load aagudhu…</div>';try{const items=await fetchPaperFeed(id);if(requestId!==paperRequestId)return;renderPaperHeadlines(id,items)}catch(error){if(requestId===paperRequestId){box.style.setProperty('--paper-accent',PAPERS[id].color);box.innerHTML='<div class="paperHeadlinesHead"><div class="paperHeadlinesTitle">'+esc(PAPERS[id].name)+'</div><button class="btn secondary small" id="refreshPaper">↻ Retry</button></div><div class="newsEmpty">Headlines load panna mudiyala.<br>'+esc(error.message)+'<br><span class="muted">Internet connection check pannitu retry pannunga.</span></div>';bindPaperRefresh()}}}
 document.querySelectorAll('[data-paper]').forEach(b=>b.addEventListener('click',()=>loadPaper(b.dataset.paper)));
 if(activePaper&&PAPERS[activePaper])renderPaperSelection();
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
