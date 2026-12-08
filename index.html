@@ -68,7 +68,7 @@ body{background:#f5f7fb;color:#172033}
 .newsArticleRead{display:inline-block;margin-top:10px;color:var(--paper-accent,#167a55);font-size:12px;font-weight:800;text-decoration:none}
 </style></head>
 <body><div class="app">
-<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.2.1</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
+<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.3.0</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
 <nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="news" onclick="document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===this));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='news'));document.getElementById('addWidgetFab').style.display='none'">News</button></nav>
 <main>
 <section class="view active" id="home">
