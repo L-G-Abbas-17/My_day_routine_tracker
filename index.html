@@ -73,7 +73,7 @@ body{background:#f5f7fb;color:#172033}
 .newsPdfHint{font-size:10px;color:#68758a;margin:-7px 2px 14px}
 </style></head>
 <body><div class="app">
-<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.5.0</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
+<header><div><div class="brand">MYDAY</div><div class="tagline">Your day. Your progress. Your memories.</div></div><div class="menuWrap"><span class="versionTag" id="appVersion">v1.6.0</span><button class="menu" id="menuBtn">☰ Menu</button></div></header>
 <nav class="tabs"><button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="news" onclick="document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===this));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='news'));document.getElementById('addWidgetFab').style.display='none'">News</button></nav>
 <main>
 <section class="view active" id="home">
@@ -86,16 +86,16 @@ body{background:#f5f7fb;color:#172033}
 <button class="paperOption" data-paper="dinamalar"><span class="paperTamil">தினமலர்</span><span class="paperEnglish">Dinamalar</span></button>
 <button class="paperOption" data-paper="dailythanthi"><span class="paperTamil">தினத்தந்தி</span><span class="paperEnglish">Daily Thanthi</span></button>
 <button class="paperOption" data-paper="dinamani"><span class="paperTamil">தினமணி</span><span class="paperEnglish">Dinamani</span></button>
-<button class="paperOption" data-paper="hindutamil"><span class="paperTamil">இந்து தமிழ்</span><span class="paperEnglish">Hindu Tamil</span></button>
-<button class="paperOption" data-paper="vikatan"><span class="paperTamil">விகடன்</span><span class="paperEnglish">Vikatan</span></button>
+
+
 <button class="paperOption" data-paper="oneindia"><span class="paperTamil">ஒன் இந்தியா</span><span class="paperEnglish">Oneindia Tamil</span></button>
-<button class="paperOption" data-paper="bbctamil"><span class="paperTamil">பிபிசி தமிழ்</span><span class="paperEnglish">BBC Tamil</span></button>
-<button class="paperOption" data-paper="news18tamil"><span class="paperTamil">நியூஸ்18 தமிழ்</span><span class="paperEnglish">News18 Tamil</span></button>
-<button class="paperOption" data-paper="puthiyathalaimurai"><span class="paperTamil">புதிய தலைமுறை</span><span class="paperEnglish">Puthiya Thalaimurai</span></button>
-<button class="paperOption" data-paper="polimer"><span class="paperTamil">பாலிமர் நியூஸ்</span><span class="paperEnglish">Polimer News</span></button>
-<button class="paperOption" data-paper="maalaimalar"><span class="paperTamil">மாலை மலர்</span><span class="paperEnglish">Maalaimalar</span></button>
-<button class="paperOption" data-paper="abpnadu"><span class="paperTamil">ஏபிபி நாடு</span><span class="paperEnglish">ABP Nadu</span></button>
-<button class="paperOption" data-paper="zeetamil"><span class="paperTamil">ஜீ தமிழ் செய்திகள்</span><span class="paperEnglish">Zee Tamil News</span></button>
+
+
+
+
+
+
+
 </div></div>
 <div class="card" id="paperHeadlines"><div class="newsEmpty">Mela irukkura newspaper-la onna select pannunga.</div></div>
 <div class="newsAttribution">Headlines mattum display aagum. Full article original newspaper website-la open aagum.</div>
@@ -167,16 +167,7 @@ const PAPERS={
  dinamalar:{name:'தினமலர்',english:'Dinamalar',domain:'dinamalar.com',color:'#d71920',officialEpaper:'https://ipaper.dinamalar.com/i/'},
  dailythanthi:{name:'தினத்தந்தி',english:'Daily Thanthi',domain:'dailythanthi.com',color:'#e21d2b',officialEpaper:'https://epaper.dailythanthi.com/'},
  dinamani:{name:'தினமணி',english:'Dinamani',domain:'dinamani.com',color:'#1671b8',officialEpaper:'https://epaper.dinamani.com/'},
- hindutamil:{name:'இந்து தமிழ்',english:'Hindu Tamil',domain:'hindutamil.in',color:'#cf2027'},
- vikatan:{name:'விகடன்',english:'Vikatan',domain:'vikatan.com',color:'#ed6b22'},
- oneindia:{name:'ஒன் இந்தியா',english:'Oneindia Tamil',domain:'tamil.oneindia.com',color:'#e84b32',feed:'https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml'},
- bbctamil:{name:'பிபிசி தமிழ்',english:'BBC Tamil',domain:'bbc.com/tamil',color:'#b80000',feed:'https://feeds.bbci.co.uk/tamil/rss.xml'},
- news18tamil:{name:'நியூஸ்18 தமிழ்',english:'News18 Tamil',domain:'tamil.news18.com',color:'#e31e24'},
- puthiyathalaimurai:{name:'புதிய தலைமுறை',english:'Puthiya Thalaimurai',domain:'puthiyathalaimurai.com',color:'#087b55'},
- polimer:{name:'பாலிமர் நியூஸ்',english:'Polimer News',domain:'polimernews.com',color:'#184c9b'},
- maalaimalar:{name:'மாலை மலர்',english:'Maalaimalar',domain:'maalaimalar.com',color:'#c51f32'},
- abpnadu:{name:'ஏபிபி நாடு',english:'ABP Nadu',domain:'tamil.abplive.com',color:'#8b2f91'},
- zeetamil:{name:'ஜீ தமிழ் செய்திகள்',english:'Zee Tamil News',domain:'zeenews.india.com/tamil',color:'#6a3fa0'}
+ oneindia:{name:'ஒன் இந்தியா',english:'Oneindia Tamil',domain:'tamil.oneindia.com',color:'#e84b32',feed:'https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml'}
 };
 let activePaper=localStorage.getItem('myday-selected-tamil-paper')||'';
 let paperRequestId=0;
