@@ -528,7 +528,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 </head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.3.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.3.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1885,7 +1885,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.3.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.3.1");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2148,7 +2148,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.3.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.3.1"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -2242,11 +2242,6 @@ function rulesCard(b){
 function renderWater(){var c=document.getElementById("waterBox");if(!c)return;c.innerHTML="";var d=el("div","glass dn");waterCard(d);c.appendChild(d)}
 function renderCare(){var c=document.getElementById("careBox");if(!c)return;c.innerHTML="";var a=el("div","glass dn");careDailyCard(a);c.appendChild(a);var w=el("div","glass dn");weeklyCard(w);c.appendChild(w);var r=el("div","glass dn");rulesCard(r);c.appendChild(r)}
 function renderFood(){var c=document.getElementById("foodBox");if(!c)return;c.innerHTML="";var d=el("div","glass dn");foodCard(d);c.appendChild(d)}
-function renderHomeExtra(){
-  var c=document.getElementById("homeExtra");if(!c)return;c.innerHTML="";
-  if(sel!==today){c.appendChild(el("div","nmsg","Water, food and care are for today only."));return}
-  [waterCard,foodCard,careDailyCard,weeklyCard].forEach(function(f){var d=el("div","glass dn");f(d);c.appendChild(d)});
-}
 var _render=render;render=function(){_render();renderHomeExtra()};
 var hist=ld("hist_v1",[]),histSt={date:"",kind:""};
 function hset(id,k,x,on,t){
@@ -2522,7 +2517,7 @@ function nowCard(b){
 }
 function renderHomeExtra(){
   var c=document.getElementById("homeExtra");if(!c)return;c.innerHTML="";
-  [[nowCard],[waterCard,"home"],[foodCard,"home"],[careDailyCard],[weeklyCard]].forEach(function(p){var d=el("div","glass dn");p[0](d,p[1]);c.appendChild(d)});
+  var d=el("div","glass dn");nowCard(d);c.appendChild(d);
 }
 /* ---------- health overview ---------- */
 function healthScore(){
