@@ -528,7 +528,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 </head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.2.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.3.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1885,7 +1885,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.2.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.3.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2148,7 +2148,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.2.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.3.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -2185,7 +2185,7 @@ function careTick(id,on){var k=dstr(0),d=care[k]||(care[k]={});if(on)d[id]=1;els
 function weekAdd(id,n){var k=wkKey(),d=careW[k]||(careW[k]={});d[id]=Math.max(0,Math.min(14,(d[id]||0)+n));sv("careweek_v1",careW);var z=CW.filter(function(y){return y[0]===id})[0],lb=z?z[2]:id;if(n>0)hadd("📅 Weekly",lb+" +"+n);else hdel("📅 Weekly",lb)}
 function syncPray(k){var n=Object.keys(pr[k]||{}).length,s=store[k]||(store[k]={}),v=n>=5;if(!!s.pray!==v){if(v)s.pray=true;else delete s.pray;sv("routine_v1",store)}render()}
 function movieSeen(t){if(String(t).indexOf("🎬")!==0)return;var k=dateKey(today),s=store[k]||(store[k]={});if(!s.movie){s.movie=true;sv("routine_v1",store)}render()}
-function upd(){render();rr();if(curSec==="water")renderWater();if(curSec==="care")renderCare();if(curSec==="food")renderFood()}
+function upd(){render();rr();if(curSec==="health")renderHealth();if(curSec==="water")renderWater();if(curSec==="care")renderCare();if(curSec==="food")renderFood()}
 function waterCard(b){
   var k=dstr(0),d=wsl[k]||{},q=waterDone(k),h=el("div","mvh");
   h.appendChild(el("span",0,"💧 Water"));h.appendChild(el("em",0,q+" / "+target(k)+" tumblers · "+(q*0.25).toFixed(2)+" / 2.5 L"));b.appendChild(h);
@@ -3083,6 +3083,29 @@ var lastDay=isoToday();installPages();document.addEventListener("visibilitychang
 .wxCheck[aria-pressed=true] i{background:var(--ink);color:var(--bg1);border:0}
 .wxCheck[aria-pressed=true] span{color:var(--muted);text-decoration:line-through}
 .wxCheck span{flex:1;margin-left:9px}.wxGroup+.wxGroup{margin-left:4px}.wxChips .wxPick+.wxPick{margin-left:3px}.wxChips{gap:3px}
+#healthBox,#dash{--ink:var(--c1)}
+.pulseHead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px;font-weight:700;font-size:16px}
+.pulseHead button{color:var(--c1);background:none;border:0;font-size:13px;padding:9px 0 9px 6px}
+.pulseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pulseCell{display:flex;align-items:center;border:1px solid var(--cardb);background:var(--card);border-radius:17px;padding:10px;min-width:0}
+.pulseCell button{background:none;border:0;color:var(--text);padding:0;min-height:44px}
+.pulseCell .pcMain{flex:1;min-width:0;text-align:left;font-size:13px}
+.pcMain strong{display:block;font-size:15px;margin:2px 0 7px;letter-spacing:-.3px}
+.pcMain span{color:var(--hue);font-size:12px}
+.pulseCell .pcAdd{color:var(--hue);font-size:21px;min-width:35px;background:var(--tint);border-radius:13px;margin-left:6px}
+.pcBar{display:block;background:var(--cardb);height:4px;border-radius:10px;overflow:hidden}.pcBar i{display:block;height:100%;background:var(--hue)}
+#healthBox .wxHero{background:linear-gradient(115deg,#152950,#363070 72%,#513a93)}
+.pulseDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.pulseDays button{padding:7px 0;color:var(--muted);font-size:11px;border:1px solid transparent;background:transparent;border-radius:12px}
+.pulseDays button[aria-pressed=true]{color:var(--c1);border-color:var(--c1);background:var(--tint)}
+.pulseDays i{display:flex;align-items:flex-end;margin:6px auto;width:9px;background:var(--cardb);height:53px;border-radius:8px;overflow:hidden}
+.pulseDays b{display:block;width:100%;background:linear-gradient(var(--c1),var(--c2));border-radius:8px}
+#dash .dashTop{margin:0}#dash .pulseHead{margin-top:6px}
+#s-home .hero{cursor:pointer;border-radius:22px}
+#s-home .next small{letter-spacing:1.8px}
+.pulseBands{display:flex;align-items:center;margin:11px 0;font-size:13px}
+.pulseBands span{width:60px}.pulseBands strong{width:43px;text-align:right}.pulseBands .pcBar{flex:1;height:7px}
+@media(max-width:360px){.pulseCell{padding:8px}.pcMain strong{font-size:13px}.pulseCell .pcAdd{min-width:31px;margin-left:3px}}
 </style>
 <script>
 (()=>{
@@ -3167,6 +3190,71 @@ function draw(kind,fn){
 }
 renderWater=()=>draw('water',water);renderFood=()=>draw('food',food);renderCare=()=>draw('care',careView);
 renderWater();renderFood();renderCare()
+const hues=['var(--c1)','var(--done)','var(--c2)','var(--text)'],names=['Water','Food','Care','Sleep'],ids=['water','food','care','care'];
+function readings(i){
+ const k=dstr(i),f=foodChecks(k),s=sl.log[k],h=s?hrs(s.s,s.w):0,g=target(k),w=waterDone(k),n=['protein','veg','fruit'].filter(x=>f[x]).length,c=CD.filter(z=>care[k]?.[z[0]]).length;
+ const a=[Math.min(1,w/g),n/3,c/CD.length,+(h>=7&&h<=9)];
+ return {a,score:Math.round(a.reduce((x,y)=>x+y,0)*25),values:[w+' / '+g,n+' / 3 groups',c+' / '+CD.length+' done',s?h.toFixed(1)+' h':'No log']}
+}
+function quick(i){
+ if(i===3)return sleepSheet();
+ sheet(['Log water','Choose a meal','Daily care'][i],(b,close)=>{
+ const k=dstr(0);
+ if(i===0){
+ const input=field(b,'Volume in ml','number',wset.ml||250);
+ const group=div('wxChips');b.append(group);
+ for(const n of new Set([125,wset.ml||250,500,750]))btn(group,n+' ml',()=>input.value=n);
+ const error=div('nmsg');b.append(error);
+ btn(b,'Log drink',()=>{const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>5000){error.textContent='Enter 1–5000 ml.';return}close();addBottle(n)},'sbtn')
+ }else if(i===1){
+ for(const [m,icon,time] of MEALS)btn(b,icon+' '+m+' · '+time,()=>{close();mealSheet(m)},'sbtn').style.width='100%'
+ }else{
+ for(const [id,icon,t] of CD){const done=!!care[k]?.[id];btn(b,(done?'✓  ':'○  ')+t,()=>{close();careTick(id,!done);upd()},done?'sbtn':'chip').style.cssText='width:100%;min-height:44px;text-align:left'}
+ }
+ })
+}
+function grid(b,home){
+ const r=readings(0),g=div('pulseGrid');
+ names.forEach((name,i)=>{
+ if(home&&prefs[ids[i]]===false)return;
+ const cell=div('pulseCell');cell.style.setProperty('--hue',hues[i]);
+ const main=btn(cell,'',()=>i===3?sleepSheet():goSec(ids[i]),'pcMain'),bar=el('span','pcBar'),fill=el('i');fill.style.width=r.a[i]*100+'%';bar.append(fill);
+ main.append(el('span',0,name),el('strong',0,r.values[i]),bar);
+ btn(cell,'+',()=>quick(i),'pcAdd').setAttribute('aria-label','Log '+name);g.append(cell)
+ });b.append(g)
+}
+let selectedDay=0;
+renderHealth=function(){
+ const root=$r('healthBox');root.innerHTML='';const b=div('wx');root.append(b);
+ const s=healthScore(),weekly=[s.water,s.food,s.care,s.sleep],lowest=Math.min(...weekly),focus=names.filter((_,i)=>weekly[i]===lowest);
+ const h=div('wxHero'),copy=div('wxCopy');copy.append(div('wxOver','Health · 7 days'),div('wxBig',s.all+'%'),div('wxHint','Routine score'),div('wxHint',lowest===100?'All goals reached':focus.length===1?'Focus on '+focus[0].toLowerCase():'Lowest score · '+lowest+'%'));h.append(copy);
+ let svg='<svg viewBox="0 0 150 150" aria-hidden="true">';
+ weekly.forEach((v,i)=>{const r=64-i*14,len=2*Math.PI*r;svg+='<circle cx="75" cy="75" r="'+r+'" stroke="#ffffff22" stroke-width="10" fill="none"/>';if(v)svg+='<circle cx="75" cy="75" r="'+r+'" stroke="'+['#62d9fa','#51dfbf','#bcacff','#fff'][i]+'" stroke-width="10" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="'+len*v/100+' '+len+'" fill="none"/>'});
+ h.insertAdjacentHTML('beforeend',svg+'<path d="M59 76h9l5-11 6 21 4-10h8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>');b.append(h);
+ heading(b,'Today','Tap + to log');grid(b,false);
+ const box=div('wxBox'),days=div('pulseDays');heading(b,'Last 7 days','Tap a day');b.append(box);box.append(days);
+ for(let i=6;i>=0;i--){const v=readings(i),date=new Date();date.setDate(date.getDate()-i);
+ const a=btn(days,i?date.toLocaleDateString('en',{weekday:'short'}):'Today',()=>{selectedDay=i;renderHealth()},'dayChoice');a.setAttribute('aria-pressed',String(i===selectedDay));const col=el('i'),fill=el('b');fill.style.height=v.score+'%';col.append(fill);a.append(col,document.createTextNode(v.score+'%'))}
+ const day=readings(selectedDay),date=new Date();date.setDate(date.getDate()-selectedDay);
+ heading(box,date.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),day.score+'% logged');
+ const summary=div('wxChips');for(let i=0;i<4;i++){const line=el('small',0,names[i]+' · '+day.values[i]);line.style.width='47%';summary.append(line)}box.append(summary);
+ heading(b,'Weekly progress','Goal completion');
+ weekly.forEach((v,i)=>{const row=div('pulseBands'),bar=div('pcBar'),fill=el('i');fill.style.width=v+'%';fill.style.background=hues[i];bar.append(fill);row.append(el('span',0,names[i]),bar,el('strong',0,v+'%'));b.append(row)});
+ b.append(el('small',0,'Unlogged days count as zero. Sleep counts when you log 7–9 hours.'));
+ const more=el('details','wxMore');more.append(el('summary',0,'Today’s reminders & water schedule'));const now=div('glass dn'),waterPanel=div('glass dn');nowCard(now);waterCard(waterPanel,'home');more.append(now,waterPanel);root.append(more)
+};
+const baseDash=dashboard;
+dashboard=function(items,st){
+ baseDash(items,st);const b=$r('dash'),old=b.querySelector('.metrics'),area=div('pulseArea'),head=div('pulseHead','Today’s health');
+ btn(head,'7 days · '+healthScore().all+'%  ›',()=>goSec('health'));area.append(head);grid(area,true);old.replaceWith(area);
+ const prayer=document.querySelector('#list .prayers');if(prayer&&prefs.devotion!==false){const link=btn(area,'Prayer tracker  ·  '+Object.keys(pr[dstr(0)]||{}).length+'/5   ›',()=>goSec('devotion'),'chip');link.style.marginTop='10px'}
+ const hero=document.querySelector('#s-home .hero');hero.setAttribute('role','button');hero.tabIndex=0;hero.setAttribute('aria-label','Jump to next routine');
+ const next=items.find(x=>!st[x.id]&&x.t===$r('nt').textContent);
+ const nextBox=Array.from(document.querySelectorAll("#list input")).find(x=>!x.checked&&x.getAttribute("aria-label")===next?.t);if(nextBox){document.querySelectorAll("#list .next-on").forEach(x=>x.classList.remove("next-on"));nextBox.closest("label").classList.add("next-on")}
+ hero.onclick=()=>{const target=Array.from(document.querySelectorAll('#list input')).find(x=>!x.checked&&x.getAttribute('aria-label')===next?.t);(target||$r('list')).scrollIntoView({block:'center',behavior:'smooth'});if(target)target.focus({preventScroll:true})};
+ hero.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hero.click()}}
+};
+render();if(curSec==='health')renderHealth();
 })();
 </script>
 
