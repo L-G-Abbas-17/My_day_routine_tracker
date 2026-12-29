@@ -528,7 +528,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 </head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.0.5</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.1.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1885,7 +1885,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.5");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.1.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2148,7 +2148,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.5"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.1.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -3045,94 +3045,77 @@ function personalHistory(){
 var lastDay=isoToday();installPages();document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});tick();setInterval(tick,15000);render();renderMarvel();renderNews();renderDeen();renderBook();renderInsta();renderPapers();renderLife();renderSports();renderBackup();initNav();
 </script>
 <style>
-#waterBox,#foodBox,#careBox{--accent:#22e1ff}
-#foodBox{--accent:#4ce0a2}
-#careBox{--accent:#a855ff}
-.routineHero{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:22px;padding:20px;margin:0 0 14px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 16%,#101829),#131a30);color:#f1f6ff;box-shadow:0 8px 24px #0002}
-.routineHero:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #ffffff18;border-radius:50%;right:-54px;top:-62px;pointer-events:none}
-.rhLabel{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700}
-.rhMain{display:flex;align-items:center;gap:14px;margin-top:12px}
-.rhText{flex:1;min-width:0}
-.rhTitle{font-size:25px;font-weight:750;line-height:1.18}
-.rhSub{font-size:13px;color:#c2cde2;margin-top:5px}
-.rhRing{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--accent) var(--pct),#ffffff20 0)}
-.rhRing span{background:#152039;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700}
-.rhPills{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
-.rhPills span{border:1px solid #ffffff20;background:#ffffff0d;border-radius:20px;padding:6px 10px;font-size:12px}
-#waterBox>.glass,#foodBox>.glass,#careBox>.glass{border-radius:19px;border-top:2px solid color-mix(in srgb,var(--accent) 60%,transparent)}
-#waterBox .wrow,#foodBox .wrow,#careBox .wrow{border-radius:10px;margin:4px 0;padding:10px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
-#waterBox h4,#foodBox h4,#careBox h4{color:var(--accent);margin:17px 0 8px}
-#waterBox .mvh,#foodBox .mvh,#careBox .mvh{gap:8px;flex-wrap:wrap}
-@media(prefers-color-scheme:light){.routineHero{color:#152039;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 18%,white),#f5f7ff)}.rhSub{color:#465571}.rhRing span{background:#f5f7ff}.rhPills span{border-color:#64748b44} .rhLabel{color:#425879}}
+#waterBox{--tone:#22e1ff}#foodBox{--tone:#4ce0a2}#careBox{--tone:#a855ff}
+.trackDesk{border:1px solid var(--cardb);border-radius:20px;background:var(--card);padding:16px;margin-bottom:12px}
+.tdTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tdTitle{font-size:22px;font-weight:700}
+.tdSub{font-size:12px;color:var(--muted);margin-top:4px}
+.tdMeter{height:8px;background:var(--cardb);border-radius:10px;margin:14px 0;overflow:hidden}
+.tdMeter i{display:block;height:100%;background:var(--tone);border-radius:10px}
+.tdAction{background:var(--tone);color:#102030;border:0;border-radius:12px;font-weight:700;padding:12px 15px;min-height:44px;cursor:pointer}
+.tdGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tdTile{border:1px solid var(--cardb);background:transparent;color:inherit;text-align:left;border-radius:12px;padding:12px;min-height:54px;cursor:pointer}
+.tdTile small{display:block;color:var(--muted);margin-top:4px}
+.tdTile b{color:var(--tone)}
+.tdLog{margin-top:12px}
+.tdLine{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--cardb);padding:9px 0;font-size:13px}
+.tdDetails>summary{padding:12px;cursor:pointer;font-weight:600}
 </style>
 <script>
 (function(){
- function hero(root,label,title,sub,pct,pills){
-  const box=document.getElementById(root);if(!box)return;
-  const h=el('div','routineHero');h.append(el('div','rhLabel',label));
-  const m=el('div','rhMain'),t=el('div','rhText');
-  t.append(el('div','rhTitle',title),el('div','rhSub',sub));m.append(t);
-  const r=el('div','rhRing');r.style.setProperty('--pct',Math.max(0,Math.min(100,pct))+'%');r.append(el('span',0,Math.round(Math.min(100,pct))+'%'));m.append(r);h.append(m);
-  const p=el('div','rhPills');pills.forEach(x=>p.append(el('span',0,x)));h.append(p);box.prepend(h)
+ const orig={water:renderWater,food:renderFood,care:renderCare},opened={};
+ function logSheet(kind){
+  if(kind==='water')sheet('Log water',(b,close)=>{
+   line(b,'Choose a volume or enter your own.');
+   const input=field(b,'Volume in ml','number',wset.ml||250);
+   const err=line(b,'');
+   const save=n=>{if(!Number.isInteger(n)||n<1||n>5000){err.textContent='Enter 1–5000 ml.';return}close();addBottle(n);upd()};
+   const row=el('div','tdGrid');b.append(row);
+   for(const n of [...new Set([Math.round((wset.ml||250)/2),wset.ml||250,500,1000])])btn(row,n+' ml',()=>save(n));
+   btn(b,'Save volume',()=>save(Number(input.value)),'sbtn')
+  });
+  if(kind==='food')sheet('Log a meal',(b,close)=>{
+   const m=field(b,'Meal','text','Breakfast',['Breakfast','Lunch','Dinner','Snack']);
+   const t=field(b,'What did you eat?','text','');
+   const err=line(b,'');btn(b,'Save meal',()=>{if(!t.value.trim()){err.textContent='Enter a food name.';return}
+    if(!foodAdd(dstr(0),m.value,t.value)){err.textContent='Could not add this food.';return}close();upd()},'sbtn')
+  });
+  if(kind==='care')sheet('Complete care',(b,close)=>{
+   const k=dstr(0),d=care[k]||{};
+   for(const z of CD){btn(b,(d[z[0]]?'✓ ':'')+z[2],()=>{careTick(z[0],!d[z[0]]);close();upd()},'tdTile')}
+   for(const z of CW){btn(b,z[2]+' · +1',()=>{weekAdd(z[0],1);close();upd()},'tdTile')}
+  });
  }
- const water=renderWater,food=renderFood,careRender=renderCare;
- renderWater=function(){water();const k=dstr(0),q=waterDone(k),g=target(k),ml=wset.ml||250;
- hero('waterBox','Hydration','Water balance',(q*ml/1000).toFixed(2)+' L of '+(g*ml/1000).toFixed(1)+' L',q/g*100,['💧 '+q+' / '+g+' tumblers',q>=g?'Goal complete':(g-q).toFixed(1).replace(/\.0$/,'')+' left'])};
- renderFood=function(){food();const k=dstr(0),meals=['Breakfast','Lunch','Dinner','Snack'],n=meals.filter(m=>foodList(k,m).length).length,c=foodChecks(k);
- hero('foodBox','Nutrition','Meal overview',n+' of 4 meal types logged',n/4*100,['🥚 Protein','🥦 Veg','🍎 Fruit'].map((s,i)=>(c[['protein','veg','fruit'][i]]?'✓ ':'○ ')+s))};
- renderCare=function(){careRender();const k=dstr(0),d=care[k]||{},n=CD.filter(z=>d[z[0]]).length;
- hero('careBox','Personal care','Daily care',n+' of '+CD.length+' routines complete',n/CD.length*100,['🌅 Morning','🌙 Night'].map((s,i)=>s+((i?['face_pm','phone_off','sleep']:['face_am']).every(id=>d[id])?' ✓':'')))};
- renderWater();renderFood();renderCare()
-})();
-</script>
-
-<style>
-.dailyTools{border:1px solid var(--cardb);border-radius:18px;padding:14px;margin:0 0 14px;background:var(--card)}
-.dtHead{font-size:16px;font-weight:700;margin-bottom:5px}
-.dtHint{font-size:12px;color:var(--muted);margin-bottom:10px}
-.dtRow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:7px 0}
-.dtItem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--cardb);font-size:13px}
-.dtItem:last-child{border:0}
-</style>
-<script>
-(function(){
- function panel(title,hint){const b=el('div','dailyTools');b.append(el('div','dtHead',title),el('div','dtHint',hint));return b}
- function place(id,b){const root=document.getElementById(id);if(root){const h=root.querySelector('.routineHero');if(h)h.after(b);else root.prepend(b)}}
- const w=renderWater,f=renderFood,c=renderCare;
- renderWater=function(){
-  w();const k=dstr(0),q=waterDone(k),g=target(k),ml=wset.ml||250,nx=waterNext(k),b=panel('Quick water log',q>=g?'Daily goal reached.':((g-q)*ml)+' ml remaining today');
-  const row=el('div','dtRow');
-  for(const n of [...new Set([Math.round(ml/2),ml,500])])btn(row,'+ '+n+' ml',()=>{addBottle(n);upd()});
-  btn(row,'↩ Undo last',()=>{waterUndoLast();upd()});b.append(row);
-  if(nx&&q<g)b.append(el('div','dtHint','Next planned slot · '+nx.t+(nx.l?' · '+nx.l:'')));
-  place('waterBox',b)
- };
- renderFood=function(){
-  f();const k=dstr(0),checks=foodChecks(k),missing=['protein','veg','fruit'].filter(x=>!checks[x]);
-  const b=panel('Today’s food checklist',missing.length?'Still unrecorded · '+missing.join(', '):'Protein, veg and fruit recorded today.');
-  const row=el('div','dtRow');
-  for(const m of ['Breakfast','Lunch','Dinner','Snack']){
-   const n=foodList(k,m).length;
-   if(!n&&foodList(dstr(1),m).length)btn(row,'Repeat '+m,()=>{foodSame(m);upd()});
+ function draw(kind,rootId){
+  const root=document.getElementById(rootId);if(!root)return;
+  const detail=el('details','tdDetails');detail.open=!!opened[kind];detail.append(el('summary',0,'Full tracker & settings'));
+  detail.ontoggle=()=>{opened[kind]=detail.open};
+  const holder=el('div');detail.append(holder);
+  orig[kind]();while(root.firstChild)holder.append(root.firstChild);
+  const k=dstr(0),desk=el('div','trackDesk'),top=el('div','tdTop'),info=el('div');
+  const q=waterDone(k),g=target(k),ml=wset.ml||250,d=care[k]||{},fc=foodChecks(k);
+  const n=kind==='care'?CD.filter(z=>d[z[0]]).length:0;
+  let pct=kind==='water'?q/g:kind==='care'?n/CD.length:['protein','veg','fruit'].filter(x=>fc[x]).length/3;
+  info.append(el('div','tdTitle',({water:'Hydration',food:'Nutrition',care:'Care routine'})[kind]));
+  info.append(el('div','tdSub',kind==='water'?(q*ml/1000).toFixed(2)+' / '+(g*ml/1000).toFixed(1)+' L':kind==='food'?Math.round(pct*3)+' of 3 food groups recorded':n+' of '+CD.length+' daily routines'));
+  top.append(info);btn(top,kind==='water'?'+ Drink':kind==='food'?'+ Meal':'Manage',()=>logSheet(kind),'tdAction');desk.append(top);
+  const meter=el('div','tdMeter'),fill=el('i');fill.style.width=Math.min(100,pct*100)+'%';meter.append(fill);desk.append(meter);
+  const grid=el('div','tdGrid');desk.append(grid);
+  if(kind==='water'){
+   for(const v of [...new Set([wset.ml||250,500])])btn(grid,'+ '+v+' ml',()=>{addBottle(v);upd()},'tdTile');
+   btn(grid,'Undo last drink',()=>{waterUndoLast();upd()},'tdTile')
+  }else if(kind==='food'){
+   for(const x of ['protein','veg','fruit']){const tile=el('div','tdTile');tile.append(el('b',0,x),el('small',0,fc[x]?'Recorded':'Unrecorded'));grid.append(tile)}
+  }else{
+   for(const z of CD){const tile=btn(grid,(d[z[0]]?'✓ ':'○ ')+z[2],()=>{careTick(z[0],!d[z[0]]);upd()},'tdTile');tile.setAttribute('aria-pressed',String(!!d[z[0]]))}
   }
-  if(row.children.length){b.append(el('div','dtHint','Copy an unlogged meal from yesterday'),row)}
-  else b.append(el('div','dtHint','Use Add below to log a meal. Tap food tags to correct its groups.'));
-  place('foodBox',b)
- };
- renderCare=function(){
-  c();const k=dstr(0),d=care[k]||{},b=panel('Care actions', 'Complete routines here to update your daily and weekly records.');
-  for(const z of CD.filter(z=>!d[z[0]])){
-   const r=el('div','dtItem');r.append(el('span',0,z[1]+' '+z[2]));
-   btn(r,'Done',()=>{careTick(z[0],true);upd()},'nbtn2');b.append(r)
-  }
-  for(const z of CW.filter(z=>dueToday(z[0]))){
-   const r=el('div','dtItem');r.append(el('span',0,z[1]+' '+z[2]));
-   btn(r,'Done',()=>{weekAdd(z[0],1);upd()},'nbtn2');b.append(r)
-  }
-  if(b.children.length===2)b.append(el('div','dtHint','All daily and scheduled care complete.'));
-  const row=el('div','dtRow');btn(row,'Log sleep',()=>{const target=document.querySelector('#careBox input[type=time]');if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus()}});b.append(row);
-  place('careBox',b)
- };
+  const recent=hist.filter(x=>x.k===({water:'💧 Water',food:'🍽 Food',care:'🧴 Care'})[kind]&&isoD(new Date(x.t))===isoToday()).slice(-3).reverse();
+  const activity=el('div','tdLog');activity.append(el('div','tdSub','Today’s activity'));
+  if(!recent.length)activity.append(el('div','tdSub','No entries yet.'));
+  for(const x of recent){const r=el('div','tdLine');r.append(el('span',0,x.x),el('small',0,hm(x.t)));activity.append(r)}
+  desk.append(activity);root.append(desk,detail)
+ }
+ renderWater=()=>draw('water','waterBox');renderFood=()=>draw('food','foodBox');renderCare=()=>draw('care','careBox');
  renderWater();renderFood();renderCare()
 })();
 </script>
