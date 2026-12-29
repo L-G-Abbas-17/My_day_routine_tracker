@@ -395,15 +395,142 @@ input,textarea,select,button{font-family:inherit}
 .sheet>div{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 @media(max-width:370px){.top h1{font-size:14px;letter-spacing:.02em}#clock{font-size:18px}.sgc{padding:9px 6px}.sgi{font-size:16px}.chh .av{display:none}.sgrid{gap:6px}main{padding-inline:11px}.wrow{flex-wrap:wrap}}
 @media(min-width:720px){.inchat .chat{max-width:700px;margin:auto}.inchat .chh{padding-left:15px}.inchat #mbtn{left:calc(50% - 408px);left:max(5px,calc(50% - 406px))}.chmsgs{padding-inline:20px}#nav{padding-inline:calc(50% - 320px)}}
+:root{--bg1:#0a1020;--card:#131c30;--cardb:#26324a;--text:#f0f4ff;--muted:#a2b0ca;--c1:#62d9fa;--c2:#bcacff;--done:#51dfbf;--tint:#202e47;--selected:#16384b;--accent:#3758c9;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#f4f6fb;--card:#fff;--cardb:#dfe5f0;--text:#14213b;--muted:#536581;--c1:#066b91;--c2:#6546b9;--done:#097966;--tint:#eef1fb;--selected:#e4f5fe;--accent:#3654c1;color-scheme:light}}
+body{background:var(--bg1);font:15px/1.45 sans-serif,sans-serif}
+button,input,textarea,select{font-family:inherit}
+button{font-weight:550}button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+main{padding:10px 17px calc(104px + env(safe-area-inset-bottom,0px))}
+.glass,#mbtn{backdrop-filter:none;-webkit-backdrop-filter:none}
+.top{height:44px;margin:0 0 15px;padding-left:44px}
+.top h1{font-size:18px;letter-spacing:-.6px;background:none;color:var(--text);text-transform:none;font-weight:730;display:flex;align-items:center}
+.ver{margin-left:7px;font-weight:550;letter-spacing:0;font-size:10px}
+#clock{font:600 14px sans-serif;font-variant-numeric:tabular-nums;text-shadow:none;color:var(--text);text-align:right}
+#date{font-size:11px}
+#mbtn,.inchat #mbtn{top:calc(11px + env(safe-area-inset-top,0px));left:max(10px,calc(50% - 270px));width:42px;height:42px;display:grid;place-items:center;background:var(--card);border-radius:13px}
+.ico{display:block;width:21px;height:21px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#tabs{padding:0;overflow:visible}
+.hero{position:relative;overflow:hidden;border:0;isolation:isolate;min-height:150px;border-radius:22px;padding:19px 21px;color:white;justify-content:space-between;gap:0;background:#1a2459}
+.land{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1}
+.hero .next{order:-1;max-width:59%;margin:0}
+.hero small{color:#cddafa;font-size:10px;font-weight:700;letter-spacing:1.6px}
+.hero .nt{font-size:25px;line-height:1.15;letter-spacing:-.7px;margin:4px 0 11px}
+.hero .nd{font-size:13px;color:#e7eaff;font-weight:500}
+.ring{background:rgba(12,23,67,.45);border-radius:50%;margin:0}
+.ring circle{stroke-width:6}.ring .bg{stroke:#ffffff38}.ring .fg{filter:none}.ring b{font-size:23px;letter-spacing:-.7px}
+#list h2,.pageHeading{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:680;letter-spacing:-.45px;color:var(--text);text-transform:none;margin:21px 1px 10px}
+#list h2 small{font-size:12px;color:var(--muted);font-weight:550;letter-spacing:.1px}
+.prayers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.item{gap:0;box-shadow:none!important;margin:0;transition:background .18s;align-items:center}
+.prayers .item{padding:12px 0 10px;flex-direction:column;justify-content:center;border-radius:15px}
+.prayers .item .t{font-size:12px;margin:7px 0 9px}
+.prayers .ico{color:#f8b364;width:23px;height:23px}
+.prayers .item:first-child .ico,.prayers .item:last-child .ico{color:var(--c2)}
+.prayers .next-on{border-color:var(--c1);background:var(--selected)}
+.item input{margin:0;border-radius:50%;border:1.6px solid var(--muted);width:21px;height:21px;background:transparent}
+.item input:checked{box-shadow:none;border-color:var(--done);background:var(--done)}
+.item input:checked::after{color:var(--bg1);font-size:14px}
+.item.done .t{text-decoration:none;color:var(--done)}
+.plan{background:var(--card);border:1px solid var(--cardb);border-radius:19px;padding:0 14px;margin-bottom:20px}
+.plan .item{padding:10px 0;min-height:57px;border:0;border-bottom:1px solid var(--cardb);border-radius:0;background:none}
+.plan .item:last-child{border:0}
+.plan .t{font-size:14px;letter-spacing:-.12px}
+.plan .d{font-size:11px;margin-top:2px}
+.plan input{order:4;margin-left:auto}
+.plan .dur{font-size:21px;margin:0 9px 0 0;color:var(--muted)}
+.plan .dur:empty{display:none}
+.plan .item>div{flex:1}
+.badge{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:11px;background:var(--tint);color:var(--c1);margin-right:12px}
+.badge .ico{width:19px;height:19px}
+.badge.quran,.badge.walk,.badge.health,.badge.care{color:var(--done)}
+.badge.movie,.badge.book,.badge.stats,.badge.p_isha{color:var(--c2)}
+.badge.insta,.badge.food{color:#ec859d}
+#nav{background:var(--card);padding:7px max(6px,calc(50% - 280px)) calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--cardb);box-shadow:0 -4px 22px #0612310a}
+#nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:49px;border-radius:14px;font-size:11px;text-shadow:none}
+#nav .ico{margin:0 auto 4px}
+#nav button.on,.chip.on,.qk button:active{background:var(--selected);color:var(--c1);text-shadow:none}
+.sbtn:not(.g),.ab:not(.g),.send,.bub.u{background:var(--accent);color:white;box-shadow:none}
+.sbtn,.ab,.nbtn2,.ibtn,.chip,.qk button,.backb{min-height:36px}
+.chip,.qk button{border-radius:11px;padding:7px 11px}
+.dn,.mv,.vcard,.mi,.sgc,.fmeal{border-radius:17px}
+.mvh{flex-wrap:wrap;gap:5px}.mvh em{font-size:12px}
+.mvh>span:first-child{font-size:16px;font-weight:670}
+.nmsg,.nsub,.mi small,.sgt small,.fempty,.note{font-size:12px;line-height:1.48}
+.frow input,.jt,.frow select{background:var(--bg1);padding:10px}
+.hrow,.wrow{align-items:center;padding:11px 3px}
+#historyBox .dayPicker{display:grid;grid-template-columns:36px 1fr 36px;gap:6px}
+#historyBox .dayPicker input{width:100%}
+#historyBox .dayPicker button:nth-child(4){grid-column:1/3}
+#historyBox .dayPicker button:last-child{padding:0}
+#moreBox .mi{display:flex;align-items:center;min-height:68px;margin:0 0 8px}
+.mi .copy{flex:1;font-weight:630;font-size:15px}
+.mi small{font-weight:450}
+.mi>.ico{width:16px;color:var(--muted)}
+.pageHeading{font-size:25px;margin-top:4px}
+#drawer .mi{padding:15px;margin:10px 0}
+#drawer .mh{letter-spacing:0;text-transform:none}
+.chh{background:var(--card);min-height:64px}
+.inchat .chh{padding-left:62px}
+.inchat .chat{background:var(--bg1)}
+.chmsgs .welcome{padding:8px 3px}
+.wav,.av{background:var(--selected);color:var(--c1);box-shadow:none;display:grid;place-items:center}
+.wav{width:52px;height:52px;border-radius:17px}.wav .ico{width:30px;height:30px}
+.welcome h3{font-size:23px;letter-spacing:-.6px}
+.sgc{padding:13px 10px;min-height:72px;gap:0}
+.sgc .badge{margin-right:9px;width:30px;height:32px}
+.sgt small{margin-top:3px;font-size:11px}
+.chmsgs .bub,.inp textarea{font-family:sans-serif,sans-serif}
+.inp textarea{background:var(--card)}
+@media(max-width:370px){main{padding-inline:11px}.prayers{gap:4px}.prayers .item .t{font-size:10px}.hero{padding:15px}.hero .nt{font-size:21px}.sgc{padding:10px 7px}.sgc .badge{display:none}.ver{font-size:9px}.top h1{font-size:16px}}
+@media(min-width:600px){.inchat .chat{max-width:560px;margin:auto}.hero{min-height:176px}.plan .item{min-height:62px}}
+@media(prefers-color-scheme:light){.prayers .item .ico{color:#995207}.badge.insta,.badge.food{color:#bb3e5e}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#historyBox .dayPicker,.dayPicker{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:6px;margin-bottom:12px}
+.dayPicker input{width:100%;font-size:14px}
+.dayPicker button:nth-child(4),#historyBox .dayPicker button:nth-child(4){grid-column:1/3}
+.dayPicker button:last-child,#historyBox .dayPicker button:last-child{padding:0}
+#historyBox .qk2,#logBox .qk2{flex-wrap:nowrap;overflow:auto;padding-bottom:7px;scrollbar-width:none}
+.qk2 .chip{white-space:nowrap}
+#logBox .vcard h4:first-child,#historyBox .mvh>span{font-size:20px;letter-spacing:-.5px;color:var(--text);text-transform:none}
+#logBox select,.vcard select{color:var(--text);background:var(--tint);padding:6px 9px;font-size:13px;min-height:34px}
+.ntm{margin-right:7px;font-size:12px}
+.hbx .ntx,.ntx{font-size:14px}
+.hrow .hk{color:var(--muted);font-size:12px}
+#historyBox .ai.mu,#logBox .ai.mu{padding:18px 2px;text-align:center}
+.dayPicker .ibtn{font-size:22px}
+.plan .item{min-height:54px}
+.plan input{width:23px;height:23px}
+@media(max-width:370px){.prayers .item .t{font-size:11px}.plan .d{font-size:10px}}
+@media(max-height:750px){.hero{min-height:132px;padding:14px}.prayers .item{padding:9px 0}#list h2{margin-top:15px}}
+@media(max-height:860px){.hero{min-height:135px;padding-block:15px}#list h2{margin-top:15px}.plan .item{padding:8px 0;min-height:52px}}
+@media(min-width:371px){.prayers .item .t{font-size:13px}}
+#nav button{font-size:12px}
+#list h2{letter-spacing:-.3px}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><h1>⚡ Routine OS <span class="ver">v1.1.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v1.2.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
-<div class="glass hero">
-  <div class="ring"><svg width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e1ff"/><stop offset="1" stop-color="#a855ff"/></linearGradient></defs><circle class="bg" cx="48" cy="48" r="42"/><circle class="fg" id="fg" cx="48" cy="48" r="42"/></svg><b id="pct">0%</b></div>
+<div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172553"/><stop offset=".55" stop-color="#51469b"/><stop offset="1" stop-color="#f08f9d"/></linearGradient>
+<radialGradient id="haze"><stop stop-color="#ffbd98" stop-opacity=".92"/><stop offset="1" stop-color="#f49ecf" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#101c46" stop-opacity=".96"/><stop offset=".63" stop-color="#191959" stop-opacity="0"/><stop offset="1" stop-color="#181746" stop-opacity=".58"/></linearGradient>
+</defs>
+<rect width="360" height="152" fill="url(#sky)"/><ellipse cx="202" cy="112" rx="112" ry="75" fill="url(#haze)"/>
+<circle cx="202" cy="110" r="17" fill="#ffdebc"/>
+<path fill="#8769b1" d="M0 110L130 80 155 100 167 96 209 117 239 95 249 98 307 65 360 74V152H0Z"/>
+<path fill="#48488e" d="M0 96L50 90 82 103 110 91 151 117 161 114 213 131 256 106 265 110 305 87 328 89 360 69V152H0Z"/>
+<path fill="#2e3576" d="M0 79L55 114 92 109 140 129 175 121 216 137 266 118 284 123 344 92 360 97V152H0Z"/>
+<path fill="#182454" d="M0 120L45 111 67 122 89 118 130 137 158 134 199 147 234 136 279 133 325 116 360 110V152H0Z"/>
+<rect width="360" height="152" fill="url(#shade)"/>
+<g fill="#fff" opacity=".7"><circle cx="131" cy="26" r=".9"/><circle cx="189" cy="45" r=".7"/><circle cx="210" cy="14" r=".8"/><circle cx="242" cy="35" r=".7"/><circle cx="157" cy="61" r=".6"/><circle cx="335" cy="28" r="1"/><path d="M168 16l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/></g></svg>
+
+  <div class="ring"><svg width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e1ff"/><stop offset="1" stop-color="#d1acff"/></linearGradient></defs><circle class="bg" cx="48" cy="48" r="42"/><circle class="fg" id="fg" cx="48" cy="48" r="42"/></svg><b id="pct">0%</b></div>
   <div class="next"><small>Next up</small><div class="nt" id="nt"></div><div class="nd" id="nd"></div></div>
 </div>
 <div id="list"></div>
@@ -444,6 +571,40 @@ input,textarea,select,button{font-family:inherit}
 <nav id="nav"></nav>
 </main>
 <script>
+const paths={
+food:"M4 3V8Q4 12 8 12T12 8V3M8 3V21M20 21V3Q15 6 16 14H20",
+home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',
+chat:'M8 19L3 22V9Q3 3 9 3H15Q21 3 21 9V13Q21 19 15 19Z M8 9H16M8 13H13',
+history:'M3 10a9 9 0 1 1 1 7M3 4V10H9M12 7V12L16 14',
+log:'M5 21V5Q5 3 7 3H20V21H5M3 8H7M3 15H7M11 8H16M11 12H15',
+more:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+p_fajr:'M2 17H22M5 21H19M6 17a6 6 0 0 1 12 0M12 8V2M9 5L12 2 15 5M3 10L5 12M21 10L19 12',
+p_dhuhr:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M19 5L18 6M6 18L5 19',
+p_asr:'M3 16H21M6 20H18M6 16a6 6 0 0 1 12 0M12 4V6M4 7L6 9M20 7L18 9',
+p_maghrib:'M2 17H22M5 21H19M6 17a6 6 0 0 1 12 0M12 2V8M9 5L12 8 15 5M3 10L5 12M21 10L19 12',
+p_isha:'M20 15A9 9 0 1 1 9 3Q6 17 20 15ZM17 3V9M14 6H20',
+quran:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+insta:'M8 3H16Q21 3 21 8V16Q21 21 16 21H8Q3 21 3 16V8Q3 3 8 3ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 7h.1',
+news:'M5 20H19Q22 20 22 17V8H18M18 17V4H3V18Q3 20 5 20M7 8H14M7 12H14M7 16H11',
+movie:'M3 10H21V21H3ZM3 10L2 6 20 2 21 6ZM7 5L10 8M13 4L16 7',
+book:'M5 19V5Q5 3 8 3H19V17H7A2 2 0 0 0 7 21H19M10 3V11L13 9 16 11V3',
+walk:'M15 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M5 13L7 9 13 7 16 11 20 12M13 7L10 14 15 17 16 22M10 14L8 19 4 21',
+water:'M12 2Q5 11 5 14a7 7 0 1 0 14 0Q19 11 12 2ZM8 14Q8 17 11 18',
+care:'M12 21Q1 17 2 9Q9 9 12 16Q15 9 22 9Q23 17 12 21M8 10Q8 6 12 2Q16 6 16 10',
+health:'M2 12H7L10 8 14 16 17 12H22M4 9C4 2 10 3 12 6C16 1 22 5 20 9M5 15L12 21 19 15',
+stats:'M4 20V13H8V20ZM10 20V4H14V20ZM16 20V9H20V20Z',
+sports:'M7 3H17V9A5 5 0 0 1 7 9ZM7 5H3Q3 12 8 12M17 5H21Q21 12 16 12M12 14V20M7 21H17',
+spark:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2V8M16 5H22',
+menu:'M3 6H21M3 12H17M3 18H21',arrow:'M9 5L16 12 9 19'
+};
+function icon(id){
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");
+ svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","ico");svg.setAttribute("aria-hidden","true");
+ p.setAttribute("d",paths[id]||paths.spark);svg.appendChild(p);return svg
+}
+function badge(id){let b=el("span","badge "+id);b.appendChild(icon(id));return b}
+function groupTitle(t,n){let h=el("h2",0,t);h.appendChild(el("small",0,n));return h}
+
 // The Pages edition uses a folder-scoped service worker and browser downloads.
 (function(){
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -595,7 +756,7 @@ function mnm(t){return String(t).replace(/^[^A-Za-z0-9]+/,"").replace(/\s*\(.*\)
 })();
 function dateKey(d){var x=new Date();x.setDate(x.getDate()+(d-x.getDay()));return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
 var today=new Date().getDay(),sel=today;
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x==="🤖")e.appendChild(icon("spark"));else if(x!=null)e.textContent=x;return e}
 function nextJuz(){for(var i=1;i<=30;i++)if(!qr.juz[i])return i;return 1}
 function setPrayer(k,p,on){var s=pr[k]||(pr[k]={}),id="p_"+p.toLowerCase();if(on)s[p]=1;else delete s[p];sv("prayer_v1",pr);var r=store[k]||(store[k]={});if(on)r[id]=true;else delete r[id];sv("routine_v1",store);hset("pr:"+k+":"+p,"🕌 Prayer",p,on)}
 function quranTick(on){
@@ -606,12 +767,15 @@ function quranTick(on){
 }
 function render(){
   sel=today;var tabs=document.getElementById("tabs");tabs.innerHTML="";
-  tabs.appendChild(el("div","thead","📅 Today · "+new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})));
   var key=dateKey(sel),st=store[key]||{},list=document.getElementById("list");list.innerHTML="";
   var all=daily.concat(eve,plans[sel]),n=0,nextId=null;
   all.forEach(function(it){if(st[it.id])n++;else if(!nextId)nextId=it})
   all.forEach(function(it){
-    if(it.h)list.appendChild(el("h2",0,it.h));
+    if(it.h){
+      var group=all.filter(a=>!!a.p===!!it.p);
+      list.appendChild(groupTitle(it.h,group.filter(a=>st[a.id]).length+" / "+group.length));
+      list.appendChild(el("div",it.p?"prayers":"plan"));
+    }
     var row=el("label","item glass"+(st[it.id]?" done":"")+(nextId&&nextId.id===it.id?" next-on":""));
     var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!st[it.id];
     cb.onchange=function(){
@@ -620,17 +784,19 @@ function render(){
       else{var s=store[key]||(store[key]={});s[it.id]=cb.checked;sv("routine_v1",store);hset("chk:"+key+":"+it.id,"✅ Checklist",it.t,cb.checked)}
       render()};
     var dsc=it.id==="quran"?"Juz "+(st.quranJuz||nextJuz())+" · "+Object.keys(qr.juz).length+"/30 · Khatam "+qr.khatam:it.d;
-    var box=el("div");box.appendChild(el("div","t",it.t));if(dsc)box.appendChild(el("div","d",dsc));
-    row.appendChild(cb);row.appendChild(box);row.appendChild(el("span","dur",it.m));
+    var box=el("div");box.appendChild(el("div","t",it.p||it.t));
+    if(it.id==="quran")box.appendChild(el("div","d",dsc));
+    cb.setAttribute("aria-label",it.t);
+    row.appendChild(it.p?icon(it.id):badge(it.id));row.appendChild(box);row.appendChild(cb);
     var gt={news:"news",movie:"media"}[it.id];
     if(gt){row.appendChild(el("span","dur","›"));row.onclick=function(e){if(e.target===cb)return;e.preventDefault();window.goSec(gt)}}
-    list.appendChild(row);
+    list.lastChild.appendChild(row);
   });
   var p=Math.round(n/all.length*100);
   document.getElementById("pct").textContent=p+"%";
   document.getElementById("fg").style.strokeDashoffset=264-264*p/100;
   document.getElementById("nt").textContent=nextId?nextId.t:"All done 🎉";
-  document.getElementById("nd").textContent=nextId?(nextId.m||nextId.d||""):"Great job, relax now";
+  document.getElementById("nd").textContent=n+" of "+all.length+" done today";
 }
 function renderMarvel(){
   var box=document.getElementById("phases");box.innerHTML="";var total=0,done=0;
@@ -842,7 +1008,7 @@ function initNav(){
     try{localStorage.setItem("sec",id)}catch(e){}
     curSec=id;document.body.classList.toggle("inchat",id==="chat");setNavH();if(id==="chat")renderChat();if(id==="log")renderLog();if(id==="deen")renderDeen();if(id==="more")renderMore();if(id==="history")renderHistory();if(id==="health")renderHealth();if(id==="water")renderWater();if(id==="food")renderFood();if(id==="care")renderCare();if(id==="stats")renderStats();if(id==="life")renderLife();if(id==="news"){renderNews();dnFetch(false)}if(id==="sports"){renderSports();fetchSports(false)}if(id==="media"){renderMarvel();renderBook();renderInsta()}window.scrollTo(0,0);
   }
-  SECS.forEach(function(s){var b=el("button");b.dataset.s=s[0];b.appendChild(el("span",0,s[1]));b.appendChild(document.createTextNode(s[2]));b.onclick=function(){show(s[0])};nav.appendChild(b)});
+  SECS.forEach(function(s){var b=el("button");b.dataset.s=s[0];b.appendChild(icon(s[0]));b.appendChild(document.createTextNode(s[2]));b.onclick=function(){show(s[0])};nav.appendChild(b)});
   SUBS.forEach(function(k){var sec=document.getElementById("s-"+k);if(sec&&!sec.querySelector(".backb")){var bb=el("button","backb","← More");bb.onclick=function(){show("more")};sec.insertBefore(bb,sec.firstChild)}});
   window.goSec=show;
   var cur="home";try{cur=localStorage.getItem("sec")||"home"}catch(e){}
@@ -1540,7 +1706,7 @@ function viewEl(m){
   }else if(w==="food"){
     foodCard(b,"page");
   }else if(w==="notes"){
-    H("🗂 Life log ("+notes.length+")");
+    H("Life log ("+notes.length+")");
     var arg=String(m.arg||""),al=arg.toLowerCase(),catSel=CATS.filter(function(z){return z[0].toLowerCase()===al})[0],cnt={};
     notes.forEach(function(z){var k=catOf(z.c);cnt[k]=(cnt[k]||0)+1});
     var cr2=el("div","qk2"),allb=el("button","chip"+(!arg?" on":""),"All ("+notes.length+")");
@@ -1577,11 +1743,11 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v1.1.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v1.2.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
-  gb.onclick=function(){chatMenu=!chatMenu;chatClr=false;renderChat()};
+  gb.setAttribute("aria-label","Chat settings");gb.onclick=function(){chatMenu=!chatMenu;chatClr=false;renderChat()};
   mb.appendChild(ub);mb.appendChild(gb);hd.appendChild(mb);d.appendChild(hd);
   if(chatMenu){
     var sp2=el("div","chs");if(!sampleFn)sp2.appendChild(el("div",0,"Local mode. Type help for examples. AI, web search and cloud sync need Claude."));
@@ -1602,8 +1768,8 @@ function renderChat(){
     em.appendChild(el("div","wsum","Today: "+tdn+" of "+tdi.length+" steps · Water "+waterDone(dstr(0))+"/10 tumblers"));
     em.appendChild(el("div","nmsg","Try “Water 1”, “Fajr done” or “Lunch: dosa”. Review each change before saving."));
     var sg=el("div","sgrid");
-    [["📋","Show today","See today’s steps",function(){addView("today")}],["💧","Add water","I drank 1 tumbler of water",function(){sendChat("I drank 1 tumbler of water")}],["🕌","Mark prayer","I prayed Fajr",function(){sendChat("I prayed Fajr")}],["🍽","Log food","Type what you ate",function(){chatDraft=sampleFn?"I ate ":["Breakfast: ","Lunch: ","Snack: ","Dinner: "][hr<11?0:hr<16?1:hr<19?2:3];chatFocus=true;renderChat()}],["🗂","Tell what I did","Saved with a category",function(){chatDraft=sampleFn?"I went to ":"Log: ";chatFocus=true;renderChat()}],["📰","Today’s news","Thanthi + international",function(){addView("news")}],["🕘","History","By date and time",function(){addView("history")}],["📊","My stats","Streaks and scores",function(){addView("stats")}]].forEach(function(c){
-      var b=el("button","sgc");b.appendChild(el("span","sgi",c[0]));var t=el("span","sgt");t.appendChild(el("b",0,c[1]));t.appendChild(el("small",0,c[2]));b.appendChild(t);b.onclick=c[3];sg.appendChild(b)});
+    [["📋","Today","View checklist",function(){addView("today")}],["💧","Add water","One tumbler",function(){sendChat("I drank 1 tumbler of water")}],["🕌","Mark prayer","I prayed Fajr",function(){sendChat("I prayed Fajr")}],["🍽","Log food","Type what you ate",function(){chatDraft=sampleFn?"I ate ":["Breakfast: ","Lunch: ","Snack: ","Dinner: "][hr<11?0:hr<16?1:hr<19?2:3];chatFocus=true;renderChat()}],["🗂","Life log","Save a note",function(){chatDraft=sampleFn?"I went to ":"Log: ";chatFocus=true;renderChat()}],["📰","News","Open sources",function(){addView("news")}],["🕘","History","By date and time",function(){addView("history")}],["📊","My stats","Streaks and scores",function(){addView("stats")}]].forEach(function(c){
+      var b=el("button","sgc");b.appendChild(badge(({"📋":"home","💧":"water","🕌":"p_isha","🍽":"food","🗂":"log","📰":"news","🕘":"history","📊":"stats"})[c[0]]));var t=el("span","sgt");t.appendChild(el("b",0,c[1]));t.appendChild(el("small",0,c[2]));b.appendChild(t);b.onclick=c[3];sg.appendChild(b)});
     em.appendChild(sg);box.appendChild(em);
   }
   chat.forEach(function(m,i){
@@ -1621,18 +1787,18 @@ function renderChat(){
   });
   d.appendChild(box);
   var qk=el("div","qk");
-  [["📋 Today","today"],["💧 Water","water"],["🧴 Care","care"],["🍽 Food","food"],["🗂 Log","notes"],["🕘 History","history"],["❤️ Health","health"],["📊 Stats","stats"],["🕌 Prayer","prayer"],["📰 News","news"],["🏆 Sports","sports"],["🎬 Marvel","marvel"],["🗞 Papers","papers"]].forEach(function(p){var b=el("button",0,p[0]);b.onclick=function(){addView(p[1])};qk.appendChild(b)});
+  [["📋 Today","today"],["💧 Water","water"],["🧴 Care","care"],["🍽 Food","food"],["🗂 Log","notes"],["History","history"],["❤️ Health","health"],["📊 Stats","stats"],["🕌 Prayer","prayer"],["📰 News","news"],["🏆 Sports","sports"],["🎬 Marvel","marvel"],["🗞 Papers","papers"]].forEach(function(p){var b=el("button",0,p[0]);b.onclick=function(){addView(p[1])};qk.appendChild(b)});
   d.appendChild(qk);
   if(chatToast)d.appendChild(el("div","toast",chatToast));
   if(chatErr)d.appendChild(el("div","toast bad",chatErr));
   var inp=el("div","inp"),ta=document.createElement("textarea");
-  ta.rows=1;ta.maxLength=2000;ta.placeholder=sampleFn?"Type a message...":"Type a command or help";ta.value=chatDraft;
+  ta.setAttribute("aria-label","Chat message");ta.rows=1;ta.maxLength=2000;ta.placeholder=sampleFn?"Type a message...":"Type a command or help";ta.value=chatDraft;
   function grow(){ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,120)+"px"}
   ta.oninput=function(){chatDraft=ta.value;grow()};
   ta.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendChat(ta.value)}};
   inp.appendChild(ta);
   var sb=el("button","send"+(chatBusy?" stop":""),chatBusy?"■":"➤");
-  sb.onclick=function(){if(chatBusy){if(chatAC)chatAC.abort()}else sendChat(ta.value)};
+  sb.setAttribute("aria-label",chatBusy?"Stop":"Send");sb.onclick=function(){if(chatBusy){if(chatAC)chatAC.abort()}else sendChat(ta.value)};
   inp.appendChild(sb);d.appendChild(inp);
   c.appendChild(d);
   grow();box.scrollTop=chat.length?box.scrollHeight:0;
@@ -1799,20 +1965,22 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v1.1.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v1.2.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
 }
 
-document.getElementById("mbtn").onclick=openMenu;
+document.getElementById("mbtn").textContent="";document.getElementById("mbtn").appendChild(icon("menu"));document.getElementById("mbtn").onclick=openMenu;
 document.getElementById("scrim").onclick=closeMenu;
 var logM={v:"notes",arg:""};
 function rr(){renderChat();if(curSec==="log")renderLog()}
 function renderLog(){var c=document.getElementById("logBox");if(!c)return;c.innerHTML="";var v=viewEl(logM);v.style.margin="0";v.style.maxWidth="100%";c.appendChild(v)}
 function renderMore(){
-  var c=document.getElementById("moreBox");if(!c)return;c.innerHTML="";c.appendChild(el("div","mh","More"));
-  [["health","❤️","Health","Score + water, food, care, sleep"],["water","💧","Water","Timetable, 10 tumblers (2.5 L)"],["food","🍽","Food","Meals, balance, meal plan"],["care","🧴","Care","Face, hair, sleep + weekly care"],["media","🎬","Marvel","Tick what you watched"],["news","📰","News","Daily Thanthi + international headlines"],["sports","🏆","Sports","Cricket, Football"],["stats","📊","Stats","Streaks, weekly report"]].forEach(function(p){mi(c,p[1]+" "+p[2],p[3],function(){window.goSec(p[0])})});
+  var c=document.getElementById("moreBox");if(!c)return;c.innerHTML="";c.appendChild(el("div","pageHeading","More"));
+  [["health","❤️","Health","Weekly health summary"],["water","💧","Water","Daily goal and drinking schedule"],["food","🍽","Food","Meals, balance, meal plan"],["care","🧴","Care","Face, hair, sleep + weekly care"],["media","🎬","Marvel","Tick what you watched"],["news","📰","News","Daily Thanthi and world news"],["sports","🏆","Sports","Cricket, Football"],["stats","📊","Stats","Streaks, weekly report"]].forEach(function(p){var btn=mi(c,"","",function(){window.goSec(p[0])});
+    btn.appendChild(badge(p[0]==="media"?"movie":p[0]));
+    var copy=el("span","copy",p[2]);copy.appendChild(el("small",0,p[3]));btn.appendChild(copy);btn.appendChild(icon("arrow"))});
   linksRow(c,[["🕌 Prayer Time App","https://l-g-abbas-17.github.io/islamicApp/"]]);
 }
 var WS=[["6:00 AM","Wake up",1],["7:00 AM","",1],["8:30 AM","Breakfast",0.5],["10:00 AM","",1],["11:30 AM","",1],["12:30 PM","Lunch",0.5],["2:00 PM","",1],["3:30 PM","",1],["5:00 PM","",1],["6:30 PM","",1],["8:00 PM","Dinner",0.5],["9:00 PM","",0.5]];
@@ -1905,9 +2073,9 @@ function histAll(){return hist.map(function(h){return{t:h.t,k:h.k,x:h.x}}).conca
 function histView(b,st,rr2){
   if(!st.date)st.date=isoD(new Date());
   var isAll=st.date==="all",all=histAll(),h=el("div","mvh");
-  h.appendChild(el("span",0,"🕘 History"));b.appendChild(h);
-  var ctl=el("div","frow"),pv=el("button","ibtn","◀"),nx=el("button","ibtn","▶"),di=document.createElement("input"),tdb=el("button","sbtn g","Today"),alb=el("button","sbtn g",isAll?"✓ All":"All");
-  di.type="date";di.value=isAll?"":st.date;
+  h.appendChild(el("span",0,"History"));b.appendChild(h);
+  var ctl=el("div","frow dayPicker"),pv=el("button","ibtn","‹"),nx=el("button","ibtn","›"),di=document.createElement("input"),tdb=el("button","sbtn g","Today"),alb=el("button","sbtn g",isAll?"✓ All":"All");
+  pv.title="Previous day";nx.title="Next day";di.setAttribute("aria-label","History date");di.type="date";di.value=isAll?"":st.date;
   function shift(n){var d0=new Date((isAll?isoD(new Date()):st.date)+"T00:00:00");d0.setDate(d0.getDate()+n);st.date=isoD(d0);st.kind="";rr2()}
   pv.onclick=function(){shift(-1)};nx.onclick=function(){shift(1)};
   di.onchange=function(){if(di.value){st.date=di.value;st.kind="";rr2()}};
