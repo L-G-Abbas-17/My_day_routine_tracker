@@ -399,7 +399,7 @@ input,textarea,select,button{font-family:inherit}
 </head>
 <body>
 <main>
-<div class="top"><h1>⚡ Routine OS <span class="ver">v1.0.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>⚡ Routine OS <span class="ver">v1.1.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero">
@@ -1577,7 +1577,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v1.0.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v1.1.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -1643,176 +1643,128 @@ var DM=[["routine","routine_v1"],["prayer","prayer_v1"],["water","water_v1"],["w
 function idbOpen(){return new Promise(function(res,rej){var r=indexedDB.open("routine_fs",1);r.onupgradeneeded=function(){r.result.createObjectStore("h")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
 async function idbSet(k,v){var d=await idbOpen();return new Promise(function(res,rej){var t=d.transaction("h","readwrite");t.objectStore("h").put(v,k);t.oncomplete=res;t.onerror=function(){rej(t.error)}})}
 async function idbGet(k){var d=await idbOpen();return new Promise(function(res,rej){var q=d.transaction("h").objectStore("h").get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
-function hs(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h}
-function ymOf(k){var p=k.split("-");return p[0]+"-"+("0"+p[1]).slice(-2)}
-function isDK(k){return /^\d{4}-\d{1,2}-\d{1,2}$/.test(k)}
-function folderFiles(){
-  var f={};
-  DM.forEach(function(d){var o=ld(d[1],{});Object.keys(o).forEach(function(k){if(!isDK(k))return;var p="data/"+d[0]+"/"+ymOf(k)+".json";(f[p]=f[p]||{})[k]=o[k]})});
-  var s2=ld("sleep_v1",{goal:"23:00",log:{}});
-  Object.keys(s2.log||{}).forEach(function(k){if(!isDK(k))return;var p="data/sleep/"+ymOf(k)+".json";(f[p]=f[p]||{})[k]=s2.log[k]});
-  f["data/sleep/goal.json"]={goal:s2.goal};
-  var b=ld("book_v1",null);if(b)f["data/book/book.json"]=b;
-  f["data/quran/quran.json"]=ld("quran_v1",{juz:{},khatam:0});
-  f["data/marvel/watched.json"]=ld("marvel_seen",{});
-  f["data/settings/settings.json"]={favTeams:ld("fav_teams",""),papers:ld("papers_v1",null)};
-  f["data/chat/chat.json"]=ld("chat_v1",[]);
-  f["data/care/weekly.json"]=ld("careweek_v1",{});
-  ld("hist_v1",[]).forEach(function(e){var d=new Date(e.t),p="data/history/"+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+".json";(f[p]=f[p]||[]).push(e)});
-  ld("notes_v1",[]).forEach(function(n){var d=new Date(n.t),p="data/notes/"+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+".json";(f[p]=f[p]||[]).push(n)});
-  f["README.txt"]="Routine OS data folder.\nThis folder keeps the app data as JSON files:\n data/routine|prayer|water|walk|journal|sleep/YYYY-MM.json (one file per month)\n data/quran, data/book, data/marvel, data/settings, data/chat\nDo not delete these files. The app can load its data back from here.\n";
-  return f;
-}
-var FS_T=20000;
-function tmo(p,label){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){var e=new Error(label+" timeout ("+(FS_T/1000)+"s)");e.name="TimeoutError";rej(e)},FS_T)})])}
-function ferr(e){return((e&&e.name)||"error")+(e&&e.message?": "+String(e.message).slice(0,80):"")}
-async function dirAt(root,parts){var d=root;for(var i=0;i<parts.length;i++)d=await tmo(d.getDirectoryHandle(parts[i],{create:true}),"folder "+parts[i]);return d}
-async function putFile(root,path,text){var parts=path.split("/"),name=parts.pop(),d=await dirAt(root,parts),fh=await tmo(d.getFileHandle(name,{create:true}),"file "+name),w=await tmo(fh.createWritable(),"open "+name);await tmo(w.write(text),"write "+name);await tmo(w.close(),"close "+name)}
-async function countFiles(dir){var n=0;for await(var en of dir.entries()){if(en[1].kind==="directory")n+=await countFiles(en[1]);else n++}return n}
-async function folderWrite(force){
-  if(!FS.h||FS.busy)return;FS.busy=true;
-  try{
-    FS.msg="⏳ Writing to the folder...";renderMenu();
-    var root=await tmo(FS.h.getDirectoryHandle("RoutineOS",{create:true}),"RoutineOS folder"),f=folderFiles(),ps=Object.keys(f),n=0;
-    for(var i=0;i<ps.length;i++){var p=ps[i],txt=p.slice(-4)===".txt"?String(f[p]):JSON.stringify(f[p],null,2);var hh=hs(txt);if(!force&&FS.last[p]===hh)continue;await putFile(root,p,txt);FS.last[p]=hh;n++}sv("fs_last_v1",FS.last);
-    FS.state="ready";FS.diag=null;var cf=0;try{cf=await tmo(countFiles(root),"count files")}catch(e){}
-    FS.msg=(n?"Saved "+n+" files at "+hm(Date.now())+". ":"Already up to date. ")+"Folder “"+(FS.h.name||"selected")+"/RoutineOS” has "+cf+" files now."+(cf===0?" ⚠ Writing said OK but the folder is empty. Open Files app and refresh, or press Test folder write.":"");
-  }catch(e){
-    var nm=e&&e.name;FS.msg="Folder write fail: "+ferr(e)+(nm==="NotAllowedError"?" (Please reconnect)":"");
-    if(nm==="NotAllowedError")FS.state="needperm";else setTimeout(folderTest,0);
-  }
-  FS.busy=false;renderMenu();
-}
-function folderSoon(){if(FS.h&&FS.state==="ready"){clearTimeout(FS.timer);FS.timer=setTimeout(function(){folderWrite(false)},3000)}}
-async function walkDir(dir,base,out,raw){
-  for await(var en of dir.entries()){
-    var nm=en[0],h=en[1];
-    if(h.kind==="directory")await walkDir(h,base+nm+"/",out,raw);
-    else if(nm.slice(-5)===".json"){try{var tx=await(await h.getFile()).text();out[base+nm]=JSON.parse(tx);if(raw)raw[base+nm]=tx}catch(e){}}
-  }
-}
-function mergeDK(dst,src){if(src&&typeof src==="object")Object.keys(src).forEach(function(k){if(isDK(k))dst[k]=src[k]})}
-function applyFolder(out,merge){
-  var maps={},sleepLog={},cnt=0;DM.forEach(function(d){maps[d[1]]=merge?ld(d[1],{}):{}});
-  if(merge)sleepLog=Object.assign({},(ld("sleep_v1",{log:{}}).log)||{});
-  Object.keys(out).forEach(function(p){
-    var m=/^data\/(routine|prayer|water|walk|journal|hydration|care|food)\/\d{4}-\d{2}\.json$/.exec(p);
-    if(m){mergeDK(maps[DM.filter(function(d){return d[0]===m[1]})[0][1]],out[p]);return}
-    if(/^data\/sleep\/\d{4}-\d{2}\.json$/.test(p))mergeDK(sleepLog,out[p]);
-  });
-  Object.keys(maps).forEach(function(k){if(Object.keys(maps[k]).length){sv(k,maps[k]);cnt++}});
-  var g=out["data/sleep/goal.json"];
-  if(Object.keys(sleepLog).length||g){sv("sleep_v1",{goal:(g&&t2(g.goal))||(merge?ld("sleep_v1",{goal:"23:00"}).goal:"23:00"),log:sleepLog});cnt++}
-  var o=out["data/book/book.json"];if(o&&typeof o==="object"&&!Array.isArray(o)){sv("book_v1",o);cnt++}
-  o=out["data/quran/quran.json"];if(o&&o.juz&&typeof o.juz==="object"){sv("quran_v1",{juz:o.juz,khatam:+o.khatam||0});cnt++}
-  o=out["data/marvel/watched.json"];if(o&&typeof o==="object"&&!Array.isArray(o)){sv("marvel_seen",o);cnt++}
-  o=out["data/settings/settings.json"];
-  if(o){if(typeof o.favTeams==="string")sv("fav_teams",o.favTeams.slice(0,120));if(Array.isArray(o.papers)){sv("papers_v1",o.papers.slice(0,20));cnt++}}
-  var nm2=merge?{}:null;if(merge)ld("notes_v1",[]).forEach(function(n){nm2[n.t]=n});
-  var nAny=false;if(!nm2)nm2={};
-  Object.keys(out).forEach(function(p){if(/^data\/notes\/\d{4}-\d{2}\.json$/.test(p)&&Array.isArray(out[p]))out[p].forEach(function(n){if(n&&typeof n.t==="number"&&typeof n.x==="string"){nm2[n.t]={x:n.x.slice(0,300),c:catOf(n.c),td:n.td?1:undefined,due:/^\d{4}-\d{2}-\d{2}$/.test(n.due||"")?n.due:"",done:n.done?1:undefined,dt:typeof n.dt==="number"?n.dt:undefined};nAny=true}})});
-  if(nAny){sv("notes_v1",Object.keys(nm2).map(function(t){var q=nm2[t];return{t:+t,x:q.x,c:q.c,td:q.td,due:q.due,done:q.done,dt:q.dt}}).sort(function(a,b){return a.t-b.t}).slice(-500));cnt++}
-  var hh=merge?ld("hist_v1",[]).slice():[],hseen={},hAny=false;hh.forEach(function(e){hseen[e.id]=1});
-  Object.keys(out).forEach(function(p){if(/^data\/history\/\d{4}-\d{2}\.json$/.test(p)&&Array.isArray(out[p]))out[p].forEach(function(e){if(e&&typeof e.id==="string"&&typeof e.t==="number"&&typeof e.x==="string"&&!hseen[e.id]){hseen[e.id]=1;hh.push({id:e.id.slice(0,80),t:e.t,k:String(e.k||"").slice(0,30),x:e.x.slice(0,90)});hAny=true}})});
-  if(hAny){hh.sort(function(a,b){return a.t-b.t});sv("hist_v1",hh.slice(-1500));cnt++}
-  o=out["data/care/weekly.json"];if(o&&typeof o==="object"&&!Array.isArray(o)){sv("careweek_v1",o);cnt++}
-  o=out["data/chat/chat.json"];if(Array.isArray(o)){sv("chat_v1",o.slice(-40));cnt++}
-  chat=ld("chat_v1",[]);reloadState();refreshAll();renderChat();
-  return cnt;
-}
-async function folderLoad(){
-  if(!FS.h)return;
-  try{
-    var root=await FS.h.getDirectoryHandle("RoutineOS"),out={};
-    await walkDir(root,"",out);
-    var n=applyFolder(out);FS.state="ready";FS.msg=n?"Loaded from the folder ("+n+" groups) "+hm(Date.now()):"No data in the folder";
-    if(n)await folderWrite(true);
-  }catch(e){FS.msg="Load fail: "+((e&&e.name)||"error")}
-  renderMenu();
-}
-async function folderSync(){
-  if(!FS.h||FS.busy||FS.state!=="ready")return;
-  FS.busy=true;FS.lastSync=Date.now();var pulled=0;
-  try{
-    var root=await FS.h.getDirectoryHandle("RoutineOS",{create:true}),out={},raw={};
-    await walkDir(root,"",out,raw);
-    var lf=folderFiles(),pull={};
-    Object.keys(raw).forEach(function(p){
-      if(p.indexOf("data/")!==0)return;
-      var fh2=hs(raw[p]),l=lf[p]!==undefined?hs(JSON.stringify(lf[p],null,2)):undefined;
-      if(l!==undefined&&fh2===l){FS.last[p]=fh2;return}
-      if(fh2!==FS.last[p])pull[p]=out[p];
-    });
-    var ks=Object.keys(pull);
-    if(ks.length){applyFolder(pull,true);ks.forEach(function(p){FS.last[p]=hs(raw[p])});pulled=ks.length}
-  }catch(e){
-    var nm=e&&e.name;FS.msg="Folder sync fail: "+(nm||"error")+(nm==="NotAllowedError"?" (Please reconnect)":"");
-    if(nm==="NotAllowedError")FS.state="needperm";
-  }
-  FS.busy=false;
-  if(FS.state==="ready"){var pm=pulled;await folderWrite(false);if(pm)FS.msg="↕ "+pm+" files came from the folder · "+FS.msg}
-  renderMenu();
-}
-async function folderMerge(){
-  try{var root=await FS.h.getDirectoryHandle("RoutineOS"),out={};await walkDir(root,"",out);var n=applyFolder(out,true);FS.state="ready";FS.last={};await folderWrite(true);FS.msg="Merged ("+n+" groups). Both sides now match"}
-  catch(e){FS.msg="Merge fail: "+((e&&e.name)||"error")}
-  renderMenu();
-}
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&FS.state==="ready"&&Date.now()-FS.lastSync>30000)folderSync()});
-setInterval(function(){if(!document.hidden&&FS.state==="ready"&&Date.now()-FS.lastSync>60000)folderSync()},20000);
-async function folderTest(){
-  var L=[],h=FS.h;
-  function ok(t){L.push("✅ "+t)}function bad(t,e){L.push("❌ "+t+" → "+ferr(e))}
-  var ua=navigator.userAgent||"",cm=/Chrome\/(\d+)/.exec(ua);
-  L.push("ℹ "+(/Android/.test(ua)?"Android":"Non-Android")+(/; wv\)/.test(ua)?" WebView":"")+" · Chrome "+(cm?cm[1]:"?")+" · frame: "+(window.self!==window.top?"yes":"no")+" · picker: "+(fsOK?"yes":"no"));
-  FS.diag=L.slice();renderMenu();
-  if(!h){L.push("❌ Folder is not connected");FS.diag=L;renderMenu();return}
-  try{
-    try{var pm=await h.queryPermission({mode:"readwrite"});L.push((pm==="granted"?"✅":"❌")+" permission: "+pm)}catch(e){bad("permission",e)}
-    var root;try{root=await tmo(h.getDirectoryHandle("RoutineOS",{create:true}),"RoutineOS");ok("RoutineOS folder")}catch(e){bad("RoutineOS folder create",e);throw e}
-    var fh;try{fh=await tmo(root.getFileHandle("_test.txt",{create:true}),"file");ok("test file create")}catch(e){bad("test file create",e);throw e}
-    var w;try{w=await tmo(fh.createWritable(),"open");ok("open for write")}catch(e){bad("open for write",e);throw e}
-    try{await tmo(w.write("ok "+Date.now()),"write");ok("write")}catch(e){bad("write",e);throw e}
-    try{await tmo(w.close(),"close");ok("close/save")}catch(e){bad("close/save",e);throw e}
-    try{var tx=await(await fh.getFile()).text();L.push("✅ read back: "+tx.slice(0,20))}catch(e){bad("read back",e)}
-  }catch(e){}
-  FS.diag=L;renderMenu();
-}
 function toast(t,ms){var o=document.getElementById("toastg");if(o)o.remove();var d=el("div","toastg",t);d.id="toastg";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},ms||9000)}
-function appHasData(){return Object.keys(store).length>0||hist.length>0||notes.length>0||Object.keys(foodL).length>0||Object.keys(wsl).length>0}
-async function connectFolder(){
-  if(!fsOK){FS.msg="This browser cannot open a folder picker.";toast("📁 Folder picker is not available in this browser or page. "+FS.msg);renderMenu();return}
-  try{
-    var h=await window.showDirectoryPicker({mode:"readwrite",id:"routineos"});
-    FS.h=h;try{await idbSet("dir",h)}catch(e){}
-    FS.state="ready";FS.last={};sv("fs_last_v1",FS.last);FS.diag=null;FS.msg="Saving...";renderMenu();
-    try{var rd=await h.getDirectoryHandle("RoutineOS"),o={};await walkDir(rd,"",o);if(!appHasData()&&Object.keys(o).length)applyFolder(o,true)}catch(e){}
-    await folderWrite(true);
-    toast(/fail/i.test(FS.msg||"")?"⚠ "+FS.msg:"✅ Folder connected. Your data is saved in “"+(h.name||"folder")+"/RoutineOS” and updates automatically.");
-    return;
-  }catch(e){
-    var nm=e&&e.name;
-    if(nm==="AbortError"){FS.msg="No folder selected.";toast("No folder selected.",3000)}
-    else if(nm==="SecurityError"){FS.blocked=true;FS.msg="Folder saving is blocked inside Claude (browser security). It works only when this app is opened outside Claude.";toast("⚠ "+FS.msg,12000)}
-    else{FS.msg="Could not connect the folder: "+ferr(e);toast("⚠ "+FS.msg)}
-  }
+const folderFile="routine-os.json", folderKey="routine-os-link", rw={mode:"readwrite"};
+function folderStatus(state,msg){
+  FS.state=state;FS.msg=msg;
+  document.getElementById("mbtn").classList.toggle("warn",["review","error","needperm"].includes(state));
   renderMenu();
+}
+async function rememberLink(){
+  try{await idbSet(folderKey,FS.h?{dir:FS.h,base:FS.base}:null);FS.temp=false}
+  catch(e){FS.temp=true;toast("Could not remember folder access. Reconnect on next launch.")}
+}
+async function folderRead(){
+  let handle;
+  try{handle=await FS.h.getFileHandle(folderFile)}
+  catch(e){if(e.name==="NotFoundError")return null;throw e}
+  const text=await (await handle.getFile()).text();
+  let file;
+  try{file=JSON.parse(text)}catch(e){throw Error("Invalid file")}
+  if(!file||file.app!=="routine-os"||file.v!==1||!file.data||typeof file.data!=="object"||Array.isArray(file.data))throw Error("Invalid file");
+  return {text,data:JSON.stringify(file.data)};
+}
+async function folderCommit(local){
+  const handle=await FS.h.getFileHandle(folderFile,{create:true});
+  const stream=await handle.createWritable();
+  try{await stream.write(local.text);await stream.close()}
+  catch(e){try{await stream.abort()}catch(_){}throw e}
+  const check=await folderRead();
+  if(!check||check.data!==local.data)throw Error("Verification failed");
+}
+function folderSnapshot(){
+  const text=makeBackup();
+  return {text,data:JSON.stringify(JSON.parse(text).data)};
+}
+function folderSoon(){
+  if(!FS||!FS.h||FS.state!=="ready")return;
+  clearTimeout(FS.timer);FS.timer=setTimeout(()=>folderSync(),450)
+}
+async function folderSync(choice,expected){
+  if(!FS.h||FS.busy){if(FS.h)FS.again=true;return}
+  clearTimeout(FS.timer);FS.busy=true;renderMenu();
+  try{
+    const job=async()=>{
+      const remote=await folderRead(),local=folderSnapshot(),disk=remote?remote.data:null;
+      if(expected&&(expected.disk!==disk||expected.phone!==local.data))choice=null;
+      if(disk!==local.data){
+        if(choice==="read"&&remote){
+          const result=applyBackup(remote.text);
+          if(result!=="ok"){folderStatus("review",result);return}
+          FS.base=disk;await rememberLink();location.reload();return
+        }
+        if(choice!=="write"&&!(disk===FS.base&&(!remote||local.data!=="{}"))){
+          FS.review={phone:local.data,disk};
+          folderStatus("review",remote?"Folder and phone differ. Choose which copy to keep.":"File missing. Confirm before recreating it.");
+          toast("Folder sync paused. Open the menu to review.");return
+        }
+        await folderCommit(local);
+      }
+      if(FS.base!==local.data){FS.base=local.data;await rememberLink()}
+      folderStatus("ready","Synced · "+hm(Date.now()));
+      if(folderSnapshot().data!==local.data)FS.again=true
+    };
+    if(navigator.locks)await navigator.locks.request("routine-os-folder",job);else await job()
+  }catch(e){
+    const denied=["NotAllowedError","SecurityError"].includes(e.name);
+    folderStatus(denied?"needperm":"error",denied?"Allow folder access again.":e.message==="Invalid file"?"Invalid routine-os.json. File left untouched.":"Sync failed. Check folder access and free space.");
+    toast(FS.msg+" Phone data is still local.")
+  }finally{
+    FS.busy=false;renderMenu();
+    if(FS.again){FS.again=false;folderSoon()}
+  }
+}
+async function connectFolder(){
+  if(typeof window.showDirectoryPicker!=="function"){folderStatus("none","Folder access unavailable. Open in updated Chrome or use Export and Import.");return}
+  try{
+    const h=await window.showDirectoryPicker({id:"routineos",mode:"readwrite"});
+    FS.h=h;FS.base=null;FS.state="connecting";await rememberLink();await folderSync()
+  }catch(e){if(e.name!=="AbortError")folderStatus("none","Access blocked. Choose a new subfolder in Documents using Chrome.")}
 }
 async function reconnectFolder(){
-  try{var p=await FS.h.requestPermission({mode:"readwrite"});if(p==="granted"){FS.state="ready";FS.msg="Reconnected";await folderWrite(false);return}FS.msg="Permission was not given."}catch(e){FS.msg="Reconnect fail: "+((e&&e.name)||"error")}
-  renderMenu();
+  try{if(await FS.h.requestPermission(rw)==="granted")return folderSync()}
+  catch(e){}
+  folderStatus("needperm","Access denied. Reconnect or disconnect.")
 }
-async function disconnectFolder(){FS.h=null;FS.state="none";FS.msg="Disconnected (files in the folder were not deleted).";FS.last={};try{await idbSet("dir",null)}catch(e){}renderMenu()}
-function pickFolderRead(){
-  var inp=document.createElement("input");inp.type="file";inp.webkitdirectory=true;inp.multiple=true;
-  inp.onchange=async function(){
-    var out={},fl=inp.files||[];
-    for(var i=0;i<fl.length;i++){var rel=fl[i].webkitRelativePath||"",ix=rel.indexOf("data/");if(ix<0||rel.slice(-5)!==".json")continue;try{out[rel.slice(ix)]=JSON.parse(await fl[i].text())}catch(e){}}
-    FS.pending=Object.keys(out).length?out:null;FS.msg=FS.pending?Object.keys(out).length+" files read. Press Import below (this replaces your data).":"No RoutineOS/data JSON files in that folder.";renderMenu();
-  };
-  inp.click();
+async function disconnectFolder(){
+  if(FS.busy)return;
+  clearTimeout(FS.timer);
+  try{await idbSet(folderKey,null)}catch(e){if(!FS.temp){toast("Could not forget folder. Try again.");return}}
+  FS.h=null;FS.base=null;FS.review=null;FS.temp=false;
+  folderStatus("none","Disconnected. Files kept.")
 }
-(async function(){try{var h=await idbGet("dir");if(h){FS.h=h;var p=await h.queryPermission({mode:"readwrite"});FS.state=p==="granted"?"ready":"needperm"}}catch(e){}renderMenu();if(FS.state==="ready")folderSync()})();
+function folderMenu(c){
+  if(FS.state==="opening"){mi(c,"Checking folder…","",null,true);return}
+  if(!FS.h){
+    mi(c,"📁 Connect Folder",FS.msg||"Auto-save routine-os.json including chats and logs. Choose a private folder.",connectFolder);
+    return
+  }
+  c.appendChild(el("div","mh","📁 "+FS.h.name+" / "+folderFile));
+  c.appendChild(el("div","nmsg",(FS.busy?"Checking…":FS.msg)+(FS.temp?" · This session only":"")));
+  if(FS.state==="review"){
+    const snapshot=FS.review;
+    const choose=(mode,label,detail)=>mi(c,label,detail,()=>sheet(label,(b,close)=>{
+      b.appendChild(el("p","nmsg",detail+" This cannot be undone. Export a backup first if needed."));
+      mi(b,"Confirm replacement","",()=>{close();folderSync(mode,snapshot)});
+      mi(b,"Cancel","",close)
+    }),FS.busy);
+    if(snapshot.disk!==null&&snapshot.disk!=="{}")choose("read","Use folder data","Replace this phone’s Routine OS data with the folder copy.");
+    choose("write","Use phone data","Replace the folder file with this phone’s data.")
+  }else if(FS.state==="needperm")mi(c,"Reconnect Folder","",reconnectFolder,FS.busy);
+  else mi(c,"Sync now","Check the file and save local changes",()=>folderSync(),FS.busy);
+  mi(c,"Disconnect Folder","Keep both copies",disconnectFolder,FS.busy)
+}
+FS.state="opening";
+window.addEventListener("load",async()=>{
+  let link;
+  try{link=await idbGet(folderKey)}catch(e){}
+  if(!link||!link.dir){folderStatus("none","");return}
+  FS.h=link.dir;FS.base=link.base;
+  try{if(await FS.h.queryPermission(rw)==="granted")return folderSync()}catch(e){}
+  folderStatus("needperm","Allow folder access again.")
+});
+document.addEventListener("visibilitychange",()=>{if(FS.state==="ready")folderSync()});
+window.addEventListener("pagehide",()=>{if(FS.state==="ready")folderSync()});
 function mi(parent,t,sub,fn,dis){var b=el("button","mi",t);if(sub)b.appendChild(el("small",0,sub));b.disabled=!!dis;b.onclick=fn;parent.appendChild(b);return b}
 function closeMenu(){document.getElementById("drawer").hidden=true;document.getElementById("scrim").hidden=true}
 function openMenu(){renderMenu();document.getElementById("drawer").hidden=false;document.getElementById("scrim").hidden=false}
@@ -1847,11 +1799,12 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v1.0.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v1.1.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
 }
-document.addEventListener("visibilitychange",function(){if(document.hidden&&FS.h&&FS.state==="ready")folderWrite(false)});
+
 document.getElementById("mbtn").onclick=openMenu;
 document.getElementById("scrim").onclick=closeMenu;
 var logM={v:"notes",arg:""};
