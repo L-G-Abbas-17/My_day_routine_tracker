@@ -520,11 +520,15 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 #dash .dashTop{margin-top:15px}
 .prayerClock{margin-top:8px}
 .sheet>div{max-width:560px;margin:auto auto 0}.plus .info{overflow-wrap:anywhere}.plus .block{overflow-wrap:anywhere}
-.mc .badge{width:auto;height:auto;min-height:25px;margin:0;white-space:nowrap}.mc .badge.live{background:#b51c40;color:white}.mc .mt b{max-width:56%;text-align:right}.mc .mct,.mc .mt{gap:10px}.mc .mcc{white-space:normal}.mc .mlink{display:inline-block;padding:7px 0}.nref{font-size:18px}</style>
+.mc .badge{width:auto;height:auto;min-height:25px;margin:0;white-space:nowrap}.mc .badge.live{background:#b51c40;color:white}.mc .mt b{max-width:56%;text-align:right}.mc .mct,.mc .mt{gap:10px}.mc .mcc{white-space:normal}.mc .mlink{display:inline-block;padding:7px 0}.nref{font-size:18px}.matchFilters{display:flex;border-bottom:1px solid var(--cardb);margin-bottom:12px}
+.matchFilters button{flex:1;background:none;border:0;border-bottom:2px solid transparent;min-height:44px;color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:0;cursor:pointer}
+.matchFilters button.on{color:var(--c1);border-color:currentColor}
+.matchFilters small{margin-left:4px;font-size:10px;opacity:.85}
+</style>
 </head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.0.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.0.2</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1130,6 +1134,7 @@ function renderLife(){
   if(strip.length)j.appendChild(el("div","nmsg","Mood: "+strip.join(" · ")));
   c.appendChild(j);
 }
+var matchFilter={};
 var sp=ld("sports_v1",null),spTab=(function(){try{return localStorage.getItem("sp_tab")||"cricket"}catch(e){return"cricket"}})(),spBusy=false,spMsg="",favT=ld("fav_teams","");
 function normSp(x){var o={at:+x.at||0};["cricket","football"].forEach(function(k){var v=x[k]||{};o[k]={at:+v.at||+x.at||0,live:cleanM(v.live,200),results:cleanM(v.results,200),upcoming:cleanM(v.upcoming,200)}});return o}
 if(!["cricket","football"].includes(spTab))spTab="cricket";if(sp&&typeof sp==="object")sp=normSp(sp);else sp=null;
@@ -1164,6 +1169,20 @@ function sportsCards(b){
   [["cricket","🏏 Cricket"],["football","⚽ Football"]].forEach(function(t){var bt=el("button",spTab===t[0]?"on":"",t[1]);bt.onclick=function(){spTab=t[0];try{localStorage.setItem("sp_tab",spTab)}catch(e){}spRefresh();fetchSports(false)};seg.appendChild(bt)});
   wrap.appendChild(seg);
   var dt=sp&&sp[spTab],any=dt&&(dt.live.length||dt.results.length||dt.upcoming.length);
+  const lists={results:dt?.results||[],live:dt?.live||[],upcoming:(dt?.upcoming||[]).filter(m=>!m.stamp||m.stamp>Date.now())};
+  const selected=matchFilter[spTab]||(lists.live.length?"live":lists.upcoming.length?"upcoming":any?"results":"live");
+  if(any)matchFilter[spTab]=selected;
+  const filters=el("div","matchFilters");
+  filters.setAttribute("role","group");
+  filters.setAttribute("aria-label","Match status");
+  for(const key of ["results","live","upcoming"]){
+    const btn=el("button",key===selected?"on":"",key[0].toUpperCase()+key.slice(1));
+    if(any)btn.append(el("small",0,String(lists[key].length)));
+    btn.setAttribute("aria-pressed",String(key===selected));
+    btn.onclick=()=>{matchFilter[spTab]=key;spRefresh()};
+    filters.append(btn);
+  }
+  wrap.append(filters);
   if(spBusy&&!any){for(var q=0;q<4;q++){var k=el("div","sk");k.style.height="92px";wrap.appendChild(k)}wrap.appendChild(el("div","nsub","Loading scores from ESPN…"))}
   else if(!any){
     var em=el("div","nempty");em.appendChild(el("div","nei","🏟"));
@@ -1173,13 +1192,13 @@ function sportsCards(b){
   }
   if(any){
     if(sportErrors[spTab]||stale||spBusy)wrap.appendChild(el("div","nsub",spBusy?"Refreshing…":sportErrors[spTab]||"Showing saved scores."));
-    [["live",stale?"Last known scores":"🔴 Live now"],["upcoming","📅 Upcoming"],["results","✅ Results"]].forEach(function(sec){
-      var arr=dt[sec[0]].filter(m=>sec[0]!=="upcoming"||!m.stamp||m.stamp>Date.now()).sort(function(a,c){return(isFav(c)?1:0)-(isFav(a)?1:0)});
-      if(!arr.length)return;
-      wrap.appendChild(el("div","nsec",sec[1]));
-      arr.slice(0,10).forEach(function(m){wrap.appendChild(matchCard(m,stale&&sec[0]==="live"?"saved":sec[0]))});
-      if(arr.length>10){let more=el("details");more.append(el("summary",0,"Show "+(arr.length-10)+" more"));more.ontoggle=()=>{if(more.open&&more.children.length===1)arr.slice(10).forEach(m=>more.append(matchCard(m,stale&&sec[0]==="live"?"saved":sec[0])))};wrap.append(more)}
-    });
+    const arr=lists[selected].slice().sort((a,b)=>Number(!!isFav(b))-Number(!!isFav(a)));
+    if(!arr.length)wrap.append(el("div","nempty",({results:"No recent results.",live:"No live matches right now.",upcoming:"No upcoming matches listed."})[selected]));
+    const status=stale&&selected==="live"?"saved":selected;
+    if(status==="saved"&&arr.length)wrap.append(el("div","nsec","Last known scores"));
+      arr.slice(0,10).forEach(function(m){wrap.appendChild(matchCard(m,status))});
+      if(arr.length>10){let more=el("details");more.append(el("summary",0,"Show "+(arr.length-10)+" more"));more.ontoggle=()=>{if(more.open&&more.children.length===1)arr.slice(10).forEach(m=>more.append(matchCard(m,status)))};wrap.append(more)}
+
   }
   if(spMsg&&any)wrap.appendChild(el("div","nsub",spMsg));
   var fc=el("div","favbox"),fh=el("div","nsec","⭐ My teams");fc.appendChild(fh);
@@ -1807,7 +1826,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.1");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.2");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2070,7 +2089,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.1"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.2"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
