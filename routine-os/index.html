@@ -528,7 +528,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 </head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.0.2</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.0.3</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -829,10 +829,65 @@ var sampleFn=null,canSearch=false,dn=ld("dnews_v1",null),dnBusy=false,dnMsg="";
 function hm(t){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 function safeUrl(u){return typeof u==="string"&&u.indexOf("https://")===0?u:""}
 function dnRefresh(){renderNews();if(typeof renderChat==="function")renderChat()}
+async function loadHeadlines(key){
+ const tamil=key==="thanthi",feed=["https://news.google.com/rss/search?q=site%3Adailythanthi.com&hl=ta&gl=IN&ceid=IN:ta","https://feeds.bbci.co.uk/news/world/rss.xml"][tamil?0:1],q=encodeURIComponent(feed);
+ const urls=['https://api.rss2json.com/v1/api.json?rss_url='+q,feed,'https://api.allorigins.win/raw?url='+q];
+ const get=async(url,i)=>{
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),8500);
+  try{
+   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal,cache:'no-store'});
+   if(!r.ok)throw Error();
+   let items;
+   if(!i)items=(await r.json()).items;
+   else{
+    const xml=new DOMParser().parseFromString(await r.text(),'application/xml');
+    items=Array.from(xml.querySelectorAll('item'),node=>{
+     const v=k=>node.querySelector(k)?.textContent.trim();
+     return {title:v('title'),link:v('link'),pubDate:v('pubDate'),description:v('description')};
+    })
+   }
+   const seen=new Set(),stories=[];
+   for(const x of items||[]){
+    let u;try{u=new URL(x.link)}catch{continue}
+    if(u.protocol!=='https:'||!(tamil?/^(news\.google\.com|([\w-]+\.)*dailythanthi\.com)$/:/^(www\.)?bbc\.(com|co\.uk)$/).test(u.hostname))continue;
+    const h=String(x.title||'').trim(),time=Date.parse(i?x.pubDate:String(x.pubDate).replace(' ','T').replace(/(\d\d:\d\d:\d\d)$/,'$1Z'));
+    if(!h||seen.has(h)||!Number.isFinite(time)||time<Date.now()-48*3600000||time>Date.now()+600000)continue;
+    seen.add(h);
+    stories.push({h,u:u.href,src:tamil?'Daily Thanthi':'BBC News',cat:tamil?'Other':'World',s:tamil?'':String(x.description||'').replace(/<[^>]*>/g,'').trim(),tm:new Date(time).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),time});
+   }
+   if(!stories.length)throw Error();
+   return dnClean(stories.sort((a,b)=>b.time-a.time),true);
+  }finally{clearTimeout(timer)}
+ };
+ try{return await get(urls[0],0)}catch{
+  return new Promise((resolve,reject)=>{let errors=0;for(const i of [1,2])get(urls[i],i).then(resolve,()=>{if(++errors===2)reject(Error())})})
+ }
+}
+async function publicNews(force){
+ if(dnBusy||(!force&&dn?.d===dstr(0)&&dn.thanthi?.length&&dn.intl?.length&&Date.now()-dn.at<900000))return;
+ dnBusy=true;dnMsg='Loading headlines…';dnRefresh();
+ const same=dn?.d===dstr(0),old=dn;
+ dn={d:dstr(0),at:0,thanthi:old?.thanthi||[],intl:old?.intl||[],read:same?old.read||{}:{},exp:same?old.exp||{}:{},times:old?.times||{thanthi:old?.at,intl:old?.at}};
+ const failed=[];
+ try{
+ await Promise.all(['thanthi','intl'].map(async key=>{
+  try{dn[key]=await loadHeadlines(key);dn.times[key]=Date.now();dnCat=''}
+  catch{dn.failed=dn.failed||{};dn.failed[key]=true;failed.push(key==='thanthi'?'Daily Thanthi':'World')}
+  dnRefresh()
+ }));
+ dn.at=failed.length?0:Date.now();
+ dnMsg=failed.length?failed.join(' and ')+' unavailable. Retry or open the source below.':'';
+ sv('dnews_v1',dn);
+ }finally{dnBusy=false;dnRefresh()}
+}
+window.addEventListener('online',()=>{if(curSec==='news')dnFetch(true)});
+window.addEventListener('load',()=>{if(curSec==='news')dnFetch(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curSec==='news')dnFetch(false)});
 async function dnFetch(force){
+  if(!sampleFn||!canSearch)return publicNews(force);
   if(dnBusy||!sampleFn||!canSearch)return;
   if(!force&&dn&&dn.d===dstr(0)&&Date.now()-dn.at<3*3600000)return;
-  dnBusy=true;dnMsg="Searching for headlines. This takes 30 to 60 seconds...";dnRefresh();
+  dnBusy=true;dnMsg="Loading headlines…";dnRefresh();
   var ds=new Date().toDateString();
   var pt='Today is '+ds+' (India). Use web search to find todays top headlines from the Daily Thanthi Tamil newspaper (dailythanthi.com). Return ONLY JSON, no markdown: {"items":[...]} with up to 10 items. Each item: {"h":"headline in Tamil exactly as published","e":"the same headline translated to simple English","s":"one line summary in simple English","cat":"one of Politics, Tamil Nadu, India, World, Business, Sports, Entertainment, Tech, Science, Health, Crime, Other","tm":"publish time if known like 6:30 AM or 2 hours ago, else empty","u":"https URL of the Daily Thanthi article"}. Only include stories published today on dailythanthi.com that you found in search results. Never invent a headline or URL. If you find fewer, return fewer.';
   var pi='Today is '+ds+'. Use web search to find todays top international news headlines from reputable publishers such as BBC, Reuters, AP and Al Jazeera. Return ONLY JSON, no markdown: {"items":[...]} with up to 10 items about different stories. Each item: {"h":"headline in English","s":"neutral one line summary","cat":"one of Politics, India, World, Business, Sports, Entertainment, Tech, Science, Health, Crime, Other","tm":"publish time if known like 6:30 AM or 2 hours ago, else empty","u":"https URL of the article","src":"publisher name"}. Only stories from today found in search results, never invent.';
@@ -883,7 +938,7 @@ async function dnExplain(key,it){
 }
 function dnMarkAll(){
   if(!dn)return;dn.read=dn.read||{};
-  (dn.thanthi||[]).forEach(function(x,i){dn.read["thanthi"+i]=1});(dn.intl||[]).forEach(function(x,i){dn.read["intl"+i]=1});
+  (dn.thanthi||[]).forEach(function(x,i){dn.read[x.u||x.h]=1});(dn.intl||[]).forEach(function(x,i){dn.read[x.u||x.h]=1});
   sv("dnews_v1",dn);dnMark("all",true);dnRefresh();
 }
 function dnCard(it,key,feat,cur,saved){
@@ -902,7 +957,7 @@ function dnCard(it,key,feat,cur,saved){
   if(it.s)row.appendChild(el("div","ns",it.s));
   var meta=el("div","nmeta2");meta.appendChild(el("span","nsrc",it.src||(it.e?"Daily Thanthi":"News")));
   var act=el("div","nact");
-  if(it.u){var op=el("a","nbtn2","Open ↗");op.href=safeUrl(it.u)||"#";op.target="_blank";op.rel="noopener noreferrer";act.appendChild(op)}
+  if(it.u){var op=el("a","nbtn2","Open ↗");op.href=safeUrl(it.u)||"#";op.target="_blank";op.rel="noopener noreferrer";if(!saved)op.onclick=()=>{dnMark(key,true);setTimeout(dnRefresh,300)};act.appendChild(op)}
   var sv2=el("button","nbtn2"+(dnIsSaved(it)?" on":""),dnIsSaved(it)?"★ Saved":"☆ Save");sv2.onclick=function(){dnToggleSave(it,it.src||(dnTab==="thanthi"?"Daily Thanthi":""))};act.appendChild(sv2);
   if(!saved&&sampleFn){var ex=el("button","nbtn2",dnExpBusy===key?"Thinking...":"🧠 Explain");ex.disabled=!!dnExpBusy;ex.onclick=function(){dnExplain(key,it)};act.appendChild(ex)}
   meta.appendChild(act);row.appendChild(meta);
@@ -910,13 +965,13 @@ function dnCard(it,key,feat,cur,saved){
   return row;
 }
 function dnCards(b){
-  var cur=dn&&dn.d===dstr(0)?dn:null,wrap=el("div","nwrap");b.appendChild(wrap);
-  var th=cur?cur.thanthi:[],iv=cur?cur.intl:[],tot=th.length+iv.length,rd=cur&&cur.read?Object.keys(cur.read).filter(function(k){return k!=="all"}).length:0;
+  var cur=dn,wrap=el("div","nwrap");b.appendChild(wrap);
+  var th=cur?cur.thanthi:[],iv=cur?cur.intl:[],tot=th.length+iv.length,rd=cur&&cur.read?th.concat(iv).filter(x=>cur.read[x.u||x.h]).length:0;
   var hd=el("div","nhead"),l=el("div");
-  l.appendChild(el("h3",0,"📰 Today’s News"));
-  l.appendChild(el("small",0,new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(cur?" · Updated "+hm(cur.at):"")));
+  l.appendChild(el("h3",0,"📰 Latest News"));
+  l.appendChild(el("small",0,new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})));
   hd.appendChild(l);
-  if(sampleFn&&canSearch){var rf=el("button","nref"+(dnBusy?" spin":""),"🔄");rf.disabled=dnBusy;rf.title="Refresh";rf.onclick=function(){if(dn)dn.brief="";dnFetch(true)};hd.appendChild(rf)}
+  {var rf=el("button","nref"+(dnBusy?" spin":""),"🔄");rf.disabled=dnBusy;rf.title="Refresh";rf.onclick=function(){if(dn)dn.brief="";dnFetch(true)};hd.appendChild(rf)}
   wrap.appendChild(hd);
   if(tot){
     var pg=el("div","nprog"),pf=el("i");pf.style.width=Math.min(100,Math.round(rd/tot*100))+"%";pg.appendChild(pf);wrap.appendChild(pg);
@@ -933,6 +988,10 @@ function dnCards(b){
     bt.onclick=function(){dnTab=t[0];dnCat="";try{localStorage.setItem("dn_tab",dnTab)}catch(e){}dnRefresh()};seg.appendChild(bt)});
   wrap.appendChild(seg);
   var saved=dnTab==="saved",arr=saved?dnSaved:dnTab==="thanthi"?th:iv;
+  if(!saved&&arr.length){
+    const stamp=cur.times?.[dnTab]||cur.at;
+    wrap.append(el("div","nsub",stamp?(cur.failed?.[dnTab]||Date.now()-stamp>900000?"Cached · ":"Updated · ")+new Date(stamp).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"Saved headlines"));
+  }
   if(arr.length>1){
     var cc={};arr.forEach(function(x){cc[x.cat||"Other"]=(cc[x.cat||"Other"]||0)+1});
     var ks=Object.keys(cc);
@@ -943,17 +1002,17 @@ function dnCards(b){
     }
   }
   if(dnTab==="thanthi"&&arr.some(function(x){return x.e})){var en=el("button","chip",dnEn?"🔤 English: On":"🔤 English: Off");en.style.marginBottom="8px";en.onclick=function(){dnEn=!dnEn;sv("dn_en",dnEn);dnRefresh()};wrap.appendChild(en)}
-  if(dnBusy&&!arr.length){for(var q2=0;q2<4;q2++)wrap.appendChild(el("div","sk"));wrap.appendChild(el("div","nsub","Searching for headlines. This takes 30 to 60 seconds..."))}
+  if(dnBusy&&!arr.length){for(var q2=0;q2<4;q2++)wrap.appendChild(el("div","sk"));wrap.appendChild(el("div","nsub","Loading headlines…"))}
   else if(!arr.length){
     var em=el("div","nempty");em.appendChild(el("div","nei",saved?"⭐":"📭"));
     em.appendChild(el("div",0,saved?"No saved stories yet. Tap ☆ Save on any story.":(dnMsg||(sampleFn&&canSearch?"No headlines yet.":"Open a source below for live updates."))));
-    if(!saved&&sampleFn&&canSearch){var rt=el("button","sbtn","Load headlines");rt.style.marginTop="10px";rt.onclick=function(){dnFetch(true)};em.appendChild(rt)}
+    if(!saved){var rt=el("button","sbtn","Load headlines");rt.style.marginTop="10px";rt.onclick=function(){dnFetch(true)};em.appendChild(rt)}
     wrap.appendChild(em);
   }
   var shown=0;
   arr.forEach(function(it,i){
     if(dnCat&&(it.cat||"Other")!==dnCat)return;
-    wrap.appendChild(dnCard(it,saved?"s"+i:dnTab+i,shown===0&&!saved&&!dnCat,cur,saved));shown++;
+    wrap.appendChild(dnCard(it,saved?"s"+i:(it.u||it.h),shown===0&&!saved&&!dnCat,cur,saved));shown++;
   });
   if(dnMsg&&arr.length)wrap.appendChild(el("div","nsub",dnMsg));
   var al=el("div","abtns");
@@ -1826,7 +1885,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.2");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.3");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2089,7 +2148,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.2"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.3"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
