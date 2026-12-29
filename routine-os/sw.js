@@ -1,4 +1,4 @@
-const prefix = 'routine-os-shell-', version = prefix+'2.0.3';
+const prefix = 'routine-os-shell-', version = prefix+'2.0.4';
 const root = self.registration.scope;
 const shell = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,root).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
