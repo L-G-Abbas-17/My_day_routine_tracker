@@ -528,7 +528,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 </head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.0.4</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.0.5</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1885,7 +1885,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.4");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.0.5");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2148,7 +2148,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.4"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.0.5"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -3082,6 +3082,57 @@ var lastDay=isoToday();installPages();document.addEventListener("visibilitychang
  hero('foodBox','Nutrition','Meal overview',n+' of 4 meal types logged',n/4*100,['🥚 Protein','🥦 Veg','🍎 Fruit'].map((s,i)=>(c[['protein','veg','fruit'][i]]?'✓ ':'○ ')+s))};
  renderCare=function(){careRender();const k=dstr(0),d=care[k]||{},n=CD.filter(z=>d[z[0]]).length;
  hero('careBox','Personal care','Daily care',n+' of '+CD.length+' routines complete',n/CD.length*100,['🌅 Morning','🌙 Night'].map((s,i)=>s+((i?['face_pm','phone_off','sleep']:['face_am']).every(id=>d[id])?' ✓':'')))};
+ renderWater();renderFood();renderCare()
+})();
+</script>
+
+<style>
+.dailyTools{border:1px solid var(--cardb);border-radius:18px;padding:14px;margin:0 0 14px;background:var(--card)}
+.dtHead{font-size:16px;font-weight:700;margin-bottom:5px}
+.dtHint{font-size:12px;color:var(--muted);margin-bottom:10px}
+.dtRow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:7px 0}
+.dtItem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--cardb);font-size:13px}
+.dtItem:last-child{border:0}
+</style>
+<script>
+(function(){
+ function panel(title,hint){const b=el('div','dailyTools');b.append(el('div','dtHead',title),el('div','dtHint',hint));return b}
+ function place(id,b){const root=document.getElementById(id);if(root){const h=root.querySelector('.routineHero');if(h)h.after(b);else root.prepend(b)}}
+ const w=renderWater,f=renderFood,c=renderCare;
+ renderWater=function(){
+  w();const k=dstr(0),q=waterDone(k),g=target(k),ml=wset.ml||250,nx=waterNext(k),b=panel('Quick water log',q>=g?'Daily goal reached.':((g-q)*ml)+' ml remaining today');
+  const row=el('div','dtRow');
+  for(const n of [...new Set([Math.round(ml/2),ml,500])])btn(row,'+ '+n+' ml',()=>{addBottle(n);upd()});
+  btn(row,'↩ Undo last',()=>{waterUndoLast();upd()});b.append(row);
+  if(nx&&q<g)b.append(el('div','dtHint','Next planned slot · '+nx.t+(nx.l?' · '+nx.l:'')));
+  place('waterBox',b)
+ };
+ renderFood=function(){
+  f();const k=dstr(0),checks=foodChecks(k),missing=['protein','veg','fruit'].filter(x=>!checks[x]);
+  const b=panel('Today’s food checklist',missing.length?'Still unrecorded · '+missing.join(', '):'Protein, veg and fruit recorded today.');
+  const row=el('div','dtRow');
+  for(const m of ['Breakfast','Lunch','Dinner','Snack']){
+   const n=foodList(k,m).length;
+   if(!n&&foodList(dstr(1),m).length)btn(row,'Repeat '+m,()=>{foodSame(m);upd()});
+  }
+  if(row.children.length){b.append(el('div','dtHint','Copy an unlogged meal from yesterday'),row)}
+  else b.append(el('div','dtHint','Use Add below to log a meal. Tap food tags to correct its groups.'));
+  place('foodBox',b)
+ };
+ renderCare=function(){
+  c();const k=dstr(0),d=care[k]||{},b=panel('Care actions', 'Complete routines here to update your daily and weekly records.');
+  for(const z of CD.filter(z=>!d[z[0]])){
+   const r=el('div','dtItem');r.append(el('span',0,z[1]+' '+z[2]));
+   btn(r,'Done',()=>{careTick(z[0],true);upd()},'nbtn2');b.append(r)
+  }
+  for(const z of CW.filter(z=>dueToday(z[0]))){
+   const r=el('div','dtItem');r.append(el('span',0,z[1]+' '+z[2]));
+   btn(r,'Done',()=>{weekAdd(z[0],1);upd()},'nbtn2');b.append(r)
+  }
+  if(b.children.length===2)b.append(el('div','dtHint','All daily and scheduled care complete.'));
+  const row=el('div','dtRow');btn(row,'Log sleep',()=>{const target=document.querySelector('#careBox input[type=time]');if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.focus()}});b.append(row);
+  place('careBox',b)
+ };
  renderWater();renderFood();renderCare()
 })();
 </script>
