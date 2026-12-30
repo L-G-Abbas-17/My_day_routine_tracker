@@ -699,7 +699,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.8.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.8.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -2085,7 +2085,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.8.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.8.1");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2348,7 +2348,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.8.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.8.1"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -3002,7 +3002,7 @@ function dashboard(items,st){
  for(const [id,name,v] of [['devotion','Prayer',Object.keys(pr[k]||{}).length+'/5'],['water','Water',waterDone(k)+'/'+target(k)],['food','Meals',['Breakfast','Lunch','Dinner'].filter(m=>foodList(k,m).length).length+'/3'],['care','Sleep',slp?hrs(slp.s,slp.w).toFixed(1)+' h':'No log']]){
  if(prefs[id]===false)continue;
  let a=btn(grid,name,()=>goSec(id),'metric');a.append(el('b',0,v))}
- docsDue(b);if(prefs.prayerTime)timerBox(b)
+ docsDue(b);if(prefs.prayerTime&&prefs.devotion!==false)timerBox(b)
 }
 function hitRates(){
  let map=new Map();for(const i of range(30)){const k=dstr(i);for(const a of activeItems(k)){let v=map.get(a.id)||{n:a.t,total:0,done:0};v.total++;if(store[k]?.[a.id])v.done++;map.set(a.id,v)}}
@@ -3287,7 +3287,7 @@ function settings(root){
  const theme=cpSection(root,'Appearance'),grid=el('div','cpTheme');theme.append(grid);
  for(const [t,bg] of [['System','linear-gradient(110deg,#16213c 50%,#fff 50%)'],['Dark','#0a1020'],['Light','#f4f6fb']]){
  const on=(prefs.theme||'System')===t,a=btn(grid,t,()=>{prefs.theme=t;savePref();appearance();lifePage('prefs')},on?'on':'');a.setAttribute('aria-pressed',String(on));const preview=el('i');preview.style.background=bg;a.prepend(preview)}
- const cards=cpSection(root,'Home shortcuts');
+ const cards=cpSection(root,'Home shortcuts');line(cards,'Controls Home cards and Now reminders. Your daily checklist stays visible.');
  for(const [k,title] of [['devotion','Prayer tracker'],['water','Water'],['food','Food'],['care','Care & sleep']]){
  const input=flag(cards,title,prefs[k]!==false);input.onchange=()=>{prefs[k]=input.checked;savePref();render()}
  }
@@ -3618,8 +3618,9 @@ renderHealth=function(){
 const baseDash=dashboard;
 dashboard=function(items,st){
  baseDash(items,st);const b=$r('dash'),old=b.querySelector('.metrics'),area=div('pulseArea'),head=div('pulseHead','Today’s health');
- btn(head,'7 days · '+healthScore().all+'%  ›',()=>goSec('health'));area.append(head);grid(area,true);old.replaceWith(area);
+ btn(head,'7 days · '+healthScore().all+'%  ›',()=>goSec('health'));if(ids.some(id=>prefs[id]!==false)){area.append(head);grid(area,true)}old.replaceWith(area);
  const prayer=document.querySelector('#list .prayers');if(prayer&&prefs.devotion!==false){const link=btn(area,'Prayer tracker  ·  '+Object.keys(pr[dstr(0)]||{}).length+'/5   ›',()=>goSec('devotion'),'chip');link.style.marginTop='10px'}
+ if(!area.childElementCount)area.remove();
  const hero=document.querySelector('#s-home .hero');hero.setAttribute('role','button');hero.tabIndex=0;hero.setAttribute('aria-label','Jump to next routine');
  const next=items.find(x=>!st[x.id]&&x.t===$r('nt').textContent);
  const nextBox=Array.from(document.querySelectorAll("#list input")).find(x=>!x.checked&&x.getAttribute("aria-label")===next?.t);if(nextBox){document.querySelectorAll("#list .next-on").forEach(x=>x.classList.remove("next-on"));nextBox.closest("label").classList.add("next-on")}
@@ -3639,18 +3640,25 @@ renderHomeExtra=function(){
   if(fn)btn(r,action,fn,'nowBtn').setAttribute('aria-label',action+' · '+title);else r.append(el('strong',0,'✓'));
   card.append(r)
  }
+ if(prefs.water!==false){
  const q=waterDone(k),goal=target(k),ml=wset.ml||250,gap=Math.round((paceExp()-q)*ml),next=WS.find((w,i)=>wmin(w[0])>nm&&!wsl[k]?.[i]);
  const note=gap>0?gap+' ml behind schedule':next?'Next at '+next[0]:'On track';
  row('💧',q>=goal?'Water goal reached':'Water · '+q+' / '+goal,q>=goal?Math.round(q*ml)+' ml logged':note,'+1',q>=goal?null:()=>{waterAddN(1);upd()},'var(--c1)');
+ }
+ if(prefs.food!==false){
  const meals=MEALS.slice(0,3).filter(m=>!foodList(k,m[0]).length);
  const meal=meals.filter(m=>wmin(m[2])<=nm).pop()||meals[0];
  if(meal){
   const [name,icon,time]=meal,plan=mplan[DAYS[today]]?.[name];
   row('🍽',name,(wmin(time)<=nm?'Not logged':'At '+time)+(plan?' · '+plan:''),'Log',()=>mealSheet(name),'var(--done)')
  }else row('🍽','Meals logged','Breakfast, lunch and dinner');
+ }
+ if(prefs.care!==false){
  const face=nm<720?'face_am':nm>=1140?'face_pm':'';
  if(face&&!care[k]?.[face])row('🧼',face==='face_am'?'Morning face wash':'Night face wash','Daily care','Done',()=>{careTick(face,true);upd()});
  for(const [id,icon,title] of CW.filter(z=>dueToday(z[0])))row(icon,title.split(' (')[0],'Due today','Done',()=>{weekAdd(id,1);upd()})
+ }
+ if(card.childElementCount===1)card.remove();
 };
 setInterval(()=>{if(curSec==='home'&&!document.hidden&&lastNowMinute!==nowMin())renderHomeExtra()},15000);
 render();if(curSec==='health')renderHealth();
