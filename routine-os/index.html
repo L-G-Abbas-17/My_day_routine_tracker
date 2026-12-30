@@ -705,10 +705,49 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 .scSwitch[aria-checked=true] .scState:after{content:'ON'}
 .scSwitch+.cpFlex{margin-top:12px;color:var(--muted)}
 .scSwitch+.cpFlex button{flex:none;min-height:40px}
+</style><style>body:not(.inchat) main{padding-top:0}
+body:not(.inchat) .top{position:sticky;top:env(safe-area-inset-top,0px);height:62px;margin:0 0 14px;background:var(--bg1);z-index:24;padding-left:48px;box-shadow:0 1px 0 var(--cardb)}
+body:not(.inchat) .top:before{content:"";position:absolute;left:-17px;right:-17px;bottom:0;top:calc(0px - env(safe-area-inset-top,0px));background:var(--bg1);z-index:-1;border-bottom:1px solid var(--cardb)}
+.top h1{font-size:19px}.top .ver{background:var(--tint);padding:3px 6px;border-radius:7px}
+#mbtn,.inchat #mbtn{width:44px;height:44px;top:calc(9px + env(safe-area-inset-top,0px));left:max(6px,calc(50% - 274px));background:transparent;color:var(--text);border:0;border-radius:50%}
+#mbtn:active,.barGear:active{background:var(--tint)}
+#mbtn .ico{width:24px;height:24px}
+.barGear{width:42px;height:44px;display:grid;place-items:center;background:none;color:var(--text);border:0;margin-right:-7px;margin-left:6px;cursor:pointer;border-radius:50%}
+.top h1{margin-right:auto}
+@media(max-width:360px){.top h1{font-size:16px}.top .ver{font-size:9px;margin-left:4px;padding:2px 4px}#clock{font-size:13px}#date{font-size:10px}.barGear{width:34px;margin-left:2px}}
+@media(min-width:720px){.inchat #mbtn{left:max(6px,calc(50% - 343px))}}
+#nav{padding:6px max(4px,calc(50% - 280px)) calc(6px + env(safe-area-inset-bottom,0px));gap:0;background:var(--card)}
+#nav button,#nav button.on{font-size:11px;font-weight:550;min-height:57px;line-height:1.25;position:relative;background:none;padding:0;isolation:isolate}
+#nav button.on{font-weight:700}
+#nav button .ico{width:22px;height:22px;margin:4px auto 8px}
+#nav button:before{position:absolute;content:"";width:min(56px,95%);height:31px;top:3px;border-radius:18px;z-index:-1;background:var(--selected);opacity:0;transform:scaleX(.55);transition:.17s ease}
+#nav button.on:before{opacity:1;transform:scaleX(1)}
+#nav button.on .ico{stroke-width:2}
+#scrim{background:#02081aa6}
+#drawer{background:var(--bg1);width:min(88vw,350px);border-radius:0 25px 25px 0;padding:calc(16px + env(safe-area-inset-top,0px)) 13px calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;box-shadow:6px 0 40px #0003}
+body.menuOpen{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){#drawer:not([hidden]){animation:showSide .2s ease-out}#scrim:not([hidden]){animation:showShade .18s ease-out}}
+@keyframes showSide{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes showShade{from{opacity:0}to{opacity:1}}
+.sideHead{display:flex;align-items:center;gap:11px;margin:0 3px 15px;padding:3px 0 14px;border-bottom:1px solid var(--cardb)}
+.sideHead b{display:block;font-size:18px;letter-spacing:-.5px}.sideHead small{color:var(--muted);font-size:12px}
+.sideHead .sideMark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;color:white;background:linear-gradient(135deg,#167dba,#7355cf);margin-right:8px}
+.sideHead .sideMark .ico{width:28px;height:28px}
+.sideHead button{margin-left:auto;background:none;border:0;width:44px;height:44px;color:var(--text);display:grid;place-items:center;cursor:pointer}
+#drawer .mi{display:flex;align-items:center;width:100%;padding:10px 13px;min-height:47px;background:none;border:0;border-radius:15px;margin:2px 0;font-size:14px;line-height:1.35;font-weight:560;overflow-wrap:anywhere}
+#drawer .mi .ico{margin-right:15px;color:var(--muted)}
+#drawer .mi[aria-current=page],#drawer .mi:active{color:var(--c1);background:var(--selected)}
+#drawer .mi[aria-current=page] .ico{color:var(--c1)}
+#drawer .mi small{font-weight:400;font-size:12px}
+#drawer .sideGroup{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin:12px 4px 5px;padding:15px 9px 4px;border-top:1px solid var(--cardb)}
+#drawer .sideFolder .mi{display:block;background:var(--card);margin:5px 0}
+#drawer .sideFolder .mh{overflow-wrap:anywhere}
+#drawer button:focus:not(:focus-visible),#mbtn:focus:not(:focus-visible){outline:none}
+#drawer .sideHead button:focus-visible{outline:2px solid var(--c1);border-radius:50%}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.8.2</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.9.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -760,11 +799,20 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 <section id="s-food" class="sec" hidden><div id="foodBox"></div></section>
 <section id="s-care" class="sec" hidden><div id="careBox"></div></section>
 <div class="note">Saved in this browser · Use the menu to export a backup.</div>
-<button id="mbtn" aria-label="Menu">☰</button><div id="scrim" hidden></div><aside id="drawer" hidden><div id="drawerBody"></div></aside>
-<nav id="nav"></nav>
+<button id="mbtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">☰</button><div id="scrim" hidden></div><aside id="drawer" role="dialog" aria-label="Main menu" aria-modal="true" hidden><div id="drawerBody"></div></aside>
+<nav id="nav" aria-label="Main navigation"></nav>
 </main>
 <script>
 const paths={
+mark:'M20 8a9 9 0 1 1-5-5M8 11l4 4L22 4',
+close:'M6 6l12 12M6 18L18 6',
+prefs:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+builder:'M3 5l2 2 4-4M12 6h9M3 12l2 2 4-4M12 13h9M3 20h6m3 0h9',
+calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h1m5 0h1M8 17h1',
+devotion:'M20 15A9 9 0 1 1 9 3Q6 17 20 15ZM17 3V9M14 6H20',
+goals:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12L21 3',
+export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+import:'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5',
 food:"M4 3V8Q4 12 8 12T12 8V3M8 3V21M20 21V3Q15 6 16 14H20",
 home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',
 chat:'M8 19L3 22V9Q3 3 9 3H15Q21 3 21 9V13Q21 19 15 19Z M8 9H16M8 13H13',
@@ -788,7 +836,7 @@ health:'M2 12H7L10 8 14 16 17 12H22M4 9C4 2 10 3 12 6C16 1 22 5 20 9M5 15L12 21 
 stats:'M4 20V13H8V20ZM10 20V4H14V20ZM16 20V9H20V20Z',
 sports:'M7 3H17V9A5 5 0 0 1 7 9ZM7 5H3Q3 12 8 12M17 5H21Q21 12 16 12M12 14V20M7 21H17',
 spark:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2V8M16 5H22',
-menu:'M3 6H21M3 12H17M3 18H21',arrow:'M9 5L16 12 9 19'
+menu:'M3 6H21M3 12H21M3 18H21',arrow:'M9 5L16 12 9 19'
 };
 function icon(id){
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),p=document.createElementNS(ns,"path");
@@ -1285,6 +1333,7 @@ function initNav(){
     ALLS.forEach(function(k){var e=document.getElementById("s-"+k);if(e)e.hidden=k!==id});
     [].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.s===(SECS.some(x=>x[0]===id)?id:"more"))});
     try{localStorage.setItem("sec",id)}catch(e){}
+    for(const tab of nav.children){if(tab.classList.contains('on'))tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current')}
     curSec=id;
     if(id==='home'||id==='prefs')refreshShortcuts();
     if(id==='home')render();
@@ -2097,7 +2146,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.8.2");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.9.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2327,8 +2376,16 @@ window.addEventListener("load",async()=>{
 document.addEventListener("visibilitychange",()=>{if(FS.state==="ready")folderSync()});
 window.addEventListener("pagehide",()=>{if(FS.state==="ready")folderSync()});
 function mi(parent,t,sub,fn,dis){var b=el("button","mi",t);if(sub)b.appendChild(el("small",0,sub));b.disabled=!!dis;b.onclick=fn;parent.appendChild(b);return b}
-function closeMenu(){document.getElementById("drawer").hidden=true;document.getElementById("scrim").hidden=true}
-function openMenu(){renderMenu();document.getElementById("drawer").hidden=false;document.getElementById("scrim").hidden=false}
+function closeMenu(){
+ const d=document.getElementById('drawer');if(d.hidden)return;
+ d.closeWatcher?.destroy();d.closeWatcher=null;d.hidden=true;document.getElementById('scrim').hidden=true;document.body.classList.remove('menuOpen');
+ const m=document.getElementById('mbtn');m.setAttribute('aria-expanded','false');m.focus({preventScroll:true})
+}
+function openMenu(){
+ renderMenu();const d=document.getElementById('drawer');d.hidden=false;d.scrollTop=0;document.getElementById('scrim').hidden=false;
+ if(window.CloseWatcher&&!d.closeWatcher){try{d.closeWatcher=new CloseWatcher();d.closeWatcher.onclose=closeMenu}catch(e){}}
+ document.body.classList.add('menuOpen');document.getElementById('mbtn').setAttribute('aria-expanded','true');d.querySelector('button').focus({preventScroll:true})
+}
 function sheet(title,build){
   var o=document.getElementById("sheet");if(o)o.remove();
   var wrap=el("div","sheet");wrap.id="sheet";var box=el("div");
@@ -2359,13 +2416,32 @@ function importData(){
   });
 }
 function renderMenu(){
-  var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.8.2"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
-  folderMenu(c);
-  mi(c,"⬆ Export data","",exportData);
-  mi(c,"⬇ Import data","",importData);
+ const c=document.getElementById('drawerBody');if(!c)return;
+ const previous=document.activeElement?.dataset?.route;
+ c.innerHTML='';
+ const header=el('div','sideHead'),mark=el('div','sideMark'),copy=el('div');
+ mark.append(icon('mark'));copy.append(el('b',0,'Routine OS'),el('small',0,'My weekly routine · v2.9.0'));header.append(mark,copy);
+ const close=btn(header,'',closeMenu,'');close.setAttribute('aria-label','Close menu');close.append(icon('close'));c.append(header);
+ function item(key,title,fn){
+ const a=mi(c,'','',fn||(()=>{closeMenu();goSec(key)}));a.dataset.route=key;
+ a.append(icon(key),el('span',0,title));if(curSec===key)a.setAttribute('aria-current','page');return a
+ }
+ for(const [key,title] of [['home','Home'],['chat','Chat'],['history','History'],['log','Life log'],['more','More']])item(key,title);
+ const group=t=>c.append(el('div','sideGroup',t));
+ group('Plan & review');
+ for(const [key,title] of [['builder','Routine builder'],['devotion','Prayer & Quran'],['calendar','Calendar & reports'],['stats','My stats']])item(key,title);
+ group('Settings & data');item('prefs','Settings');item('export','Export data',exportData);item('import','Import data',importData);
+ const folder=el('div','sideFolder');c.append(folder);folderMenu(folder);
+ if(previous)c.querySelector('[data-route="'+previous+'"]')?.focus({preventScroll:true})
 }
 
+const barShortcut=btn(document.querySelector('.top'),'',()=>goSec('prefs'),'barGear');
+barShortcut.append(icon('prefs'));barShortcut.setAttribute('aria-label','Settings');
+document.addEventListener('keydown',e=>{
+ const d=document.getElementById('drawer');if(d.hidden||document.getElementById('sheet')||document.getElementById('lockScreen'))return;
+ if(e.key==='Escape'){e.preventDefault();closeMenu()}
+ if(e.key==='Tab'){const keys=d.querySelectorAll('button:not(:disabled)'),first=keys[0],last=keys[keys.length-1];if(!d.contains(document.activeElement)||e.shiftKey&&document.activeElement===first||!e.shiftKey&&document.activeElement===last){e.preventDefault();(e.shiftKey?last:first).focus()}}
+});
 document.getElementById("mbtn").textContent="";document.getElementById("mbtn").appendChild(icon("menu"));document.getElementById("mbtn").onclick=openMenu;
 document.getElementById("scrim").onclick=closeMenu;
 var logM={v:"notes",arg:""};
