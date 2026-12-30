@@ -525,10 +525,49 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 .matchFilters button.on{color:var(--c1);border-color:currentColor}
 .matchFilters small{margin-left:4px;font-size:10px;opacity:.85}
 </style>
-</head>
+<style>#s-media .mv{border:0;background:none;box-shadow:none;padding:0;margin:0}
+#phases{--red:#ff7784;color:var(--text);font-size:14px}
+#phases button{cursor:pointer;min-height:42px;border:0;background:none;color:inherit;font-size:13px;border-radius:12px;padding:0 11px}
+#phases .mcHead,#phases .mcFlex{display:flex;align-items:center;justify-content:space-between}
+.mcHead{margin:0 0 12px}.mcHead strong{font-size:21px;letter-spacing:-.7px}
+.mcHead strong span{font-size:17px;color:white;background:#d72036;letter-spacing:-.9px;padding:3px 5px;margin-right:6px;border-radius:3px}
+#phases .mcHead button{background:var(--tint);color:var(--text)}
+.mcHero{isolation:isolate;position:relative;background:linear-gradient(115deg,#200e23,#781d3e 65%,#fc5f49);overflow:hidden;border-radius:21px;color:#fff;padding:20px 17px;min-height:195px}
+.mcHero svg{position:absolute;bottom:0;right:0;height:100%;width:100%;z-index:-2}
+.mcHero:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#160e22ed,#210f25bc 48%,transparent 92%);z-index:-1}
+.mcLabel{font-weight:700;letter-spacing:1.8px;color:#ffb1b2;font-size:10px}
+.mcHero h2{font-size:26px;line-height:1.12;margin:12px 0 6px;letter-spacing:-.6px;color:white;max-width:78%;overflow-wrap:anywhere;text-shadow:0 2px 8px #180d21}
+.mcHero p{font-size:13px;color:#ffe1e3;margin:0 0 18px}
+#phases .mcHero button{background:#fff;color:#21142a;font-weight:700;margin-right:6px}
+#phases .mcHero button+button{background:#29162cd9;color:white;border:1px solid #ffffff66}
+.mcProgress{margin:14px 0 17px;font-size:13px}
+.mcProgress i{display:block;height:5px;background:var(--tint);border-radius:12px;margin:7px 0;overflow:hidden}
+.mcProgress i b{display:block;height:100%;background:linear-gradient(90deg,#ee3857,#ff9864)}
+#phases small{font-size:12px;color:var(--muted)}
+.mcFilter{display:flex;overflow-x:auto;scrollbar-width:none;margin:9px 0}
+#phases .mcFilter button{flex:none;border:1px solid var(--cardb);margin-right:6px;border-radius:24px;min-height:36px}
+#phases .mcFilter .active{background:#cc253d;border-color:#cc253d;color:white}
+.mcFlex input,.mcFlex select{background:var(--card);color:var(--text);border:1px solid var(--cardb);padding:10px;border-radius:12px;min-height:43px;font-size:14px;min-width:0}
+.mcFlex input{width:0;flex:1}.mcFlex select{margin-left:6px;max-width:41%}
+.mcPhase{margin:16px 0 8px;font-weight:700}
+.mcRows{background:var(--card);border:1px solid var(--cardb);border-radius:16px;overflow:hidden}
+.mcRows .mcFlex+.mcFlex{border-top:1px solid var(--cardb)}
+#phases .mcRows .mcFlex{padding:5px 6px}
+#phases .mcName{display:flex;flex:1;min-width:0;align-items:center;padding:7px 3px;text-align:left}
+.mcName strong{display:block;font-size:14px;margin-bottom:4px;line-height:1.3;overflow-wrap:anywhere}
+.mcNum{margin-right:10px;flex:none;width:35px;height:46px;display:grid;place-items:center;background:linear-gradient(145deg,#943349,#351b3c);color:white;border-radius:7px;font-size:15px;font-weight:bold;position:relative;overflow:hidden}
+.mcNum.series{background:linear-gradient(145deg,#6153b6,#232453)}.mcNum.special{background:linear-gradient(145deg,#b17a27,#4c242e)}
+.mcNum img.thumbnail{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover}
+#phases .mcRows .mcStar{font-size:21px;padding:0;width:37px;color:var(--muted)}
+#phases .mcRows .mcStar.active{color:#eea72f}
+#phases .mcCheck{width:41px;padding:0;color:var(--muted);font-size:20px}
+.mcCheck span{display:grid;place-items:center;margin:auto;border:1px solid var(--muted);width:25px;height:25px;border-radius:50%;font-size:15px}
+.mcCheck[aria-pressed=true] span{background:var(--done);border-color:var(--done);color:var(--bg1)}
+.mcEmpty{text-align:center;padding:25px 0;color:var(--muted)}
+</style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.4.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.5.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -562,10 +601,7 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 <div id="newsBox"></div>
 <div id="paperCard" hidden></div>
 </section>
-<section id="s-media" class="sec" hidden><div id="movieTools"></div>
-<div class="glass mv">
-  <div class="mvh"><span>🎬 Marvel Watchlist</span><em id="mcount"></em></div>
-  <div class="mbar"><div id="mfill"></div></div>
+<section id="s-media" class="sec" hidden><div class="glass mv">
   <div id="phases"></div>
 </div>
 <div class="glass dn" id="bookCard" hidden></div>
@@ -809,21 +845,53 @@ function render(){
   document.getElementById("nt").textContent=nextId?nextId.t:"All done 🎉";
   document.getElementById("nd").textContent=n+" of "+all.length+" done today";dashboard(all,st);
 }
+var mcState={status:'All',type:'All formats',phase:'All phases',query:''};
+function cinema(){renderMarvel()}
 function renderMarvel(){
-  var box=document.getElementById("phases");box.innerHTML="";var total=0,done=0;
-  marvel.forEach(function(ph,pi){
-    var c=0;ph[1].forEach(function(m){if(ph[0]!=="Upcoming")total++;if(seen[m]){if(ph[0]!=="Upcoming")done++;c++}});
-    var d=document.createElement("details");if(c<ph[1].length&&!box.querySelector("details[open]"))d.open=true;
-    var s=document.createElement("summary");s.appendChild(el("div",0,ph[0]));s.appendChild(el("span",0,c+"/"+ph[1].length));d.appendChild(s);
-    ph[1].forEach(function(m){
-      var l=el("label","m"+(seen[m]?" s":""));var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!seen[m];
-      cb.onchange=function(){if(cb.checked){seen[m]=1;movieSeen(m)}else delete seen[m];sv("marvel_seen",seen);hset("marvel:"+m,"🎬 Marvel",m,cb.checked);renderMarvel();cinema()};
-      l.appendChild(cb);l.appendChild(el("span",0,m));d.appendChild(l);
-    });
-    box.appendChild(d);
-  });
-  document.getElementById("mcount").textContent=done+" / "+total;
-  document.getElementById("mfill").style.width=(total?done/total*100:0)+"%";
+ const root=document.getElementById('phases');root.innerHTML='';
+ const div=(c,t)=>el('div',c,t),button=(b,t,f,c)=>{const a=el('button',c||'',t);a.onclick=f;b.append(a);return a};
+ const st=mcState,rows=marvel.flatMap(([phase,list],i)=>list.map(t=>({t,i,soon:phase==='Upcoming',name:t.replace(/^[^ ]+ /,'').replace(/\s*\([^()]*\)$/,''),year:t.match(/\(([^()]*)\)$/)?.[1]||'',type:t.startsWith('🎬')?'Movie':t.startsWith('📺')?'Series':'Special'})));
+ const titles=rows.filter(r=>!r.soon),done=titles.filter(r=>seen[r.t]).length,next=titles.find(r=>!seen[r.t]);
+ const head=div('mcHead'),brand=el('strong');brand.append(el('span',0,'MARVEL'),document.createTextNode('Watchlist'));head.append(brand);
+ button(head,'Diary',()=>openDiary(next?.t||titles[0].t));root.append(head);
+ const hero=div('mcHero');
+ let buildings='';
+ for(let layer=0;layer<2;layer++)for(let i=0;i<19;i++){
+ const x=i*21+layer*8,y=layer?161-(i*19%44):126-(i*37%56),w=14+(i*7%12);
+ buildings+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="160" fill="'+(layer?'#19132b':'#58213e')+'"/>';
+ for(let j=0;j<4;j++)buildings+='<path d="M'+(x+3)+' '+(y+6+j*7)+'h'+(j%2?4:8)+'" stroke="#ffc68b" opacity=".48" stroke-width="2"/>'
+ }
+ hero.innerHTML='<svg aria-hidden="true" viewBox="0 0 360 200" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="mcSky" x2="0" y2="1"><stop stop-color="#9c1843"/><stop offset=".54" stop-color="#ff7755"/><stop offset="1" stop-color="#321832"/></linearGradient></defs><rect width="360" height="200" fill="url(#mcSky)"/><circle cx="288" cy="79" r="63" fill="#ffaf69" opacity=".34"/><circle cx="288" cy="79" r="49" fill="#ffcf87"/><path d="M135 94L344 10M163 117L391 25" stroke="#ffd9bf" opacity=".18" stroke-width="4"/>'+buildings+'<path fill="#20152c" d="M279 200V91h5V71h5V56h3V34h2v22h4v15h4v20h6v109Z"/><path stroke="#ffb384" stroke-width="2" d="M289 79v40m5-46v46m5-34v34"/></svg>';
+ hero.append(div('mcLabel',next?'UP NEXT   /   PHASE '+(next.i+1):'WATCHLIST COMPLETE'),el('h2',0,next?.name||'All caught up'),el('p',0,next?next.type+' · '+next.year:'Every released title watched'));
+ function toggle(t){const on=!seen[t];if(on){seen[t]=1;movieSeen(t)}else delete seen[t];sv('marvel_seen',seen);hset('marvel:'+t,'🎬 Marvel',t,on);renderMarvel()}
+ if(next){button(hero,'✓  Mark watched',()=>toggle(next.t));button(hero,'Details',()=>openDiary(next.t))}
+ root.append(hero);
+ const progress=div('mcProgress'),summary=div('mcFlex'),track=el('i'),fill=el('b'),pct=Math.round(100*done/titles.length);
+ summary.append(el('b',0,done+' / '+titles.length+' watched'),el('b',0,pct+'%'));fill.style.width=pct+'%';track.append(fill);
+ progress.append(summary,track,el('small',0,(titles.length-done)+' left   ·   '+titles.filter(r=>movies[r.t]?.fav).length+' starred   ·   '+(Object.values(movies).reduce((n,v)=>n+(+v.minutes||0),0)/60).toFixed(1)+' h logged'));root.append(progress);
+ const search=div('mcFlex'),input=el('input');input.type='search';input.placeholder='Find a title';input.value=st.query;input.setAttribute('aria-label','Search watchlist');search.append(input);
+ const select=el('select');select.setAttribute('aria-label','Phase');['All phases',...marvel.map((p,i)=>p[0]==='Upcoming'?'Upcoming':'Phase '+(i+1))].forEach(x=>select.add(new Option(x,x)));select.value=st.phase;search.append(select);root.append(search);
+ const result=div(''),filters=[];
+ function filter(key,opts){const group=div('mcFilter');for(const x of opts){const a=button(group,x,()=>{st[key]=x;paint()});filters.push([key,x,a])}root.append(group)}
+ filter('status',['All','To watch','Watched','★ Favourites']);filter('type',['All formats','Movie','Series','Special']);root.append(result);
+ input.oninput=()=>{st.query=input.value;paint()};select.onchange=()=>{st.phase=select.value;paint()};
+ function paint(){
+ result.innerHTML='';filters.forEach(([k,x,a])=>{a.className=st[k]===x?'active':'';a.setAttribute('aria-pressed',String(st[k]===x))});
+ const matches=rows.filter(r=>(st.phase==='All phases'||st.phase===(r.soon?'Upcoming':'Phase '+(r.i+1)))&&(st.type==='All formats'||st.type===r.type)&&r.t.toLowerCase().includes(st.query.trim().toLowerCase())&&(st.status==='All'||(st.status==='To watch'&&!r.soon&&!seen[r.t])||(st.status==='Watched'&&seen[r.t])||(st.status==='★ Favourites'&&movies[r.t]?.fav)));
+ if(!matches.length){const empty=div('mcEmpty','No matching titles.');button(empty,'Reset filters',()=>{Object.assign(st,{query:'',status:'All',phase:'All phases',type:'All formats'});renderMarvel()});result.append(empty)}
+ marvel.forEach(([phase,list],i)=>{
+ const show=matches.filter(r=>r.i===i);if(!show.length)return;
+ const title=div('mcFlex mcPhase'),group=div('mcRows');title.append(el('span',0,phase.split(' (')[0]),el('small',0,show[0].soon?'Excluded':list.filter(t=>seen[t]).length+'/'+list.length));result.append(title,group);
+ for(const r of show){
+ const {t,name,type,year,soon}=r,v=movies[t]||{},line=div('mcFlex'),main=button(line,'',()=>openDiary(t),'mcName'),num=el('span','mcNum '+type.toLowerCase(),String(rows.indexOf(r)+1).padStart(2,'0')),copy=div('');
+ if(v.poster)photoView(num,v.poster);
+ copy.append(el('strong',0,name),el('small',0,[type,year,v.rating?'★ '+v.rating+'/10':'',v.episodes?v.episodes.split(',').filter(Boolean).length+' ep':''].filter(Boolean).join(' · ')));main.append(num,copy);
+ const fav=button(line,v.fav?'★':'☆',()=>{movies[t]={...v,fav:!v.fav};sv('cinema_v1',movies);renderMarvel()},'mcStar'+(v.fav?' active':''));fav.setAttribute('aria-label','Favourite '+name);fav.setAttribute('aria-pressed',String(!!v.fav));
+ const check=button(line,'',()=>toggle(t),'mcCheck');check.setAttribute('aria-label','Watched '+name);check.setAttribute('aria-pressed',String(!!seen[t]));check.append(el('span',0,seen[t]?'✓':''));group.append(line)
+ }
+ })
+ }
+ paint()
 }
 var sampleFn=null,canSearch=false,dn=ld("dnews_v1",null),dnBusy=false,dnMsg="";
 function hm(t){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
@@ -1076,7 +1144,7 @@ function initNav(){
     ALLS.forEach(function(k){var e=document.getElementById("s-"+k);if(e)e.hidden=k!==id});
     [].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.s===(SECS.some(x=>x[0]===id)?id:"more"))});
     try{localStorage.setItem("sec",id)}catch(e){}
-    curSec=id;if(Object.prototype.hasOwnProperty.call(labels,id))lifePage(id);document.body.classList.toggle("inchat",id==="chat");setNavH();if(id==="chat")renderChat();if(id==="log")renderLog();if(id==="deen")renderDeen();if(id==="more")renderMore();if(id==="history")renderHistory();if(id==="health")renderHealth();if(id==="water")renderWater();if(id==="food")renderFood();if(id==="care")renderCare();if(id==="stats")renderStats();if(id==="life")renderLife();if(id==="news"){renderNews();dnFetch(false)}if(id==="sports"){renderSports();fetchSports(false)}if(id==="media"){cinema();renderMarvel();renderBook();renderInsta()}window.scrollTo(0,0);
+    curSec=id;if(Object.prototype.hasOwnProperty.call(labels,id))lifePage(id);document.body.classList.toggle("inchat",id==="chat");setNavH();if(id==="chat")renderChat();if(id==="log")renderLog();if(id==="deen")renderDeen();if(id==="more")renderMore();if(id==="history")renderHistory();if(id==="health")renderHealth();if(id==="water")renderWater();if(id==="food")renderFood();if(id==="care")renderCare();if(id==="stats")renderStats();if(id==="life")renderLife();if(id==="news"){renderNews();dnFetch(false)}if(id==="sports"){renderSports();fetchSports(false)}if(id==="media"){renderMarvel();renderBook();renderInsta()}window.scrollTo(0,0);
   }
   SECS.forEach(function(s){var b=el("button");b.dataset.s=s[0];b.appendChild(icon(s[0]));b.appendChild(document.createTextNode(s[2]));b.onclick=function(){show(s[0])};nav.appendChild(b)});
   SUBS.forEach(function(k){var sec=document.getElementById("s-"+k);if(sec&&!sec.querySelector(".backb")){var bb=el("button","backb","← More");bb.onclick=function(){show("more")};sec.insertBefore(bb,sec.firstChild)}});
@@ -1885,7 +1953,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.4.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.5.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2148,7 +2216,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.4.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.5.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -2854,10 +2922,10 @@ function gallery(root,kind){
  const list=rowsOf('gallery');for(const type of kind==='Food'?['Food']:['Before','After'])btn(b,'+ '+type,()=>sheet(type,(x,close)=>photoInput(x,key=>{sv(keysOf('gallery'),[{id:key,day:isoToday(),v:[type]},...list]);close();redraw()})));
  const grid=el('div','photos');b.append(grid);for(const item of list.filter(x=>(x.v[0]==='Food')===(kind==='Food'))){const t=el('div');grid.append(t);photoView(t,item.id);line(t,item.v[0]+' · '+item.day);btn(t,'Remove',()=>ask('Remove photo?',item.day,()=>{sv(keysOf('gallery'),list.filter(x=>x!==item));idbSet(item.id,null);redraw()}))}
 }
-function cinema(){
- let host=$r('movieTools');host.innerHTML='';const titles=marvel.filter(x=>x[0]!=='Upcoming').flatMap(x=>x[1]),next=titles.find(t=>!seen[t]);
- const b=panel(host,'Watch diary');line(b,'Next · '+(next||'All watched'));line(b,'Logged time · '+(Object.values(movies).reduce((s,x)=>s+(+x.minutes||0),0)/60).toFixed(1)+' hours');
- const pick=field(b,'Title','text',next||titles[0],titles),info=el('div');b.append(info);
+function openDiary(initial){
+ sheet('Watch diary',(b,close)=>{
+ const titles=marvel.flatMap(x=>x[1]);
+ const pick=field(b,'Title','text',initial,titles),info=el('div');b.append(info);
  function show(){const t=pick.value,v=movies[t]||{};info.innerHTML='';photoView(info,v.poster);
  const when=hist.find(h=>h.id==='marvel:'+t);
  line(info,(when?'Watched '+fmtT(when.t):seen[t]?'Watched':'Unwatched')+' · '+(v.rating?v.rating+'/10':'Unrated')+(v.fav?' · Favourite':''));
@@ -2869,9 +2937,10 @@ function cinema(){
  for(let i=1;i<=Math.min(100,+count.value);i++){let key='S'+Math.max(1,Math.trunc(+season.value))+'E'+i;
  btn(grid,key,e=>{let selected=new Set(names());if(selected.has(key))selected.delete(key);else selected.add(key);episodes.value=[...selected].join(', ');episodeGrid()},'chip'+(names().includes(key)?' on':''))}}
  season.oninput=count.oninput=episodes.onchange=episodeGrid;episodeGrid();line(info,'Select episodes, then save details.')}
- btn(info,'Save details',()=>{if((rating.value&&(+rating.value<1||+rating.value>10))||+minutes.value<0)return toast('Check rating and minutes.');movies[t]={...v,fav:fav.checked,rating:rating.value,minutes:minutes.value,episodes:episodes?.value||''};sv('cinema_v1',movies);cinema();},'sbtn');
- btn(info,'Add local poster',()=>sheet('Poster · device only',(b,close)=>photoInput(b,key=>{if(v.poster)idbSet(v.poster,null);v.poster=key;movies[t]=v;sv('cinema_v1',movies);close();show()})))}
- pick.onchange=show;show();for(const t of titles.filter(t=>movies[t]?.fav))btn(b,'★ '+t,()=>{pick.value=t;show()})
+ btn(info,'Save details',()=>{if((rating.value&&(+rating.value<1||+rating.value>10))||+minutes.value<0)return toast('Check rating and minutes.');movies[t]={...v,fav:fav.checked,rating:rating.value,minutes:minutes.value,episodes:episodes?.value||''};sv('cinema_v1',movies);close();renderMarvel();},'sbtn');
+ btn(info,'Add local poster',()=>sheet('Poster · device only',(b,close)=>photoInput(b,key=>{if(v.poster)idbSet(v.poster,null);v.poster=key;movies[t]=v;sv('cinema_v1',movies);close();renderMarvel();openDiary(t)})))}
+ pick.onchange=show;show()
+ })
 }
 function pullPrayer(){
  if(!prefs.link)return;
