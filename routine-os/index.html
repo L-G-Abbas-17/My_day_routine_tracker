@@ -564,10 +564,22 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 .mcCheck span{display:grid;place-items:center;margin:auto;border:1px solid var(--muted);width:25px;height:25px;border-radius:50%;font-size:15px}
 .mcCheck[aria-pressed=true] span{background:var(--done);border-color:var(--done);color:var(--bg1)}
 .mcEmpty{text-align:center;padding:25px 0;color:var(--muted)}
+</style><style>#homeExtra .nowPanel{background:var(--card);border:1px solid var(--cardb);border-radius:20px;overflow:hidden;margin:16px 0 6px}
+#homeExtra .nowTop{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#16455d,#383363);padding:14px 16px;color:white}
+#homeExtra .nowTop b{font-size:17px;display:flex;align-items:center}
+#homeExtra .nowTop b:before{content:"";display:block;background:#69f4dc;box-shadow:0 0 0 5px #69f4dc22;width:8px;height:8px;border-radius:50%;margin-right:12px}
+#homeExtra .nowTop small{font-size:12px;color:#e0eaff}
+#homeExtra .nowLine{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px 0;margin:0 13px}
+#homeExtra .nowLine+.nowLine{border-top:1px solid var(--cardb)}
+#homeExtra .nowLine i{font-style:normal;font-size:18px;display:grid;place-items:center;background:var(--tint);height:36px;border-radius:12px}
+#homeExtra .nowLine b{font-size:14px;line-height:1.3;display:block}
+#homeExtra .nowLine small{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+#homeExtra .nowLine button{color:var(--tone);background:var(--tint);border:none;border-radius:12px;min-width:58px;min-height:44px;font-size:13px;font-weight:700;padding:0 10px;cursor:pointer}
+#homeExtra .nowLine strong{font-size:13px;color:var(--done)}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.5.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.5.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1953,7 +1965,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.5.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.5.1");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2216,7 +2228,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.5.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.5.1"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -3318,6 +3330,33 @@ dashboard=function(items,st){
  hero.onclick=()=>{const target=Array.from(document.querySelectorAll('#list input')).find(x=>!x.checked&&x.getAttribute('aria-label')===next?.t);(target||$r('list')).scrollIntoView({block:'center',behavior:'smooth'});if(target)target.focus({preventScroll:true})};
  hero.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hero.click()}}
 };
+let lastNowMinute=-1;
+renderHomeExtra=function(){
+ const host=$r('homeExtra');if(!host)return;
+ const k=dstr(0),nm=nowMin(),card=div('nowPanel'),top=div('nowTop');
+ lastNowMinute=nm;host.innerHTML='';host.append(card);card.append(top);
+ top.append(el('b',0,'Now'),el('small',0,new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})));
+ function row(icon,title,detail,action,fn,tone='var(--c2)'){
+  const r=div('nowLine'),copy=div('');r.style.setProperty('--tone',tone);
+  copy.append(el('b',0,title));if(detail)copy.append(el('small',0,detail));
+  r.append(el('i',0,icon),copy);
+  if(fn)btn(r,action,fn,'nowBtn').setAttribute('aria-label',action+' · '+title);else r.append(el('strong',0,'✓'));
+  card.append(r)
+ }
+ const q=waterDone(k),goal=target(k),ml=wset.ml||250,gap=Math.round((paceExp()-q)*ml),next=WS.find((w,i)=>wmin(w[0])>nm&&!wsl[k]?.[i]);
+ const note=gap>0?gap+' ml behind schedule':next?'Next at '+next[0]:'On track';
+ row('💧',q>=goal?'Water goal reached':'Water · '+q+' / '+goal,q>=goal?Math.round(q*ml)+' ml logged':note,'+1',q>=goal?null:()=>{waterAddN(1);upd()},'var(--c1)');
+ const meals=MEALS.slice(0,3).filter(m=>!foodList(k,m[0]).length);
+ const meal=meals.filter(m=>wmin(m[2])<=nm).pop()||meals[0];
+ if(meal){
+  const [name,icon,time]=meal,plan=mplan[DAYS[today]]?.[name];
+  row('🍽',name,(wmin(time)<=nm?'Not logged':'At '+time)+(plan?' · '+plan:''),'Log',()=>mealSheet(name),'var(--done)')
+ }else row('🍽','Meals logged','Breakfast, lunch and dinner');
+ const face=nm<720?'face_am':nm>=1140?'face_pm':'';
+ if(face&&!care[k]?.[face])row('🧼',face==='face_am'?'Morning face wash':'Night face wash','Daily care','Done',()=>{careTick(face,true);upd()});
+ for(const [id,icon,title] of CW.filter(z=>dueToday(z[0])))row(icon,title.split(' (')[0],'Due today','Done',()=>{weekAdd(id,1);upd()})
+};
+setInterval(()=>{if(curSec==='home'&&!document.hidden&&lastNowMinute!==nowMin())renderHomeExtra()},15000);
 render();if(curSec==='health')renderHealth();
 })();
 </script>
