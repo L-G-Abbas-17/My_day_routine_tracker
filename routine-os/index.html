@@ -662,10 +662,44 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 .cpModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .cpModes button{margin:0;min-height:34px}
 .cpFlex .field input{padding:8px 3px}
+</style><style>#statsBox{font-size:14px;--ink:var(--c1)}
+#statsBox .stCover{background:linear-gradient(122deg,#133354,#244579 52%,#524294);position:relative;border-radius:22px;overflow:hidden;margin:6px 0 14px;color:#fff;padding:18px;isolation:isolate}
+.stCover svg{position:absolute;right:0;top:0;width:45%;height:132px;z-index:-1}
+.stCover strong{display:block;font-size:38px;letter-spacing:-1.7px;line-height:1.2;margin:6px 0 3px}
+.stCover .stTag{font-size:11px;color:#cfe9ff;letter-spacing:1.6px;font-weight:700}
+.stCover .cpSummary{margin-top:20px}
+.stCover small{display:block;color:#dde8ff;font-size:12px}
+#statsBox .nseg button{min-width:0;font-size:13px}
+#statsBox .stTitle{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}
+.stTitle b{font-size:23px;letter-spacing:-.6px}
+#statsBox .stTitle button{color:var(--c1);background:var(--tint);border:none;border-radius:12px;min-height:40px;padding:0 13px}
+#statsBox .cpSection{padding:14px}
+.stPlot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 5px}
+.stPlot button{border:none;border-radius:12px;color:var(--muted);background:transparent;font-size:11px;padding:7px 0}
+.stPlot button[aria-pressed=true]{background:var(--tint);color:var(--c1)}
+.stPlot i{height:78px;width:13px;background:var(--cardb);border-radius:9px;display:flex;align-items:flex-end;margin:8px auto;overflow:hidden}
+.stPlot i b{display:block;width:100%;background:linear-gradient(180deg,#70eed8,#4c83ec);border-radius:9px}
+#statsBox .stInfo{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0;overflow-wrap:anywhere}
+#statsBox .stMetric{border-bottom:1px solid var(--cardb);padding:12px 0;overflow-wrap:anywhere}
+#statsBox .stMetric:last-child{border:0}
+#statsBox .stMetric .rBar{margin:8px 0 0}
+.stMetric strong{white-space:nowrap;color:var(--c1);font-size:14px}
+#statsBox .stMetric .cpFlex b{min-width:0}
+#statsBox .stDots{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:9px 0 0}
+.stDots i{height:6px;border-radius:5px;background:var(--cardb)}
+.stDots i.hit{background:var(--done)}
+#statsBox .stGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.stGrid small{color:var(--muted);font-size:11px}
+.stGrid button{min-width:0;padding:0;aspect-ratio:1;min-height:33px;background:var(--tint);border:0;border-radius:9px;color:var(--text);font-size:12px}
+.stGrid button.today{outline:2px solid var(--c1)}
+#statsBox .stJump{width:100%;text-align:left;border:0;background:none;padding:13px 0;color:var(--text);border-bottom:1px solid var(--cardb);font-size:14px}
+#statsBox .stJump:last-child{border:0}
+.stJump span{color:var(--muted);font-size:12px}
+#statsBox .stFocus{border-left:3px solid var(--done);background:linear-gradient(100deg,#24b99d15,transparent),var(--card)}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.7.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.8.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -2051,7 +2085,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.7.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.8.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2314,7 +2348,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.7.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.8.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -2460,7 +2494,74 @@ function renderHistory(){var c=document.getElementById("historyBox");if(!c)retur
 function dayPct(k){return Math.round(100*tally(k)/activeItems(k).length)}
 function bestStreak(f){var b=0,c=0;for(var i=179;i>=0;i--){if(f(dstr(i))){c++;if(c>b)b=c}else c=0}return b}
 function careAll(k){var d=care[k]||{};return CD.every(function(z){return d[z[0]]})}
+let statsView='Overview',statsDay=0,statsWindow=30,statsOrder=false;
+function statsPage(root){
+ root.innerHTML='';
+ const div=(c,t)=>el('div',c,t),info=(b,t)=>b.append(div('stInfo',t)),days=range(60).map(i=>dstr(i)),scores=days.map(dayPct),date=i=>{let d=new Date();d.setDate(d.getDate()-i);return d},
+ avg=(len,start=0)=>Math.round(scores.slice(start,start+len).reduce((a,b)=>a+b,0)/len),row=(b,left,right)=>{
+ const r=div('cpFlex');r.append(el('b',0,left),el('strong',0,right));b.append(r);return r
+ };
+ function metric(b,title,detail,p){
+ const x=div('stMetric');row(x,title,detail);if(p!=null){const track=div('rBar'),fill=el('i');fill.style.width=p+'%';track.append(fill);x.append(track)}b.append(x);return x
+ }
+ const top=div('stTitle');top.append(el('b',0,'My stats'));btn(top,'Reports ›',()=>goSec('calendar'),'');root.append(top);
+ const h=div('stCover'),pct=scores[0],n=tally(days[0]),total=activeItems(days[0]).length;
+ h.append(div('stTag','TODAY’S ROUTINE'),el('strong',0,pct+'%'),el('small',0,n+' of '+total+' steps done'));
+ const plot=scores.slice(0,7).reverse().map((p,i)=>(10+i*21)+','+(91-p*.65)).join(' ');
+ h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 150 115" aria-hidden="true"><defs><linearGradient id="stSky" x2="0" y2="1"><stop stop-color="#7df5ff" stop-opacity=".5"/><stop offset="1" stop-color="#7df5ff" stop-opacity="0"/></linearGradient></defs><path d="M10 26H140M10 58H140M10 91H140" stroke="#ffffff30" stroke-dasharray="3 5"/><polygon points="10,108 '+plot+' 136,108" fill="url(#stSky)"/><polyline points="'+plot+'" fill="none" stroke="#80fae0" stroke-width="3" stroke-linejoin="round"/><circle cx="136" cy="'+(91-pct*.65)+'" r="5" fill="#fff"/></svg>');
+ const summary=div('cpSummary');for(const [v,t] of [[avg(7)+'%','7-day avg'],[avg(30)+'%','30-day avg'],[scores.slice(0,30).filter(p=>p===100).length+'/30','Perfect days']]){let x=div('');x.append(el('b',0,v),el('small',0,t));summary.append(x)}h.append(summary);root.append(h);
+ cpTabs(root,['Overview','Habits','Streaks'],statsView,x=>{statsView=x;renderStats()});
+ const ratesMap=new Map();
+ for(const k of days.slice(0,statsWindow))for(const task of activeItems(k)){
+ let a=ratesMap.get(task.id)||{label:task.t,count:0,num:0};a.count++;if(store[k]?.[task.id])a.num++;ratesMap.set(task.id,a)
+ }
+ const water=k=>waterDone(k)>=target(k);
+ const rates=[...ratesMap.values(),...[[water,'Water goal'],[careAll,'Daily care']].map(([fn,label])=>({label,count:statsWindow,num:days.slice(0,statsWindow).filter(fn).length}))].map(a=>({...a,p:Math.round(100*a.num/a.count)})).sort((a,b)=>a.p-b.p);
+ if(statsView==='Habits'){
+ cpTabs(root,['7 days','30 days'],statsWindow+' days',v=>{statsWindow=parseInt(v);renderStats()},'cpModes');
+ const b=cpSection(root,''),head=div('cpFlex');head.append(el('b',0,'Completion rate'));btn(head,statsOrder?'Highest first ↓':'Lowest first ↑',()=>{statsOrder=!statsOrder;renderStats()});b.append(head);
+ info(b,'Only scheduled days count. Water and care are daily goals.');
+ for(const a of statsOrder?rates.reverse():rates)metric(b,a.label,a.num+'/'+a.count+' · '+a.p+'%',a.p);
+ btn(root,'Edit weekly routine',()=>goSec('builder'),'sbtn');return
+ }
+ if(statsView==='Streaks'){
+ const checks=[['5 prayers',k=>PR.every(p=>pr[k]?.[p])],...['quran','news','book','walk','movie'].map((id,i)=>[['Quran','News','Reading','Walking','Marvel'][i],k=>!!store[k]?.[id]]),['Water goal',water],['Daily care',careAll]];
+ const data=checks.map(([title,f])=>({title,f,cur:streak(f),best:bestStreak(f)})).sort((a,b)=>b.cur-a.cur||b.best-a.best);
+ const b=cpSection(root,'Daily streaks'),best=data.slice().sort((a,b)=>b.best-a.best)[0];
+ info(b,best.best?'Best in 180 days · '+best.title+' · '+best.best+' days':'Check off an activity to start your first streak.');
+ info(b,'Each strip shows the last 7 days, with today on the right. An unfinished day counts as a break after midnight.');
+ for(const a of data){const item=metric(b,a.title,a.cur+'d · Best '+a.best+'d'),dots=div('stDots');for(let i=6;i>=0;i--){const hit=a.f(days[i]);const mark=el('i',hit?'hit':'');mark.title=isoD(date(i))+(hit?' · Done':' · Not logged');dots.append(mark)}item.append(dots)}return
+ }
+ const b=cpSection(root,'Last 7 days'),change=avg(7)-avg(7,7);
+ info(b,(change>0?'+':'')+change+' points vs previous 7 days · Tap a day');
+ const bars=div('stPlot');b.append(bars);
+ for(let i=6;i>=0;i--){const a=btn(bars,scores[i]+'%',()=>{statsDay=i;renderStats()},''),track=el('i'),fill=el('b');fill.style.height=scores[i]+'%';track.append(fill);a.append(track,document.createTextNode(i?DAYS[date(i).getDay()]:'Today'));a.setAttribute('aria-pressed',String(statsDay===i))}
+ const k=days[statsDay],detail=div('cpFlex');detail.append(el('b',0,date(statsDay).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+tally(k)+'/'+activeItems(k).length+' done'));btn(detail,'History ›',()=>openReportDay(isoD(date(statsDay))));b.append(detail);
+ const focus=cpSection(root,'Weekly insights');focus.classList.add('stFocus');
+ const weeks=range(7).map(i=>({name:DAYS[date(i).getDay()],p:Math.round(range(4).reduce((sum,j)=>sum+scores[i+7*j],0)/4)})).sort((x,y)=>y.p-x.p);
+ info(focus,weeks[0].p===weeks[6].p?'Weekday averages are level over the last 4 weeks.':'4-week high · '+weeks[0].name+' '+weeks[0].p+'%  /  Low · '+weeks[6].name+' '+weeks[6].p+'%');
+ const first=rates[0],ties=rates.filter(x=>x.p===first.p);
+ info(focus,first.p===100?'All goals complete.':rates.every(x=>!x.num)?'Log a routine to start tracking.':(ties.length===1?first.label:ties.length+' goals')+' · '+first.p+'% lowest completion in '+statsWindow+' days.');
+ btn(focus,'Review habits ›',()=>{statsView='Habits';renderStats()});
+ const heat=cpSection(root,'Last 5 weeks'),grid=div('stGrid');heat.append(grid);
+ DAYS.forEach(t=>grid.append(el('small',0,t)));
+ for(let i=28+new Date().getDay();i>=0;i--){
+ const p=scores[i],cell=btn(grid,String(date(i).getDate()),()=>openReportDay(isoD(date(i))),i?'':'today');cell.setAttribute('aria-label',isoD(date(i))+' · '+p+'%');if(p){cell.style.background='rgba(69,208,173,'+(.15+.85*p/100)+')';if(p>=55)cell.style.color='#071f28'}
+ }
+ info(heat,'More green means more done. Tap a date for history. Unlogged days count as zero.');
+ const progress=cpSection(root,'Progress'),titles=marvel.filter(a=>a[0]!=='Upcoming').flatMap(a=>a[1]),week=days.slice(0,7);
+ function jump(name,x,id){const a=btn(progress,'',()=>{if(id==='devotion')faithTab='Quran';goSec(id)},'stJump cpFlex');a.append(el('b',0,name),el('span',0,x+' ›'))}
+ jump('Marvel',titles.filter(t=>seen[t]).length+' / '+titles.length,'media');
+ jump('Quran',Object.keys(qr.juz).length+'/30 · '+qr.khatam+' khatams','devotion');
+ jump('Water · 7 days',(week.reduce((n,d)=>n+waterDone(d),0)/7).toFixed(1)+' tumblers/day','water');
+ jump('Full care',week.filter(careAll).length+'/7 days','care');
+ jump('Meals logged',week.filter(d=>MEALS.some(m=>foodList(d,m[0]).length)).length+'/7 days','food');
+ const cats=new Map();notes.forEach(z=>cats.set(catOf(z.c),(cats.get(catOf(z.c))||0)+1));const frequent=[...cats].sort((a,b)=>b[1]-a[1])[0];
+ jump('Life log',notes.length+' entries'+(frequent?' · '+frequent[0]+' ('+frequent[1]+')':''),'log')
+}
+
 function renderStats(c){
+  if(!c||c.id==="statsBox")return statsPage(document.getElementById("statsBox"));
   c=c||document.getElementById("statsBox");c.innerHTML="";
   if(c.id==="statsBox")btn(c,"Monthly & yearly reports",()=>goSec("calendar"),"mi");var i,p,a7=0,a30=0,perf=0,tdp=dayPct(dstr(0));
   for(i=0;i<30;i++){p=dayPct(dstr(i));a30+=p;if(i<7)a7+=p;if(p===100)perf++}
