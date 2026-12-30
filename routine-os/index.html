@@ -696,10 +696,19 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 #statsBox .stJump:last-child{border:0}
 .stJump span{color:var(--muted);font-size:12px}
 #statsBox .stFocus{border-left:3px solid var(--done);background:linear-gradient(100deg,#24b99d15,transparent),var(--card)}
+</style><style>
+.scSwitch{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--cardb);color:var(--text);font-size:15px;min-height:54px;padding:0;text-align:left}
+.scState{display:flex;align-items:center;justify-content:space-between;background:var(--tint);color:var(--muted);border-radius:20px;padding:5px 7px;min-width:68px;font-size:11px;font-weight:bold}
+.scState:before{content:'';width:18px;height:18px;border-radius:50%;background:currentColor}
+.scState:after{content:'OFF'}
+.scSwitch[aria-checked=true] .scState{flex-direction:row-reverse;background:var(--done);color:var(--bg1)}
+.scSwitch[aria-checked=true] .scState:after{content:'ON'}
+.scSwitch+.cpFlex{margin-top:12px;color:var(--muted)}
+.scSwitch+.cpFlex button{flex:none;min-height:40px}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.8.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.8.2</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1276,7 +1285,10 @@ function initNav(){
     ALLS.forEach(function(k){var e=document.getElementById("s-"+k);if(e)e.hidden=k!==id});
     [].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.s===(SECS.some(x=>x[0]===id)?id:"more"))});
     try{localStorage.setItem("sec",id)}catch(e){}
-    curSec=id;if(Object.prototype.hasOwnProperty.call(labels,id))lifePage(id);document.body.classList.toggle("inchat",id==="chat");setNavH();if(id==="chat")renderChat();if(id==="log")renderLog();if(id==="deen")renderDeen();if(id==="more")renderMore();if(id==="history")renderHistory();if(id==="health")renderHealth();if(id==="water")renderWater();if(id==="food")renderFood();if(id==="care")renderCare();if(id==="stats")renderStats();if(id==="life")renderLife();if(id==="news"){renderNews();dnFetch(false)}if(id==="sports"){renderSports();fetchSports(false)}if(id==="media"){renderMarvel();renderBook();renderInsta()}window.scrollTo(0,0);
+    curSec=id;
+    if(id==='home'||id==='prefs')refreshShortcuts();
+    if(id==='home')render();
+    if(Object.prototype.hasOwnProperty.call(labels,id))lifePage(id);document.body.classList.toggle("inchat",id==="chat");setNavH();if(id==="chat")renderChat();if(id==="log")renderLog();if(id==="deen")renderDeen();if(id==="more")renderMore();if(id==="history")renderHistory();if(id==="health")renderHealth();if(id==="water")renderWater();if(id==="food")renderFood();if(id==="care")renderCare();if(id==="stats")renderStats();if(id==="life")renderLife();if(id==="news"){renderNews();dnFetch(false)}if(id==="sports"){renderSports();fetchSports(false)}if(id==="media"){renderMarvel();renderBook();renderInsta()}window.scrollTo(0,0);
   }
   SECS.forEach(function(s){var b=el("button");b.dataset.s=s[0];b.appendChild(icon(s[0]));b.appendChild(document.createTextNode(s[2]));b.onclick=function(){show(s[0])};nav.appendChild(b)});
   SUBS.forEach(function(k){var sec=document.getElementById("s-"+k);if(sec&&!sec.querySelector(".backb")){var bb=el("button","backb","← More");bb.onclick=function(){show("more")};sec.insertBefore(bb,sec.firstChild)}});
@@ -2085,7 +2097,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.8.1");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.8.2");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2348,7 +2360,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.8.1"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.8.2"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -3278,6 +3290,21 @@ function lockUI(){
  const input=field(b,'PIN','password');input.inputMode='numeric';const msg=line(b,'');
  btn(b,'Unlock',async e=>{e.target.disabled=true;if(await verifier(input.value,pin.salt)===pin.value){screen.remove();return}msg.textContent='Incorrect PIN';input.value='';setTimeout(()=>e.target.disabled=false,1500)},'sbtn')
 }
+function refreshShortcuts(){
+ const saved=ld('dash_v1',null);
+ if(!saved||typeof saved!=='object')return;
+ for(const key of ['devotion','water','food','care']){
+  if(typeof saved[key]==='boolean')prefs[key]=saved[key];else delete prefs[key]
+ }
+}
+function syncHomeView(){
+ refreshShortcuts();
+ if(curSec==='home')render();
+ if(curSec==='prefs')document.querySelectorAll('[data-shortcut]').forEach(a=>a.setAttribute('aria-checked',String(prefs[a.dataset.shortcut]!==false)))
+}
+window.addEventListener('storage',e=>{if(e.key==='dash_v1')syncHomeView()});
+window.addEventListener('pageshow',syncHomeView);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncHomeView()});
 function settings(root){
  const hero=el('div','cpHero'),row=el('div','cpFlex'),name=el('strong',0,prefs.name||'My dashboard');row.append(name);
  btn(row,'Edit name',()=>sheet('Display name',(x,close)=>{const input=field(x,'Name on Home','text',prefs.name||'');input.maxLength=28;btn(x,'Save',()=>{prefs.name=input.value.trim();savePref();close();redraw()},'sbtn')}),'');
@@ -3289,8 +3316,19 @@ function settings(root){
  const on=(prefs.theme||'System')===t,a=btn(grid,t,()=>{prefs.theme=t;savePref();appearance();lifePage('prefs')},on?'on':'');a.setAttribute('aria-pressed',String(on));const preview=el('i');preview.style.background=bg;a.prepend(preview)}
  const cards=cpSection(root,'Home shortcuts');line(cards,'Controls Home cards and Now reminders. Your daily checklist stays visible.');
  for(const [k,title] of [['devotion','Prayer tracker'],['water','Water'],['food','Food'],['care','Care & sleep']]){
- const input=flag(cards,title,prefs[k]!==false);input.onchange=()=>{prefs[k]=input.checked;savePref();render()}
+ const toggle=btn(cards,title,()=>{
+  const on=toggle.getAttribute('aria-checked')!=='true';
+  const next={...prefs,...ld('dash_v1',{}),[k]:on};
+  try{
+   localStorage.setItem('dash_v1',JSON.stringify(next));
+   if(ld('dash_v1',{})[k]!==on)throw Error()
+  }catch(e){msg.textContent='Could not save. Check browser storage.';return}
+  Object.assign(prefs,next);toggle.setAttribute('aria-checked',String(on));
+  render();msg.textContent=title+(on?' shown on Home':' hidden on Home');syncMark('dash_v1');
+ },'scSwitch');
+ toggle.dataset.shortcut=k;toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked',String(prefs[k]!==false));toggle.append(el('span','scState'))
  }
+ const status=el('div','cpFlex'),msg=el('small',0,'Changes save automatically.');msg.setAttribute('role','status');status.append(msg);btn(status,'View Home',()=>goSec('home'));cards.append(status);
  const nav=cpSection(root,'Bottom tabs'),choices=['chat','history','log','stats','water','food','care','calendar','goals','devotion'],draft=(prefs.tabs||choices.slice(0,3)).slice();
  const titles={devotion:'Prayer & Quran',calendar:'Calendar'};
  function previewTabs(){
