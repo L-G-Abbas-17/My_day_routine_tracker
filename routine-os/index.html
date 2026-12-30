@@ -747,7 +747,7 @@ body.menuOpen{overflow:hidden}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.9.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.9.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1330,6 +1330,7 @@ var SUBS=["media","news","sports","stats","health","water","food","care"],ALLS=[
 function initNav(){
   var nav=document.getElementById("nav");
   function show(id){
+    if(!ALLS.includes(id))id='more';
     ALLS.forEach(function(k){var e=document.getElementById("s-"+k);if(e)e.hidden=k!==id});
     [].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.s===(SECS.some(x=>x[0]===id)?id:"more"))});
     try{localStorage.setItem("sec",id)}catch(e){}
@@ -2146,7 +2147,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.9.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.9.1");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2420,7 +2421,7 @@ function renderMenu(){
  const previous=document.activeElement?.dataset?.route;
  c.innerHTML='';
  const header=el('div','sideHead'),mark=el('div','sideMark'),copy=el('div');
- mark.append(icon('mark'));copy.append(el('b',0,'Routine OS'),el('small',0,'My weekly routine · v2.9.0'));header.append(mark,copy);
+ mark.append(icon('mark'));copy.append(el('b',0,'Routine OS'),el('small',0,'My weekly routine · v2.9.1'));header.append(mark,copy);
  const close=btn(header,'',closeMenu,'');close.setAttribute('aria-label','Close menu');close.append(icon('close'));c.append(header);
  function item(key,title,fn){
  const a=mi(c,'','',fn||(()=>{closeMenu();goSec(key)}));a.dataset.route=key;
@@ -2430,6 +2431,7 @@ function renderMenu(){
  const group=t=>c.append(el('div','sideGroup',t));
  group('Plan & review');
  for(const [key,title] of [['builder','Routine builder'],['devotion','Prayer & Quran'],['calendar','Calendar & reports'],['stats','My stats']])item(key,title);
+ const prayerLink=el('a','mi');prayerLink.href='https://l-g-abbas-17.github.io/islamicApp/';prayerLink.target='_blank';prayerLink.rel='noopener noreferrer';prayerLink.style.textDecoration='none';prayerLink.append(icon('p_fajr'),el('span',0,'Prayer Time App ↗'));c.append(prayerLink);
  group('Settings & data');item('prefs','Settings');item('export','Export data',exportData);item('import','Import data',importData);
  const folder=el('div','sideFolder');c.append(folder);folderMenu(folder);
  if(previous)c.querySelector('[data-route="'+previous+'"]')?.focus({preventScroll:true})
@@ -2453,13 +2455,7 @@ function renderMore(){
   [["health","❤️","Health","Weekly health summary"],["water","💧","Water","Daily goal and drinking schedule"],["food","🍽","Food","Meals, balance, meal plan"],["care","🧴","Care","Face, hair, sleep + weekly care"],["media","🎬","Marvel","Tick what you watched"],["news","📰","News","Daily Thanthi and world news"],["sports","🏆","Sports","Cricket, Football"],["stats","📊","Stats","Streaks, weekly report"]].forEach(function(p){var btn=mi(grid,"","",function(){window.goSec(p[0])});
     btn.appendChild(badge(p[0]==="media"?"movie":p[0]));
     var copy=el("span","copy",p[2]);copy.appendChild(el("small",0,p[3]));btn.appendChild(copy);btn.appendChild(icon("arrow"))});
-c.appendChild(el("div","pageHeading","More"));
-  for(const id of ['builder','devotion','calendar','prefs'])mi(c,labels[id],({builder:'Create activities and schedule weekdays',devotion:'Today’s prayers, times and monthly target',calendar:'Compare dates and export a month',prefs:'Theme, tabs, PIN and backups'})[id],()=>goSec(id));
-  const links=c.querySelectorAll(':scope > .mi');links[0].classList.add('featured');links[1].classList.add('featured','faith');
-  c.append(el('h2','pageHeading','Personal'));
-  for(const id of Object.keys(labels).filter(id=>!['builder','devotion','calendar','prefs'].includes(id)))mi(c,labels[id],rowsOf(id).length+' entries',()=>goSec(id));
-  c.querySelectorAll(".mi").forEach(a=>{if(!a.querySelector(".badge"))a.classList.add("quickLink")});
-  linksRow(c,[["🕌 Prayer Time App","https://l-g-abbas-17.github.io/islamicApp/"]]);
+
 }
 var WS=[["6:00 AM","Wake up",1],["7:00 AM","",1],["8:30 AM","Breakfast",0.5],["10:00 AM","",1],["11:30 AM","",1],["12:30 PM","Lunch",0.5],["2:00 PM","",1],["3:30 PM","",1],["5:00 PM","",1],["6:30 PM","",1],["8:00 PM","Dinner",0.5],["9:00 PM","",0.5]];
 var wsl=ld("water_v2",{}),care=ld("care_v1",{}),careW=ld("careweek_v1",{}),foodL=ld("food_v1",{});
@@ -3090,7 +3086,7 @@ function dashboard(items,st){
  for(const [id,name,v] of [['devotion','Prayer',Object.keys(pr[k]||{}).length+'/5'],['water','Water',waterDone(k)+'/'+target(k)],['food','Meals',['Breakfast','Lunch','Dinner'].filter(m=>foodList(k,m).length).length+'/3'],['care','Sleep',slp?hrs(slp.s,slp.w).toFixed(1)+' h':'No log']]){
  if(prefs[id]===false)continue;
  let a=btn(grid,name,()=>goSec(id),'metric');a.append(el('b',0,v))}
- docsDue(b);if(prefs.prayerTime&&prefs.devotion!==false)timerBox(b)
+ if(prefs.prayerTime&&prefs.devotion!==false)timerBox(b)
 }
 function hitRates(){
  let map=new Map();for(const i of range(30)){const k=dstr(i);for(const a of activeItems(k)){let v=map.get(a.id)||{n:a.t,total:0,done:0};v.total++;if(store[k]?.[a.id])v.done++;map.set(a.id,v)}}
@@ -3405,7 +3401,7 @@ function settings(root){
  toggle.dataset.shortcut=k;toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked',String(prefs[k]!==false));toggle.append(el('span','scState'))
  }
  const status=el('div','cpFlex'),msg=el('small',0,'Changes save automatically.');msg.setAttribute('role','status');status.append(msg);btn(status,'View Home',()=>goSec('home'));cards.append(status);
- const nav=cpSection(root,'Bottom tabs'),choices=['chat','history','log','stats','water','food','care','calendar','goals','devotion'],draft=(prefs.tabs||choices.slice(0,3)).slice();
+ const nav=cpSection(root,'Bottom tabs'),choices=['chat','history','log','stats','water','food','care','calendar','devotion'],draft=(prefs.tabs||choices.slice(0,3)).slice();
  const titles={devotion:'Prayer & Quran',calendar:'Calendar'};
  function previewTabs(){
  nav.innerHTML='';nav.append(el('h3',0,'Bottom tabs'));line(nav,'Home and More stay at the ends. Tap a slot to change it.');
@@ -3450,8 +3446,12 @@ function lifePage(id){
  if(id==='builder')builder(root);else if(id==='calendar')report(root);else if(id==='devotion')devotion(root);else if(id==='prefs')settings(root);else ledger(root,id)
 }
 function installPages(){
- const nav=$r('nav');for(const id of Object.keys(labels)){
+ const nav=$r('nav');for(const id of ['builder','devotion','calendar','prefs']){
  SUBS.push(id);ALLS.push(id);let sec=el('section','sec');sec.id='s-'+id;sec.hidden=true;let content=el('div');content.id='body_'+id;sec.append(content);document.querySelector("main>.note").before(sec)}
+ if(Array.isArray(prefs.tabs)&&prefs.tabs.length===3){
+ const valid=prefs.tabs.filter(k=>ALLS.includes(k));
+ prefs.tabs=prefs.tabs.map(k=>{if(ALLS.includes(k))return k;const fallback=['chat','history','log'].find(x=>!valid.includes(x));valid.push(fallback);return fallback})
+ }
  if(Array.isArray(prefs.tabs)&&prefs.tabs.length===3&&prefs.tabs.every(k=>ALLS.includes(k)))prefs.tabs.forEach((id,i)=>SECS[i+1]=[id,'',({devotion:'Prayer',calendar:'Dates'})[id]||id[0].toUpperCase()+id.slice(1)]);
  appearance();lockUI();pullPrayer();dailyCopy()
 }
