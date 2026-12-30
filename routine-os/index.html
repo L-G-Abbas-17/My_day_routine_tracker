@@ -615,10 +615,57 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 .rStatus b{font-size:16px}.rStatus small{font-size:12px;color:var(--muted)}
 .rShortcuts{display:flex;flex-wrap:wrap;margin:8px 0}
 .rShortcuts button{margin:2px}
+</style><style>#body_calendar,#body_prefs{font-size:14px}
+.cpHero{background:linear-gradient(115deg,#133e64,#285f90 65%,#326f8a);color:white;border-radius:21px;padding:16px;margin:10px 0 14px;overflow:hidden;position:relative;isolation:isolate}
+.cpHero:before,.cpHero:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff24;border-radius:50%;width:180px;height:180px;right:-60px;top:-89px}
+.cpHero:after{width:240px;height:240px;right:-90px;top:-119px}
+#body_prefs .cpHero{background:linear-gradient(125deg,#30285c,#55449c 70%,#6951b8)}
+.cpFlex{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.cpHero button{background:#ffffff1a;color:white;border:1px solid #ffffff35;border-radius:13px;padding:0 11px;min-height:40px}
+.cpHero strong{font-size:18px;letter-spacing:-.4px;overflow-wrap:anywhere}
+.cpHero small{display:block;font-size:12px;color:#e0eaff;margin-top:4px}
+.cpSummary{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #ffffff36;padding-top:12px;margin-top:13px}
+.cpSummary b{font-size:21px}.cpSummary div+div{border-left:1px solid #ffffff38;padding-left:12px}
+.cpSection{padding:13px;background:var(--card);border:1px solid var(--cardb);border-radius:18px;margin:12px 0}
+.cpSection h3{margin:0 0 10px;font-size:16px}
+.cpModes{display:flex;overflow:auto;scrollbar-width:none;padding:3px 0}
+.cpModes button{flex:none;min-height:38px;margin-right:6px;font-size:13px}
+.cpCal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:12px 0}
+.cpCal>small{font-size:11px;color:var(--muted);margin-bottom:4px}
+.cpCal button{background:var(--tint);border:1px solid transparent;color:var(--text);padding:3px 0;font-size:13px;border-radius:11px;min-height:44px}
+.cpCal button:disabled{opacity:.4;background:transparent}
+.cpCal button small{display:block;font-size:10px;margin-top:2px;color:var(--muted)}
+.cpCal button.hot{background:#21cfa62a}.cpCal .hot small{color:var(--done)}
+.cpCal button.warm{background:#e7a34529}.cpCal button.cool{background:#ff5e8424}
+.cpCal button.picked{border-color:var(--c1);box-shadow:inset 0 0 0 1px var(--c1)}
+.cpCal button.today{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.cpFlex .field{flex:1;min-width:0}.cpFlex input,.cpFlex select{min-width:0;width:100%}
+.cpCompare{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;padding:12px 0;border-bottom:1px solid var(--cardb);font-variant-numeric:tabular-nums}
+.cpCompare span{color:var(--muted);font-size:12px}
+.cpCompare b{font-size:14px}.cpCompare .better{color:var(--done)}
+.cpYear{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cpYear button{background:var(--tint);color:var(--text);border:0;border-radius:15px;padding:13px 9px;text-align:left}
+.cpYear button b{display:block;margin:7px 0;font-size:19px}.cpYear button:disabled{opacity:.45}
+.cpYear .rBar{margin:0}
+.cpSection .flag{display:flex;justify-content:space-between;flex-direction:row-reverse;min-height:42px;margin:0}
+.cpSection .flag input{width:33px;height:19px;accent-color:var(--c1)}
+.cpSection .flag+.flag{border-top:1px solid var(--cardb)}
+.cpTheme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cpTheme button{border-radius:14px;border:2px solid transparent;background:var(--tint);padding:6px;color:var(--text);font-size:12px}
+.cpTheme button.on{border-color:var(--c1)}
+.cpTheme i{display:block;border-radius:9px;height:48px;margin-bottom:5px;position:relative;overflow:hidden}
+.cpTheme i:before{content:"";position:absolute;left:10%;top:18%;height:15%;width:43%;border-radius:3px;background:#7978e6;box-shadow:0 13px #849ab885,0 23px #849ab885}
+#body_prefs .block{display:flex;flex-wrap:wrap;align-items:center;padding:10px 0}
+#body_prefs .block b{flex:1;font-size:13px;overflow-wrap:anywhere;min-width:105px}
+#body_prefs .mi{display:block;text-align:left;width:100%}
+#body_prefs .nseg button,#body_calendar .nseg button{min-height:42px}
+.cpModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cpModes button{margin:0;min-height:34px}
+.cpFlex .field input{padding:8px 3px}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.6.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.7.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -2004,7 +2051,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.6.0");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.7.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2267,7 +2314,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.6.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.7.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -2914,33 +2961,68 @@ let monthCursor=isoToday().slice(0,7),foodCalendar=false;
 function monthKeys(month){
  const [y,m]=month.split('-').map(Number);return range(new Date(y,m,0).getDate()).map(i=>isoD(new Date(y,m-1,i+1)))
 }
+let reportView='Month',reportMetric='Routine',reportDate='',compareDates=[],prefView='Display';
+function cpTabs(root,opts,active,change,cls='nseg'){
+ const nav=el('div',cls);for(const x of opts){const a=btn(nav,x,()=>change(x),(cls==='nseg'?'':'chip ')+(active===x?'on':''));a.setAttribute('aria-pressed',String(active===x))}root.append(nav)
+}
+function cpSection(root,name){
+ const b=el('div','cpSection');if(name)b.append(el('h3',0,name));root.append(b);return b
+}
 function report(root){
- const b=panel(root,'Monthly calendar'),dates=monthKeys(monthCursor),nav=el('div','dashTop');b.append(nav);
- const shift=n=>{let d=new Date(dates[0]+'T12:00');d.setMonth(d.getMonth()+n);monthCursor=isoD(d).slice(0,7);redraw()};
- btn(nav,'‹',()=>shift(-1));nav.append(el('b',0,new Date(dates[0]+'T12:00').toLocaleDateString('en',{month:'long',year:'numeric'})));btn(nav,'›',()=>shift(1));
- btn(b,foodCalendar?'Show routine':'Food consistency',()=>{foodCalendar=!foodCalendar;redraw()});
- const grid=el('div','cal');b.append(grid);DAYS.forEach(d=>grid.append(el('small',0,d)));
- range(new Date(dates[0]+'T12:00').getDay()).forEach(()=>grid.append(el('span')));
- const score=k=>foodCalendar?Math.round(['veg','fruit','protein'].filter(t=>foodChecks(k)[t]).length/3*100):dayPct(k);
- dates.forEach((d,i)=>{const k=isoKeys(d),p=score(k),a=btn(grid,i+1,()=>{histSt={date:d,kind:''};goSec('history')},'day');a.disabled=d>isoToday();if(!a.disabled&&(foodCalendar?foodL[k]:store[k])){a.classList.add(p>=80?'great':p>=50?'mid':'low');a.append(el('small',0,p+'%'))}});
- line(b,foodCalendar?'Based on protein, vegetables and fruit checks.':'Green ≥80% · Orange 50–79% · Red <50%. Tap a date for history.');
- const rows=dates.filter(d=>d<=isoToday()),avg=days=>days.length?Math.round(days.reduce((s,d)=>s+score(isoKeys(d)),0)/days.length):0;
- const prev=new Date(dates[0]+'T12:00');prev.setMonth(prev.getMonth()-1);
- const before=avg(monthKeys(isoD(prev).slice(0,7)).slice(0,rows.length)),now=avg(rows);
- if(rows.length){line(b,'Average '+now+'% · Previous month '+before+'% · Change '+(now-before)+' percentage points');
- const counts={},best=rows.slice().sort((x,y)=>score(isoKeys(y))-score(isoKeys(x)))[0];
- for(const d of rows){const k=isoKeys(d);if(!store[k])continue;for(const t of activeItems(k))if(!store[k]?.[t.id])counts[t.t]=(counts[t.t]||0)+1}
- if(rows.some(d=>score(isoKeys(d))>0))line(b,'Best day · '+best+' · Most unchecked routine · '+(Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]||'None'))}
- btn(b,'Export month · Excel CSV',()=>{
- const table=[['Date','Time','Category','Activity','Daily %']];
- for(const d of rows){table.push([d,'','Daily score','',score(isoKeys(d))]);histAll().filter(x=>isoD(new Date(x.t))===d).forEach(x=>table.push([d,x.dateOnly?'':hm(x.t),x.k,x.x,'']))}
+ const current=isoToday(),dates=monthKeys(monthCursor),rows=dates.filter(d=>d<=current),first=new Date(dates[0]+'T12:00'),metrics=['Routine','Prayer','Water','Food','Care','Sleep'];
+ const metric=foodCalendar?'Food':reportMetric;
+ function values(d){
+ const k=isoKeys(d),f=foodChecks(k),s=sl.log[k],h=s?hrs(s.s,s.w):0;
+ return [dayPct(k),PR.filter(p=>pr[k]?.[p]).length*20,Math.min(100,Math.round(100*waterDone(k)/target(k))),Math.round(['veg','fruit','protein'].filter(t=>f[t]).length/3*100),Math.round(CD.filter(z=>care[k]?.[z[0]]).length/CD.length*100),h>=7&&h<=9?100:0]
+ }
+ const cache=new Map(),score=k=>{if(!cache.has(k))cache.set(k,values(k)[metrics.indexOf(metric)]);return cache.get(k)},avg=ds=>ds.length?Math.round(ds.reduce((n,d)=>n+score(d),0)/ds.length):0;
+ const refresh=()=>lifePage('calendar'),shift=n=>{const d=new Date(first);d.setMonth(d.getMonth()+n);monthCursor=isoD(d).slice(0,7);reportDate='';refresh()};
+ const prev=new Date(first);prev.setMonth(prev.getMonth()-1);
+ const prior=monthKeys(isoD(prev).slice(0,7)).slice(0,rows.length),now=avg(rows),before=avg(prior),change=now-before;
+ const hero=el('div','cpHero'),nav=el('div','cpFlex');hero.append(nav);root.append(hero);
+ btn(nav,'‹',()=>shift(reportView==='Year'?-12:-1),'').setAttribute('aria-label','Previous month');nav.append(el('strong',0,first.toLocaleDateString('en-IN',{month:'long',year:'numeric'})));
+ const next=btn(nav,'›',()=>shift(reportView==='Year'?Math.min(12,(new Date().getFullYear()-first.getFullYear())*12+new Date().getMonth()-first.getMonth()):1),'');next.setAttribute('aria-label','Next month');next.disabled=reportView==='Year'?monthCursor.slice(0,4)===current.slice(0,4):monthCursor>=current.slice(0,7);if(next.disabled)next.style.opacity='.4';
+ const summary=el('div','cpSummary');for(const [v,t] of [[now+'%',metric+' avg'],[rows.filter(d=>score(d)===100).length,'Goal days'],[(change>0?'+':'')+change+' pts','vs last month']]){const a=el('div');a.append(el('b',0,String(v)),el('small',0,t));summary.append(a)}hero.append(summary);
+ cpTabs(root,['Month','Compare','Year'],reportView,v=>{reportView=v;refresh()});
+ if(reportView==='Compare'){
+ const c=cpSection(root,'Compare two days'),fields=el('div','cpFlex');c.append(fields);
+ const l=field(fields,'First date','date',compareDates[0]||isoD(new Date(Date.now()-86400000))),r=field(fields,'Second date','date',compareDates[1]||current),out=el('div');l.max=r.max=current;c.append(out);
+ function compare(){out.innerHTML='';if(![l,r].every(i=>i.value&&i.value<=current)){line(out,'Choose two dates up to today.');return}
+ compareDates=[l.value,r.value];const a=values(l.value),b=values(r.value);
+ metrics.forEach((m,i)=>{const row=el('div','cpCompare');row.append(el('b',a[i]>b[i]?'better':'',a[i]+'%'),el('span',0,m),el('b',b[i]>a[i]?'better':'',b[i]+'%'));out.append(row)});
+ for(const d of compareDates){const k=isoKeys(d);line(out,d+' · '+waterDone(k)+' tumblers · '+PR.filter(p=>pr[k]?.[p]).length+' prayers')}
+ }
+ l.onchange=r.onchange=compare;compare();return
+ }
+ cpTabs(root,metrics,metric,v=>{foodCalendar=v==='Food';reportMetric=v;refresh()},'cpModes');
+ const descriptions=['Checklist completed','Five prayers','Daily tumbler goal','Protein, veg and fruit logged','Daily care tasks','7–9 hours logged'];
+ line(root,descriptions[metrics.indexOf(metric)]+' · Unlogged days count as zero.');
+ if(reportView==='Year'){
+ const year=el('div','cpYear');root.append(year);
+ for(let i=0;i<12;i++){const month=monthCursor.slice(0,5)+String(i+1).padStart(2,'0'),ds=monthKeys(month).filter(d=>d<=current),pct=avg(ds),button=btn(year,new Date(month+'-01T12:00').toLocaleDateString('en',{month:'short'}),()=>{monthCursor=month;reportView='Month';refresh()},'');button.disabled=!ds.length;
+ const bar=el('div','rBar'),fill=el('i');fill.style.width=pct+'%';bar.append(fill);button.append(el('b',0,ds.length?pct+'%':'—'),bar)}
+ return
+ }
+ if(!rows.includes(reportDate))reportDate=rows[rows.length-1];
+ const grid=el('div','cpCal');root.append(grid);DAYS.forEach(d=>grid.append(el('small',0,d)));range(first.getDay()).forEach(()=>grid.append(el('span')));
+ dates.forEach((d,i)=>{const p=score(d),a=btn(grid,String(i+1),()=>{reportDate=d;refresh()},(d===current?'today ':'')+(d===reportDate?'picked ':'')+(d>current?'':p>=80?'hot':p>=50?'warm':p?'cool':''));
+ a.disabled=d>current;a.setAttribute('aria-label',d+' · '+p+'%');if(!a.disabled)a.append(el('small',0,p+'%'))});
+ const b=cpSection(root,''),k=isoKeys(reportDate),top=el('div','cpFlex');b.append(top);
+ top.append(el('b',0,new Date(reportDate+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+' · '+score(reportDate)+'%'));btn(top,'History ›',()=>openReportDay(reportDate));
+ line(b,tally(k)+' / '+activeItems(k).length+' tasks · '+waterDone(k)+' tumblers · '+PR.filter(p=>pr[k]?.[p]).length+' prayers');
+ const best=rows.slice().sort((a,b)=>score(b)-score(a))[0],counts=new Map();
+ for(const d of rows){const key=isoKeys(d);if(store[key])for(const t of activeItems(key))if(!store[key][t.id])counts.set(t.t,(counts.get(t.t)||0)+1)}
+ if(score(best))line(b,'Best day · '+best+' · '+score(best)+'%');
+ if(metric==='Routine'&&counts.size)line(b,'Most unchecked · '+[...counts].sort((a,b)=>b[1]-a[1])[0][0]);
+ line(b,'Previous month · '+before+'% over '+prior.length+' days');
+ const tools=el('div','cpFlex');root.append(tools);btn(tools,'Today',()=>{monthCursor=current.slice(0,7);reportDate=current;refresh()});
+  btn(tools,'Export CSV',()=>{
+ const table=[['Date','Time','Category','Activity',metric+' %']];
+ for(const d of rows){table.push([d,'',metric+' score','',score(d)]);histAll().filter(x=>isoD(new Date(x.t))===d).forEach(x=>table.push([d,x.dateOnly?'':hm(x.t),x.k,x.x,'']))}
  const csv=table.map(row=>row.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
- const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='routine-'+monthCursor+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='routine-'+monthCursor+'-'+metric+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  });
- const c=panel(root,'Compare dates'),left=field(c,'First date','date',isoD(new Date(Date.now()-86400000))),right=field(c,'Second date','date',isoToday()),out=line(c,'');
- function compare(){out.textContent=[left,right].filter(i=>i.value).map(i=>{let k=isoKeys(i.value);return i.value+' · '+dayPct(k)+'% · '+waterDone(k)+' water · '+Object.keys(pr[k]||{}).length+' prayers'}).join('\n')}
- left.onchange=right.onchange=compare;compare();
- const yr=panel(root,'Year · '+monthCursor.slice(0,4));range(12).forEach(i=>{let m=monthCursor.slice(0,5)+String(i+1).padStart(2,'0');if(m<=isoToday())bar(yr,avg(monthKeys(m).filter(d=>d<=isoToday())),m)})
+
 }
 function target(k){return Number(wsl[k]?._goal||wset.goal||10)}
 function hydration(root){
@@ -2969,7 +3051,7 @@ function mealReview(root){
  for(const meal of ['Breakfast','Lunch','Dinner']){
  const times=hist.filter(x=>x.k==='🍽 Food'&&x.x.startsWith(meal+':')&&range(7).some(i=>isoD(new Date(x.t))===isoD(new Date(Date.now()-i*86400000)))).map(x=>new Date(x.t));
  if(times.length){const n=Math.round(times.reduce((s,d)=>s+d.getHours()*60+d.getMinutes(),0)/times.length);line(b,meal+' average logged at '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'))}}
- btn(b,'Food calendar',()=>{foodCalendar=true;goSec('calendar')});ledger(root,'meals','Meal times & skipped meals');gallery(root,'Food')
+ btn(b,'Food calendar',()=>{foodCalendar=true;reportView="Month";goSec('calendar')});ledger(root,'meals','Meal times & skipped meals');gallery(root,'Food')
 }
 function careReview(root){
  const b=panel(root,'Sleep · last 7 nights'),keys=range(7).reverse().map(dstr);
@@ -3096,19 +3178,46 @@ function lockUI(){
  btn(b,'Unlock',async e=>{e.target.disabled=true;if(await verifier(input.value,pin.salt)===pin.value){screen.remove();return}msg.textContent='Incorrect PIN';input.value='';setTimeout(()=>e.target.disabled=false,1500)},'sbtn')
 }
 function settings(root){
- const b=panel(root,'Personalise');btn(b,'Edit dashboard',()=>sheet('Dashboard',(x,close)=>{
- const name=field(x,'Display name','text',prefs.name||''),theme=field(x,'Theme','text',prefs.theme||'System',['System','Dark','Light']);
- let flags=['devotion','water','food','care','backup'].map((k,i)=>[k,flag(x,['Prayer card','Water card','Meals card','Sleep card','Daily local backup'][i],prefs[k]!==false)]);
- const choices=['chat','history','log','stats','water','food','care','calendar','goals','devotion'];
- let tabs=(prefs.tabs||choices.slice(0,3)).map((k,i)=>field(x,'Tab '+(i+2),'text',k,choices));
- const err=line(x,'');btn(x,'Save',()=>{const selected=tabs.map(t=>t.value);if(new Set(selected).size<3){err.textContent='Choose three different tabs.';return}
- prefs.name=name.value.trim().slice(0,28);prefs.theme=theme.value;prefs.tabs=selected;for(const [k,f]of flags)prefs[k]=f.checked;savePref();close();location.reload()},'sbtn')
- }),'sbtn');
- line(b,'PIN locks the interface only. Backups and local files remain readable.');
+ const hero=el('div','cpHero'),row=el('div','cpFlex'),name=el('strong',0,prefs.name||'My dashboard');row.append(name);
+ btn(row,'Edit name',()=>sheet('Display name',(x,close)=>{const input=field(x,'Name on Home','text',prefs.name||'');input.maxLength=28;btn(x,'Save',()=>{prefs.name=input.value.trim();savePref();close();redraw()},'sbtn')}),'');
+ hero.append(row,el('small',0,(prefs.theme||'System')+' theme · PIN '+(ld('ros_pin',null)?'on':'off')+' · Daily copies '+(prefs.backup===false?'off':'on')));root.append(hero);
+ cpTabs(root,['Display','Privacy','Data'],prefView,v=>{prefView=v;lifePage('prefs')});
+ if(prefView==='Display'){
+ const theme=cpSection(root,'Appearance'),grid=el('div','cpTheme');theme.append(grid);
+ for(const [t,bg] of [['System','linear-gradient(110deg,#16213c 50%,#fff 50%)'],['Dark','#0a1020'],['Light','#f4f6fb']]){
+ const on=(prefs.theme||'System')===t,a=btn(grid,t,()=>{prefs.theme=t;savePref();appearance();lifePage('prefs')},on?'on':'');a.setAttribute('aria-pressed',String(on));const preview=el('i');preview.style.background=bg;a.prepend(preview)}
+ const cards=cpSection(root,'Home shortcuts');
+ for(const [k,title] of [['devotion','Prayer tracker'],['water','Water'],['food','Food'],['care','Care & sleep']]){
+ const input=flag(cards,title,prefs[k]!==false);input.onchange=()=>{prefs[k]=input.checked;savePref();render()}
+ }
+ const nav=cpSection(root,'Bottom tabs'),choices=['chat','history','log','stats','water','food','care','calendar','goals','devotion'],draft=(prefs.tabs||choices.slice(0,3)).slice();
+ const titles={devotion:'Prayer & Quran',calendar:'Calendar'};
+ function previewTabs(){
+ nav.innerHTML='';nav.append(el('h3',0,'Bottom tabs'));line(nav,'Home and More stay at the ends. Tap a slot to change it.');
+ const bar=el('div','cpFlex');nav.append(bar);
+ draft.forEach((id,i)=>{const a=btn(bar,titles[id]||id[0].toUpperCase()+id.slice(1),()=>sheet('Tab '+(i+2),(b,close)=>{
+ for(const key of choices)btn(b,titles[key]||key[0].toUpperCase()+key.slice(1),()=>{const at=draft.indexOf(key);if(at>=0)draft[at]=draft[i];draft[i]=key;close();previewTabs()},'chip'+(key===id?' on':''))
+ }));a.style.cssText='flex:1;white-space:normal;min-width:0;padding:8px 4px'}
+ );const actions=el('div','cpFlex');nav.append(actions);
+ btn(actions,'Reset tabs',()=>{draft.splice(0,3,...choices.slice(0,3));previewTabs()});btn(actions,'Save tabs',()=>{prefs.tabs=draft;savePref();location.reload()},'sbtn')
+ }
+ previewTabs();return
+ }
+ if(prefView==='Privacy'){
+ const b=cpSection(root,'App lock');
+  line(b,'PIN locks the interface only. Backups and local files remain readable.');
  if(ld('ros_pin',null)){btn(b,'Lock now',lockUI);btn(b,'Disable PIN',()=>{localStorage.removeItem('ros_pin');redraw()})}
  else btn(b,'Set PIN',()=>sheet('Lock on reopen',(x,close)=>{let p=field(x,'PIN · 6 to 12 digits','password'),q=field(x,'Repeat PIN','password');p.inputMode=q.inputMode='numeric';const err=line(x,'Keep your PIN safe.');btn(x,'Enable PIN',async()=>{
  if(!/^\d{6,12}$/.test(p.value)||p.value!==q.value){err.textContent='Enter matching PINs.';return}
  const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');sv('ros_pin',{salt,value:await verifier(p.value,salt)});close();redraw()},'sbtn')}));
+
+ const chat=cpSection(root,'Local data');line(chat,'Your entries stay in this browser. Exports and connected folders can contain private records. Choose a private destination.');
+ btn(chat,'Open backup menu',openMenu);return
+ }
+ const backup=cpSection(root,'Backup & restore'),copy=flag(backup,'Daily local backup',prefs.backup!==false);
+ copy.onchange=()=>{prefs.backup=copy.checked;savePref();dailyCopy();hero.lastChild.textContent=(prefs.theme||'System')+' theme · PIN '+(ld('ros_pin',null)?'on':'off')+' · Daily copies '+(copy.checked?'on':'off')};
+ const actions=el('div','cpFlex');backup.append(actions);btn(actions,'Export data',exportData,'sbtn');btn(actions,'Import data',importData);
+ btn(backup,FS.h?'Manage folder':'Connect folder',openMenu);
  const backups=panel(root,'Daily copies');line(backups,'Last seven active days in this browser. Photos and PIN excluded.');
  ld('copy_dates',[]).forEach(day=>btn(backups,day,()=>ask('Restore '+day+'?','Replace current records with this local snapshot.',async()=>{let result=applyBackup(await idbGet('day_'+day));if(result==='ok')location.reload();else toast(result)})));
  if(localStorage.getItem('ros_sync'))line(backups,'Last folder sync · '+new Date(localStorage.getItem('ros_sync')).toLocaleString());const data=panel(root,'Storage by category'),snapshot=JSON.parse(makeBackup()).data;line(data,'JSON sizes only. Use a Routine OS category file to restore one section.');
@@ -3119,6 +3228,7 @@ function settings(root){
  ask('Replace '+g+'?','Other categories will be kept.',()=>{let now=JSON.parse(makeBackup());categories[g].forEach(k=>delete now.data[k]);Object.assign(now.data,o.data);let result=applyBackup(JSON.stringify(now));if(result==='ok')location.reload();else toast(result)})
  }catch(e){toast('Choose a valid '+g+' file.')}};i.click()
  })}
+
 }
 function lifePage(id){
  const root=$r('body_'+id);if(id==='builder'||id==='devotion')root.classList.add('wx');root.innerHTML='';root.append(el('div','pageHeading',labels[id]));
@@ -3491,6 +3601,7 @@ render();if(curSec==='health')renderHealth();
 </style>
 <script>
 (()=>{
+window.openReportDay=d=>{Object.assign(states[0],{date:d,kind:'',q:'',limit:40});goSec('history')};
 const states=[{date:'',kind:'',q:'',desc:true,limit:40},{date:'all',kind:'',q:'',desc:true,limit:40}];
 const box=(c,t)=>el('div',c,t),day=t=>isoD(new Date(t)),label=d=>new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 function entry(note){
