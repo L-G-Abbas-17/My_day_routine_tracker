@@ -576,10 +576,49 @@ body,button,input,textarea,select,.inp textarea,#clock{font-family:-apple-system
 #homeExtra .nowLine small{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 #homeExtra .nowLine button{color:var(--tone);background:var(--tint);border:none;border-radius:12px;min-width:58px;min-height:44px;font-size:13px;font-weight:700;padding:0 10px;cursor:pointer}
 #homeExtra .nowLine strong{font-size:13px;color:var(--done)}
+</style><style>#moreBox .trackGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
+#moreBox .trackGrid .mi{display:flex;align-items:center;justify-content:flex-start;min-width:0;padding:12px 9px;margin:0;min-height:62px;border-radius:16px;gap:8px}
+#moreBox .trackGrid .mi .copy{font-size:14px;min-width:0}
+#moreBox .trackGrid .mi .copy small,#moreBox .trackGrid .mi>svg:last-child{display:none}
+#moreBox .trackGrid .mi .badge{margin:0 6px 0 0;width:34px;height:34px;flex:none}
+#moreBox .mi.featured{border-left:3px solid var(--c2);background:linear-gradient(100deg,#886fff19,transparent),var(--card)}
+#moreBox .mi.featured.faith{border-left-color:var(--done);background:linear-gradient(100deg,#41ecb618,transparent),var(--card)}
+#body_builder,#body_devotion{--ink:var(--c2)}
+#body_devotion{--ink:var(--done)}
+.rHero{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;color:white;background:linear-gradient(115deg,#312659,#5a46ac);padding:18px;margin:10px 0 14px}
+.rHero .rTag{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#e0daff}
+.rHero .rBig{font-size:26px;letter-spacing:-.7px;font-weight:750;margin:5px 0}
+.rHero .rCaption{color:#e1f3ff;font-size:13px}
+.rHero .rWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:15px}
+.rWeek button{background:#ffffff14;color:white;border:1px solid transparent;border-radius:12px;font-size:11px;padding:7px 0;min-height:51px}
+.rWeek button b{display:block;font-size:15px;margin-top:4px}
+.rWeek button.on{background:#f2ecff;color:#42298a}
+.rHero .rNew{background:#fff;color:#3f2b81;border:0;border-radius:12px;padding:12px;font-weight:700}
+.rHero.faith{background:linear-gradient(110deg,#0a383d,#0e6862 72%,#359181);min-height:145px;display:flex;flex-direction:column;justify-content:center}
+.rHero.faith svg{position:absolute;bottom:0;right:0;width:46%;z-index:-1}
+.rHero.faith .rBig{max-width:65%;font-size:23px}
+.rHero.faith .rCaption{max-width:62%}
+.rHero.faith .rTag{color:#acf8db}
+.rBlock{background:var(--card);border:1px solid var(--cardb);border-radius:18px;padding:0 13px;margin:8px 0 14px}
+.rBlock .wxRow{font-size:14px;min-height:56px}
+.rBlock .wxRow button{margin-left:5px;border:0;min-height:40px;padding:0 10px;border-radius:12px;color:var(--ink);background:var(--tint)}
+.rBlock small{margin-top:3px}
+.rBlock .wxRow .rMuted{color:var(--muted);background:none}
+.rBlock .wxRow .rDone{background:var(--done);color:var(--bg1)}
+.rBar{height:6px;background:var(--cardb);border-radius:8px;margin:12px 0;overflow:hidden}
+.rBar i{height:100%;display:block;background:linear-gradient(90deg,var(--done),var(--c1))}
+.rJuz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
+.rJuz span,.rJuz button{display:grid;place-items:center;min-height:40px;border:1px solid var(--cardb);border-radius:12px;font-size:14px;color:var(--muted);background:var(--card)}
+.rJuz .read{background:var(--done);color:var(--bg1)}.rJuz button{color:var(--done);border-color:var(--done);font-weight:bold}
+.rOptions summary{padding:13px 0;font-size:14px;color:var(--muted);cursor:pointer}
+.rOptions .plus{margin:0}.rStatus{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rStatus b{font-size:16px}.rStatus small{font-size:12px;color:var(--muted)}
+.rShortcuts{display:flex;flex-wrap:wrap;margin:8px 0}
+.rShortcuts button{margin:2px}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.5.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v2.6.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -1965,7 +2004,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.5.1");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.6.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2228,7 +2267,7 @@ function importData(){
 }
 function renderMenu(){
   var c=document.getElementById("drawerBody");if(!c)return;c.innerHTML="";
-  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.5.1"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
+  var h=el("div","mvh");h.appendChild(el("span",0,"Routine OS · v2.6.0"));var x=el("button","ibtn","✕");x.onclick=closeMenu;h.appendChild(x);c.appendChild(h);
   folderMenu(c);
   mi(c,"⬆ Export data","",exportData);
   mi(c,"⬇ Import data","",importData);
@@ -2240,12 +2279,14 @@ var logM={v:"notes",arg:""};
 function rr(){renderChat();if(curSec==="log")renderLog()}
 function renderLog(){var c=document.getElementById("logBox");if(!c)return;c.innerHTML="";var v=viewEl(logM);v.style.margin="0";v.style.maxWidth="100%";c.appendChild(v)}
 function renderMore(){
-  var c=document.getElementById("moreBox");if(!c)return;c.innerHTML="";c.appendChild(el("div","pageHeading","More"));
-  for(const id of ['builder','devotion','calendar','prefs'])mi(c,labels[id],({builder:'Create activities and schedule weekdays',devotion:'Today’s prayers, times and monthly target',calendar:'Compare dates and export a month',prefs:'Theme, tabs, PIN and backups'})[id],()=>goSec(id));
-  c.append(el('h2','pageHeading','Trackers'));
-  [["health","❤️","Health","Weekly health summary"],["water","💧","Water","Daily goal and drinking schedule"],["food","🍽","Food","Meals, balance, meal plan"],["care","🧴","Care","Face, hair, sleep + weekly care"],["media","🎬","Marvel","Tick what you watched"],["news","📰","News","Daily Thanthi and world news"],["sports","🏆","Sports","Cricket, Football"],["stats","📊","Stats","Streaks, weekly report"]].forEach(function(p){var btn=mi(c,"","",function(){window.goSec(p[0])});
+  var c=document.getElementById("moreBox");if(!c)return;c.innerHTML="";  c.append(el('h2','pageHeading','Trackers'));
+  const grid=el('div','trackGrid');c.append(grid);
+  [["health","❤️","Health","Weekly health summary"],["water","💧","Water","Daily goal and drinking schedule"],["food","🍽","Food","Meals, balance, meal plan"],["care","🧴","Care","Face, hair, sleep + weekly care"],["media","🎬","Marvel","Tick what you watched"],["news","📰","News","Daily Thanthi and world news"],["sports","🏆","Sports","Cricket, Football"],["stats","📊","Stats","Streaks, weekly report"]].forEach(function(p){var btn=mi(grid,"","",function(){window.goSec(p[0])});
     btn.appendChild(badge(p[0]==="media"?"movie":p[0]));
     var copy=el("span","copy",p[2]);copy.appendChild(el("small",0,p[3]));btn.appendChild(copy);btn.appendChild(icon("arrow"))});
+c.appendChild(el("div","pageHeading","More"));
+  for(const id of ['builder','devotion','calendar','prefs'])mi(c,labels[id],({builder:'Create activities and schedule weekdays',devotion:'Today’s prayers, times and monthly target',calendar:'Compare dates and export a month',prefs:'Theme, tabs, PIN and backups'})[id],()=>goSec(id));
+  const links=c.querySelectorAll(':scope > .mi');links[0].classList.add('featured');links[1].classList.add('featured','faith');
   c.append(el('h2','pageHeading','Personal'));
   for(const id of Object.keys(labels).filter(id=>!['builder','devotion','calendar','prefs'].includes(id)))mi(c,labels[id],rowsOf(id).length+' entries',()=>goSec(id));
   c.querySelectorAll(".mi").forEach(a=>{if(!a.querySelector(".badge"))a.classList.add("quickLink")});
@@ -2759,7 +2800,9 @@ function taskForm(id,old={}){
  sheet(id?'Edit activity':'New activity',(b,close)=>{
   const name=field(b,'Activity','text',old.name||''),part=field(b,'Time of day','text',old.part||'Morning',['Morning','Afternoon','Evening','Night','Any time']),time=field(b,'Time (optional)','time',old.time||'');
   name.maxLength=48;line(b,'Repeat on');const days=(old.days||range(7)).slice();
-  DAYS.forEach((d,i)=>btn(b,d,e=>{if(days.includes(i))days.splice(days.indexOf(i),1);else days.push(i);e.target.classList.toggle('on',days.includes(i))},'chip'+(days.includes(i)?' on':'')));
+  const shortcuts=el('div','rShortcuts');b.append(shortcuts);
+  for(const [title,set] of [['Daily',range(7)],['Weekdays',[1,2,3,4,5]],['Weekend',[0,6]]])btn(shortcuts,title,()=>{days.splice(0,days.length,...set);b.querySelectorAll('.dayChoice').forEach((a,i)=>a.classList.toggle('on',days.includes(i)))});
+  DAYS.forEach((d,i)=>btn(b,d,e=>{if(days.includes(i))days.splice(days.indexOf(i),1);else days.push(i);e.target.classList.toggle('on',days.includes(i))},'chip dayChoice'+(days.includes(i)?' on':'')));
   let error=line(b,'');
   btn(b,'Save activity',()=>{let t=name.value.trim();if(!t||!days.length){error.textContent='Add a name and choose at least one day.';return}
    if(daily.some(x=>x.id!==id&&x.t.toLowerCase()===t.toLowerCase())||Object.entries(routines).some(([k,a])=>k!==id&&!a[a.length-1].off&&a[a.length-1].name.toLowerCase()===t.toLowerCase())){error.textContent='Choose a different name.';return}
@@ -2767,19 +2810,31 @@ function taskForm(id,old={}){
   },'sbtn')
  })
 }
+let buildDay=null,faithTab='Prayer';
 function builder(b){
- const head=panel(b,'My week');line(head,'Changes start today. Earlier dates keep their original schedule.');btn(head,'+ New activity',()=>taskForm(),'sbtn');
- const group=flag(head,'Group Home by time of day',prefs.group!==false);group.onchange=()=>{prefs.group=group.checked;savePref();render()};
- let list=panel(b,'Activities');
- const ids=[...new Set([...Object.keys(routines),...daily.filter(x=>!x.p).map(x=>x.id)])];
- ids.forEach(id=>{
-   const orig=daily.find(d=>d.id===id),v=(routines[id]||[]).slice(-1)[0]||{name:orig.t,days:range(7),part:activeItems(dstr(0)).find(t=>t.id===id)?.part};
-   if(v.off&&!orig)return;
-   const row=el('div','block');list.append(row);row.append(el('b',0,v.name));
-   line(row,v.off?'Hidden':(v.days.length===7?'Every day':v.days.map(i=>DAYS[i]).join(' '))+' · '+v.part+' '+(v.time||''));
-   if(!v.off)btn(row,'Edit',()=>taskForm(id,v));
-   if(v.off)btn(row,'Restore',()=>revise(id,{...v,off:false}));else btn(row,orig?'Hide':'Remove',()=>ask('Remove from routine?',v.name+' will leave the checklist. Existing records stay saved.',()=>revise(id,{...v,off:true})))
- });line(list,'The five prayers stay linked to the prayer tracker.')
+ const days=buildDay===null?new Date().getDay():buildDay;
+ const entries=[...new Set([...daily.filter(x=>!x.p).map(x=>x.id),...Object.keys(routines)])].map(id=>{
+ const orig=daily.find(d=>d.id===id),v=(routines[id]||[]).slice(-1)[0]||{name:orig?.t,days:range(7),part:activeItems(dstr(0)).find(t=>t.id===id)?.part};
+ return {id,v,orig}
+ });
+ const planned=i=>entries.filter(x=>!x.v.off&&x.v.days.includes(i)),list=planned(days),hero=el('div','rHero'),row=el('div','rStatus'),copy=el('div');
+ copy.append(el('div','rTag','Weekly plan'),el('div','rBig',days===7?'All activities':DAYS[days]+' · '+list.length+' tasks'));row.append(copy);
+ btn(row,'+ New',()=>taskForm(null,{days:buildDay===null?range(7):[days]}),'rNew');hero.append(row,el('div','rCaption','Daily prayers stay on your checklist.'));
+ const week=el('div','rWeek');DAYS.forEach((day,i)=>{const a=btn(week,day,()=>{buildDay=i;lifePage('builder')},i===days?'on':'');a.append(el('b',0,String(planned(i).length)));a.setAttribute('aria-pressed',String(i===days))});hero.append(week);b.append(hero);
+ const group=flag(b,'Group Home by time of day',prefs.group!==false);group.onchange=()=>{prefs.group=group.checked;savePref();render()};
+ function activity(parent,{id,v,orig}){
+ const r=el('div','wxRow'),text=el('div');text.append(el('b',0,v.name),el('small',0,[v.time,v.days.length===7?'Every day':DAYS.filter((d,i)=>v.days.includes(i)).join(' ')].filter(Boolean).join(' · ')));r.append(text);
+ if(v.off)btn(r,'Restore',()=>revise(id,{...v,off:false}));
+ else{btn(r,'Edit',()=>taskForm(id,v));btn(r,orig?'Hide':'Remove',()=>ask('Remove from routine?',v.name+' will leave your checklist. Previous records stay saved.',()=>revise(id,{...v,off:true})),'rMuted')}
+ parent.append(r)
+ }
+ for(const part of ['Morning','Afternoon','Evening','Night','Any time']){
+ const rows=list.filter(x=>x.v.part===part).sort((a,b)=>(a.v.time||'99').localeCompare(b.v.time||'99'));if(!rows.length)continue;
+ const h=el('div','wxHeading',part);h.append(el('small',0,rows.length+' planned'));const box=el('div','rBlock');rows.forEach(x=>activity(box,x));b.append(h,box)
+ }
+ if(!list.length)line(b,'No activities scheduled. Tap + New to add one.');
+ const others=entries.filter(x=>!list.includes(x));if(others.length){const more=el('details','rOptions'),box=el('div','rBlock');more.append(el('summary',0,'Other days & hidden activities · '+others.length),box);others.forEach(x=>activity(box,x));b.append(more)}
+ line(b,'Schedule changes start today. Past dates keep their original plan.')
 }
 function groupTasks(list,items,st){
  const plans=items.filter(x=>!x.p),sets=[['Prayers',items.filter(x=>x.p)]];
@@ -2972,23 +3027,53 @@ function clockPrayer(){
 }
 function timerBox(b){let a=btn(b,'Prayer times',()=>goSec('devotion'),'mi prayerClock');clockPrayer()}
 function devotion(root){
- const b=panel(root,'Prayer Time'),k=dstr(0);
- const link=flag(b,'Read today’s Prayer Time completions on this browser',prefs.link);
+ const k=dstr(0),month=isoToday().slice(0,7),times=dev.times?.[isoToday()],tabs=el('div','nseg');
+ for(const tab of ['Prayer','Quran']){const a=btn(tabs,tab,()=>{faithTab=tab;lifePage('devotion')},tab===faithTab?'on':'');a.setAttribute('aria-pressed',String(tab===faithTab))}
+ root.append(tabs);
+ const hero=el('div','rHero faith');
+ hero.innerHTML='<svg viewBox="0 0 160 150" aria-hidden="true"><circle cx="100" cy="80" r="67" fill="#ffffff0b"/><path fill="#ffeab8" d="M81 17a19 19 0 1 0 19 27 21 21 0 0 1-19-27"/><path fill="#fff1cd" d="M101 17l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path fill="#125450" d="M0 150v-28q0-13 19-23 18 10 18 23v28m74 0V95q26-30 49 0v55"/><path fill="#092e37" d="M30 150v-43h7q-4-21 28-36v-8h2v8q32 15 28 36h7v43M121 150V70h-4v-6h4V49l6-12 6 12v15h4v6h-4v80Z"/><path fill="#f8d89c" d="M58 150v-20q8-15 16 0v20m51-92v-6h4v6M39 121h5v9h-5m48-9h5v9h-5"/></svg>';
+ function banner(tag,title,sub){
+ hero.append(el('div','rTag',tag),el('div','rBig',title),el('div','rCaption',sub));root.append(hero)
+ }
+ if(faithTab==='Prayer'){
+ const done=PR.filter(p=>pr[k]?.[p]).length;
+ banner('Prayer · Today',done+' of 5 done',times?'':'Add today’s timetable below');
+ if(times){hero.lastChild.classList.add('prayerClock');clockPrayer()}
+ const title=el('div','rStatus');title.append(el('b',0,'Today’s prayers'),el('small',0,times?'Sunrise · '+times[1]:'Local time'));root.append(title);
+ const list=el('div','rBlock');root.append(list);
+ PR.forEach((p,i)=>{
+ const row=el('div','wxRow'),copy=el('div'),on=!!pr[k]?.[p],rec=hist.find(h=>h.id==='pr:'+k+':'+p),reason=dev.misses?.[k+p];
+ copy.append(el('b',0,p+(times?' · '+times[i?i+1:0]:'')),el('small',0,on?'Completed'+(rec?' at '+hm(rec.t):''):reason?'Missed · '+reason:'Pending'));row.append(copy);
+ if(on)btn(row,'✓ Done',()=>ask('Undo '+p+'?',prefs.link?'A linked completion may return on sync.':'Remove today’s check mark?',()=>{setPrayer(k,p,false);redraw()}),'rDone');
+ else{
+ btn(row,reason?'Edit':'Missed',()=>editSheet(p,[['Reason','text',reason||'']],t=>{(dev.misses||(dev.misses={}))[k+p]=t;sv('devotion_v1',dev);hset('miss:'+k+p,'','',false);hset('miss:'+k+p,'🕌 Prayer',p+' missed · '+t,true)}),'rMuted');
+ btn(row,'Done',()=>{setPrayer(k,p,true);redraw()})
+ }list.append(row)
+ });
+ const week=el('div','rStatus'),n=range(7).reduce((a,i)=>a+PR.filter(p=>pr[dstr(i)]?.[p]).length,0);week.append(el('b',0,'Last 7 days'),el('small',0,n+' of 35 prayers'));root.append(week);
+ const progress=el('div','rBar'),fill=el('i');fill.style.width=n/35*100+'%';progress.append(fill);root.append(progress);
+ const b=panel(root,'Timetable & sync');
+  const link=flag(b,'Read today’s Prayer Time completions on this browser',prefs.link);
  link.onchange=()=>{prefs.link=link.checked;savePref();pullPrayer();redraw()};
  line(b,'One-way import. The original Prayer Time app stays unchanged.');
- timerBox(b);btn(b,'Import from Prayer Time',prayerWindow);btn(b,'Set today’s times',()=>editSheet('Today · local times',['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map((p,i)=>[p,'time',dev.times?.[isoToday()]?.[i]||'']),(...v)=>{
+ btn(b,'Import from Prayer Time',prayerWindow);btn(b,'Set today’s times',()=>editSheet('Today · local times',['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map((p,i)=>[p,'time',dev.times?.[isoToday()]?.[i]||'']),(...v)=>{
  if(v.some((t,i)=>i&&t<=v[i-1]))return 'Use chronological times.';
  (dev.times||(dev.times={}))[isoToday()]=v;sv('devotion_v1',dev);prefs.prayerTime=true;savePref()
  }));
- for(const p of PR){const r=el('div','block');b.append(r);const rec=hist.find(x=>x.id==='pr:'+k+':'+p);
- r.append(el('b',0,p+' · '+(pr[k]?.[p]?'Done '+(rec?hm(rec.t):''):dev.misses?.[k+p]||'Pending')));
- if(!pr[k]?.[p]){btn(r,'Done',()=>{setPrayer(k,p,true);redraw()});btn(r,'Missed',()=>editSheet(p,[['Reason','text',dev.misses?.[k+p]||'']],t=>{(dev.misses||(dev.misses={}))[k+p]=t;sv('devotion_v1',dev);hset('miss:'+k+p,'🕌 Prayer',p+' missed · '+t,true)}))}}
- const q=panel(root,'Quran · monthly target'),month=isoToday().slice(0,7),days=monthKeys(month).length-new Date().getDate()+1;
- const entries=hist.filter(h=>h.k==='📖 Quran'),n=entries.filter(h=>h.x.startsWith('Juz ')&&isoD(new Date(h.t)).startsWith(month)).length;
- bar(q,Math.round(n/(dev.goal||30)*100),n+' of '+(dev.goal||30)+' juz');line(q,'Daily target · '+Math.ceil(Math.max(0,(dev.goal||30)-n)/days)+' juz · '+days+' days left');
- btn(q,'Set monthly target',()=>editSheet('Monthly target',[['Juz','number',dev.goal||30]],v=>{if(!Number.isInteger(+v)||+v<1)return 'Enter a positive whole number.';dev.goal=+v;sv('devotion_v1',dev)}));
- btn(q,'Read next · Juz '+nextJuz(),()=>ask('Mark as read?','Juz '+nextJuz(),()=>{toggleJuz(nextJuz());redraw()}));
- line(q,'Khatams · '+qr.khatam);entries.filter(h=>h.x.includes('Khatam')).forEach(h=>line(q,fmtT(h.t)+' · '+h.x))
+
+ return
+ }
+ const next=nextJuz(),count=Object.keys(qr.juz).length,entries=hist.filter(h=>h.k==='📖 Quran'),n=entries.filter(h=>h.x.startsWith('Juz ')&&isoD(new Date(h.t)).startsWith(month)).length,goal=dev.goal||30,days=monthKeys(month).length-new Date().getDate()+1;
+ banner('Quran · Round '+(qr.khatam+1),'Juz '+next+' next',count+' of 30 read · '+qr.khatam+' khatams');
+ const read=()=>ask('Mark Juz '+next+' as read?','This updates your reading progress and Home checklist.',()=>{if(nextJuz()!==next)return redraw();if(!store[k]?.quran)quranTick(true);else toggleJuz(next);redraw()});
+ const q=panel(root,'Monthly target'),head=el('div','rStatus');head.append(el('b',0,n+' / '+goal+' juz'),el('small',0,days+' days left'));q.append(head);
+ const track=el('div','rBar'),fill=el('i');fill.style.width=Math.min(100,n/goal*100)+'%';track.append(fill);q.append(track);
+ line(q,n>=goal?'Target reached.':Math.ceil((goal-n)/days)+' juz per day to reach your target.');
+ btn(q,'Edit target',()=>editSheet('Monthly target',[['Juz','number',goal]],v=>{if(!Number.isInteger(+v)||+v<1)return 'Enter a positive whole number.';dev.goal=+v;sv('devotion_v1',dev)}));
+ const grid=el('div','rJuz');root.append(el('div','wxHeading','Current round'),grid);
+ for(let j=1;j<=30;j++){const cell=j===next?btn(grid,String(j),read,''):el('span',qr.juz[j]?'read':'',String(j));cell.setAttribute('aria-label','Juz '+j+(qr.juz[j]?' read':j===next?' next':' unread'));grid.append(cell)}
+ btn(root,'Mark Juz '+next+' as read',read,'wxGo');
+ const records=el('details','rOptions');records.append(el('summary',0,'Reading history · '+entries.length));entries.slice().reverse().forEach(h=>line(records,fmtT(h.t)+' · '+h.x));root.append(records)
 }
 function appearance(){
  document.documentElement.dataset.theme=prefs.theme||'System';
@@ -3036,7 +3121,7 @@ function settings(root){
  })}
 }
 function lifePage(id){
- const root=$r('body_'+id);root.innerHTML='';root.append(el('div','pageHeading',labels[id]));
+ const root=$r('body_'+id);if(id==='builder'||id==='devotion')root.classList.add('wx');root.innerHTML='';root.append(el('div','pageHeading',labels[id]));
  if(id==='builder')builder(root);else if(id==='calendar')report(root);else if(id==='devotion')devotion(root);else if(id==='prefs')settings(root);else ledger(root,id)
 }
 function installPages(){
