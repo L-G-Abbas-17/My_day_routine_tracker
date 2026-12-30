@@ -747,7 +747,7 @@ body.menuOpen{overflow:hidden}
 </style></head>
 <body>
 <main>
-<div class="top"><h1>Routine OS <span class="ver">v2.9.1</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
+<div class="top"><h1>Routine OS <span class="ver">v3.0.0</span></h1><div><div id="clock">--:--</div><div id="date"></div></div></div>
 <section id="s-home" class="sec">
 <div class="tabs" id="tabs"></div>
 <div class="glass hero"><svg class="land" viewBox="0 0 360 152" preserveAspectRatio="none" aria-hidden="true">
@@ -804,7 +804,7 @@ body.menuOpen{overflow:hidden}
 </main>
 <script>
 const paths={
-mark:'M20 8a9 9 0 1 1-5-5M8 11l4 4L22 4',
+storage:'M3 6h7l2 2h9v12H3zM3 10h18',mark:'M20 8a9 9 0 1 1-5-5M8 11l4 4L22 4',
 close:'M6 6l12 12M6 18L18 6',
 prefs:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
 builder:'M3 5l2 2 4-4M12 6h9M3 12l2 2 4-4M12 13h9M3 20h6m3 0h9',
@@ -2147,7 +2147,7 @@ function renderChat(){
   var d=el("div","glass dn chat"),hd=el("div","chh"),lg=el("div","chl"),tl=el("div");
   lg.appendChild(el("div","av big","🤖"));
   tl.appendChild(el("b",0,"Assistant"));
-  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v2.9.1");if(sampleFn&&!chatBusy)stt.className="on";
+  var stt=el("small",0,chatBusy?"Thinking...":sampleFn?"Online · ask or tell me anything":"Local commands · v3.0.0");if(sampleFn&&!chatBusy)stt.className="on";
   tl.appendChild(stt);lg.appendChild(tl);hd.appendChild(lg);
   var mb=el("div","chm"),ub=el("button","ibtn","↩"),gb=el("button","ibtn","⚙");
   ub.title="Undo last apply";ub.disabled=!undoSnap;ub.onclick=function(){undoLast();renderChat()};
@@ -2217,15 +2217,15 @@ async function idbGet(k){var d=await idbOpen();return new Promise(function(res,r
 function toast(t,ms){var o=document.getElementById("toastg");if(o)o.remove();var d=el("div","toastg",t);d.id="toastg";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},ms||9000)}
 const folderKey="routine-os-link", rw={mode:"readwrite"};
 function folderStatus(state,msg){
-  FS.state=state;FS.msg=msg;
+  FS.state=state;FS.msg=msg;refreshStorage();
   document.getElementById("mbtn").classList.toggle("warn",["review","error","needperm"].includes(state));
   renderMenu();
 }
 async function rememberLink(){
-  try{await idbSet(folderKey,FS.h?{dir:FS.h,base:FS.base,split:FS.split}:null);FS.temp=false}
+  try{await idbSet(folderKey,FS.h?{dir:FS.h,base:FS.base,split:FS.split,structured:FS.structured}:null);FS.temp=false}
   catch(e){FS.temp=true;toast("Could not remember folder access. Reconnect on next launch.")}
 }
-const categories={
+const oldCategories={
   routine:["routine_v1","builder_v1","dash_v1"],prayers:["prayer_v1","devotion_v1"],quran:["quran_v1"],
   water:["bottles_v1","water_v2","wset_v1","water_v1"],
   food:["food_v1","mplan_v1","ftag_v1","fhide_v1"],
@@ -2235,22 +2235,33 @@ const categories={
   goals:["life_goals_v1"],learning:["life_learning_v1"],finance:["life_finance_v1"],football:["life_football_v1"],fitness:["life_fitness_v1"],travel:["life_travel_v1"],documents:["life_documents_v1"],screen:["life_screen_v1"],achievements:["life_achievements_v1"],timeline:["life_timeline_v1"],grooming:["life_grooming_v1"],meals:["life_meals_v1"],gallery:["life_gallery_v1"],
   archive:["book_v1","insta_v1","walk_v1","journal_v1"]
 };
-const groups=Object.keys(categories);
-const categoryName=g=>"routine-"+g+".json";
+const layout={
+ routine:['Daily','routine.json',['routine','archive']],
+ health:['Daily','health.json',['water','food','care','sleep','grooming','meals']],
+ faith:['Daily','faith.json',['prayers','quran']],
+ media:['Library','media.json',['marvel','news','sports','gallery']],
+ activity:['Records','activity.json',['history','life-log','chat','goals','learning','finance','football','fitness','travel','documents','screen','achievements','timeline']]
+};
+const categories=Object.fromEntries(Object.entries(layout).map(([key,v])=>[key,v[2].flatMap(g=>oldCategories[g])]));
+const groups=Object.keys(categories),categoryName=g=>layout[g][1];
+async function groupDir(g,create=false){
+ const root=await FS.h.getDirectoryHandle('Routine OS',{create});
+ return root.getDirectoryHandle(layout[g][0],{create})
+}
 function subset(data,keys){
   const part={};
   for(const key of keys)if(Object.prototype.hasOwnProperty.call(data,key))part[key]=data[key];
   return part;
 }
-async function readPart(group){
-  const name=group?categoryName(group):"routine-os.json";
+async function readPart(group,legacy=false){
+  const name=group?(legacy?"routine-"+group+".json":categoryName(group)):"routine-os.json";
   let handle;
-  try{handle=await FS.h.getFileHandle(name)}
+  try{const dir=legacy?FS.h:await groupDir(group);handle=await dir.getFileHandle(name)}
   catch(e){if(e.name==="NotFoundError")return null;throw e}
   const raw=await (await handle.getFile()).text();
   let f;
   try{f=JSON.parse(raw)}catch(e){}
-  const keys=group?categories[group]:BK;
+  const keys=group?(legacy?oldCategories:categories)[group]:BK;
   if(!f||f.app!=="routine-os"||f.v!==(group?2:1)||(group&&f.category!==group)||
     !f.data||typeof f.data!=="object"||Array.isArray(f.data)||Object.keys(f.data).some(k=>!keys.includes(k))){
     throw Error("Invalid file: "+name)
@@ -2258,15 +2269,22 @@ async function readPart(group){
   return JSON.stringify(subset(f.data,keys))
 }
 async function folderRead(){
-  const parts={},data={};
-  await Promise.all(groups.map(async g=>{parts[g]=await readPart(g)}));
-  const missing=groups.filter(g=>parts[g]===null);
-  if(missing.length===groups.length){
-    const legacy=FS.split?null:await readPart(null);
-    return {data:legacy,parts,missing,legacy:legacy!==null,partial:false}
-  }
-  for(const g of groups)if(parts[g]!==null)Object.assign(data,JSON.parse(parts[g]));
-  return {data:JSON.stringify(subset(data,BK)),parts,missing,legacy:false,partial:missing.some(g=>!categories[g][0].startsWith("life_")||JSON.parse(FS.base||"{}")[categories[g][0]])}
+ const parts={},data={};
+ await Promise.all(groups.map(async g=>{parts[g]=await readPart(g)}));
+ const missing=groups.filter(g=>parts[g]===null);
+ if(missing.length===groups.length&&!FS.structured){
+   const older=Object.keys(oldCategories),old=await Promise.all(older.map(g=>readPart(g,true)));
+   if(old.every(x=>x===null)){
+     const legacy=await readPart(null,true);
+     return {data:legacy,parts,missing,legacy:legacy!==null,partial:false}
+   }
+   old.forEach(x=>{if(x!==null)Object.assign(data,JSON.parse(x))});
+   const base=JSON.parse(FS.base||'{}');
+   const partial=older.some((g,i)=>old[i]===null&&(!oldCategories[g][0].startsWith('life_')||oldCategories[g].some(k=>k in base)));
+   return {data:JSON.stringify(subset(data,BK)),parts,missing,legacy:true,partial}
+ }
+ for(const g of groups)if(parts[g]!==null)Object.assign(data,JSON.parse(parts[g]));
+ return {data:missing.length===groups.length?null:JSON.stringify(subset(data,BK)),parts,missing,legacy:false,partial:missing.length>0}
 }
 async function folderCommit(local,remote){
   const data=JSON.parse(local.data);
@@ -2274,7 +2292,7 @@ async function folderCommit(local,remote){
     const part=subset(data,categories[g]),value=JSON.stringify(part);
     if(remote.parts[g]===value)continue;
     if(await readPart(g)!==remote.parts[g])throw Error("Folder changed");
-    const handle=await FS.h.getFileHandle(categoryName(g),{create:true});
+    const handle=await (await groupDir(g,true)).getFileHandle(categoryName(g),{create:true});
     const stream=await handle.createWritable();
     try{
       await stream.write(JSON.stringify({app:"routine-os",v:2,category:g,at:new Date().toISOString(),data:part},null,2));
@@ -2288,21 +2306,23 @@ function folderSnapshot(){
   return {text,data:JSON.stringify(JSON.parse(text).data)};
 }
 function folderSoon(){
-  if(!FS||!FS.h||FS.state!=="ready")return;
+  if(!FS||!FS.h)return;if(FS.busy){FS.again=true;return}if(FS.state!=="ready")return;
   clearTimeout(FS.timer);FS.timer=setTimeout(()=>folderSync(),450)
 }
 async function folderSync(choice,expected){
   if(!FS.h||FS.busy){if(FS.h)FS.again=true;return}
-  clearTimeout(FS.timer);FS.busy=true;renderMenu();
+  clearTimeout(FS.timer);FS.busy=true;renderMenu();refreshStorage();
   try{
     const job=async()=>{
       const remote=await folderRead(),local=folderSnapshot(),disk=remote.data;
       const signature=JSON.stringify([disk,remote.missing,remote.legacy]);
       if(expected&&(expected.signature!==signature||expected.phone!==local.data))choice=null;
-      if(choice==="read"&&!remote.partial&&disk!==null&&disk!=="{}"){
+      const diskData=JSON.parse(disk||"{}");
+      const autoRead=(FS.base!=null?local.data===FS.base:local.data==="{}")&&disk!==FS.base&&disk&&Object.keys(JSON.parse(FS.base||"{}")).every(k=>Object.prototype.hasOwnProperty.call(diskData,k))&&!document.hidden&&(!document.getElementById("sheet")||document.getElementById("localFolderStatus"))&&!chatBusy&&!chatDraft;
+      if((choice==="read"||(!choice&&autoRead))&&!remote.partial&&disk!==null&&disk!=="{}"){
         const result=applyBackup(JSON.stringify({app:"routine-os",v:1,data:JSON.parse(disk)}));
         if(result!=="ok"){folderStatus("review",result);return}
-        FS.base=disk;FS.split=!remote.legacy;await rememberLink();location.reload();return
+        FS.structured=!remote.legacy;FS.base=disk;FS.split=!remote.legacy;await rememberLink();location.reload();return
       }
       const safe=disk===local.data||(disk===FS.base&&(!disk||local.data!=="{}")&&!(FS.split&&disk===null));
       if(choice!=="write"&&(!safe||remote.partial)){
@@ -2311,8 +2331,8 @@ async function folderSync(choice,expected){
         toast("Folder sync paused. Open the menu to review.");return
       }
       if(remote.missing.length||disk!==local.data)await folderCommit(local,remote);
-      if(!FS.split||FS.base!==local.data){FS.split=true;FS.base=local.data;await rememberLink()}
-      localStorage.setItem("ros_sync",new Date().toISOString());folderStatus("ready",groups.length+" category files synced · "+hm(Date.now()));
+      if(!FS.structured||!FS.split||FS.base!==local.data){FS.structured=true;FS.split=true;FS.base=local.data;await rememberLink()}
+      localStorage.setItem("ros_sync",new Date().toISOString());folderStatus("ready",groups.length+" files synced · "+hm(Date.now()));
       if(folderSnapshot().data!==local.data)FS.again=true
     };
     if(navigator.locks)await navigator.locks.request("routine-os-folder",job);else await job()
@@ -2321,7 +2341,7 @@ async function folderSync(choice,expected){
     folderStatus(denied?"needperm":"error",denied?"Allow folder access again.":String(e.message).startsWith("Invalid file:")?e.message+". File left untouched.":"Sync failed. Check folder access and free space.");
     toast(FS.msg+" Phone data is still local.")
   }finally{
-    FS.busy=false;renderMenu();
+    FS.busy=false;renderMenu();refreshStorage();
     if(FS.again){FS.again=false;folderSoon()}
   }
 }
@@ -2329,7 +2349,7 @@ async function connectFolder(){
   if(typeof window.showDirectoryPicker!=="function"){folderStatus("none","Folder access unavailable. Open in updated Chrome or use Export and Import.");return}
   try{
     const h=await window.showDirectoryPicker({id:"routineos",mode:"readwrite"});
-    FS.h=h;FS.base=null;FS.split=false;FS.state="connecting";await rememberLink();await folderSync()
+    FS.h=h;FS.structured=false;localStorage.removeItem('ros_sync');FS.base=null;FS.split=false;FS.state="connecting";await rememberLink();await folderSync()
   }catch(e){if(e.name!=="AbortError")folderStatus("none","Access blocked. Choose a new subfolder in Documents using Chrome.")}
 }
 async function reconnectFolder(){
@@ -2344,13 +2364,35 @@ async function disconnectFolder(){
   FS.h=null;FS.base=null;FS.review=null;FS.temp=false;
   folderStatus("none","Disconnected. Files kept.")
 }
+function refreshStorage(){
+ const c=document.getElementById('localFolderStatus');if(!c)return;
+ c.innerHTML='';
+ const title=FS.busy?'Syncing…':({opening:'Checking access',ready:'Auto sync on',needperm:'Permission needed',review:'Review changes',error:'Sync paused',connecting:'Connecting'})[FS.state]||'On this device';
+ const hero=el('div','cpHero');hero.append(el('strong',0,title),el('small',0,FS.h?FS.h.name+' / Routine OS':'Choose a private folder for automatic sync'));
+ if(FS.h&&FS.temp)hero.append(el('small',0,'This connection lasts for this session only.'));
+ const last=localStorage.getItem('ros_sync');if(last&&FS.h)hero.append(el('small',0,'Last sync · '+new Date(last).toLocaleString()));
+ c.append(hero);folderMenu(c)
+}
+function localStorageMenu(){
+ closeMenu();sheet('Local Storage',(b,close)=>{
+ const c=el('div');c.id='localFolderStatus';b.append(c);refreshStorage();
+ const folder=el('details','rOptions');folder.append(el('summary',0,'Folder layout · 3 folders, 5 files'));
+ for(const dir of ['Daily','Library','Records']){
+ const row=el('div','block');row.append(el('b',0,dir));line(row,Object.values(layout).filter(x=>x[0]===dir).map(x=>x[1]).join(' · '));folder.append(row)
+ }
+ line(folder,'Includes chat and history. Photos, posters and PIN stay on this device. Older files remain untouched.');b.append(folder);
+ line(b,'Changes save to this browser first. Folder sync resumes when you open the app with access.');
+ const actions=el('div','cpFlex');b.append(actions);btn(actions,'Export data',()=>{close();exportData()});btn(actions,'Import data',()=>{close();importData()})
+ })
+}
 function folderMenu(c){
   if(FS.state==="opening"){mi(c,"Checking folder…","",null,true);return}
   if(!FS.h){
-    mi(c,"📁 Connect Folder",FS.msg||"Auto-save separate category files including chats and logs. Choose a private folder.",connectFolder);
+    if(!fsOK){line(c,"Folder access is unavailable here. Use Export and Import below.");return}
+    mi(c,"Choose folder",FS.msg||"Allow read and write access. Choose Always allow if offered.",connectFolder);
     return
   }
-  c.appendChild(el("div","mh","📁 "+FS.h.name+" · Category files"));
+
   c.appendChild(el("div","nmsg",(FS.busy?"Checking…":FS.msg)+(FS.temp?" · This session only":"")));
   if(FS.state==="review"){
     const snapshot=FS.review;
@@ -2361,20 +2403,21 @@ function folderMenu(c){
     }),FS.busy);
     if(!snapshot.partial&&snapshot.disk!==null&&snapshot.disk!=="{}")choose("read","Use folder data","Replace this phone’s Routine OS data with the folder copy.");
     choose("write","Use phone data","Replace category files with this phone’s data.")
-  }else if(FS.state==="needperm")mi(c,"Reconnect Folder","",reconnectFolder,FS.busy);
+  }else if(FS.state==="needperm")mi(c,"Allow access","",reconnectFolder,FS.busy);
   else mi(c,"Sync now","Check files and save local changes",()=>folderSync(),FS.busy);
-  mi(c,"Disconnect Folder","Keep both copies",disconnectFolder,FS.busy)
+  mi(c,"Disconnect","Keep both copies",()=>ask("Disconnect folder?","Automatic sync will stop. Both copies will be kept.",async()=>{await disconnectFolder();localStorageMenu()}),FS.busy)
 }
 FS.state="opening";
 window.addEventListener("load",async()=>{
   let link;
   try{link=await idbGet(folderKey)}catch(e){}
   if(!link||!link.dir){folderStatus("none","");return}
-  FS.h=link.dir;FS.base=link.base;FS.split=!!link.split;
+  FS.h=link.dir;FS.structured=!!link.structured;FS.base=link.base;FS.split=!!link.split;
   try{if(await FS.h.queryPermission(rw)==="granted")return folderSync()}catch(e){}
   folderStatus("needperm","Allow folder access again.")
 });
-document.addEventListener("visibilitychange",()=>{if(FS.state==="ready")folderSync()});
+document.addEventListener("visibilitychange",()=>{if(FS.state==="ready"||(!document.hidden&&FS.state==="error"))folderSync()});
+window.addEventListener("pageshow",e=>{if(e.persisted&&FS.state==="ready")folderSync()});
 window.addEventListener("pagehide",()=>{if(FS.state==="ready")folderSync()});
 function mi(parent,t,sub,fn,dis){var b=el("button","mi",t);if(sub)b.appendChild(el("small",0,sub));b.disabled=!!dis;b.onclick=fn;parent.appendChild(b);return b}
 function closeMenu(){
@@ -2421,7 +2464,7 @@ function renderMenu(){
  const previous=document.activeElement?.dataset?.route;
  c.innerHTML='';
  const header=el('div','sideHead'),mark=el('div','sideMark'),copy=el('div');
- mark.append(icon('mark'));copy.append(el('b',0,'Routine OS'),el('small',0,'My weekly routine · v2.9.1'));header.append(mark,copy);
+ mark.append(icon('mark'));copy.append(el('b',0,'Routine OS'),el('small',0,'My weekly routine · v3.0.0'));header.append(mark,copy);
  const close=btn(header,'',closeMenu,'');close.setAttribute('aria-label','Close menu');close.append(icon('close'));c.append(header);
  function item(key,title,fn){
  const a=mi(c,'','',fn||(()=>{closeMenu();goSec(key)}));a.dataset.route=key;
@@ -2432,8 +2475,8 @@ function renderMenu(){
  group('Plan & review');
  for(const [key,title] of [['builder','Routine builder'],['devotion','Prayer & Quran'],['calendar','Calendar & reports'],['stats','My stats']])item(key,title);
  const prayerLink=el('a','mi');prayerLink.href='https://l-g-abbas-17.github.io/islamicApp/';prayerLink.target='_blank';prayerLink.rel='noopener noreferrer';prayerLink.style.textDecoration='none';prayerLink.append(icon('p_fajr'),el('span',0,'Prayer Time App ↗'));c.append(prayerLink);
- group('Settings & data');item('prefs','Settings');item('export','Export data',exportData);item('import','Import data',importData);
- const folder=el('div','sideFolder');c.append(folder);folderMenu(folder);
+ group('Settings & data');item('prefs','Settings');item('storage','Local Storage',localStorageMenu);
+ const storage=c.querySelector('[data-route="storage"]');if(['error','review','needperm'].includes(FS.state))storage.append(el('small',0,' · Check sync'));
  if(previous)c.querySelector('[data-route="'+previous+'"]')?.focus({preventScroll:true})
 }
 
@@ -3423,12 +3466,11 @@ function settings(root){
  const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');sv('ros_pin',{salt,value:await verifier(p.value,salt)});close();redraw()},'sbtn')}));
 
  const chat=cpSection(root,'Local data');line(chat,'Your entries stay in this browser. Exports and connected folders can contain private records. Choose a private destination.');
- btn(chat,'Open backup menu',openMenu);return
+ btn(chat,'Local Storage',localStorageMenu);return
  }
  const backup=cpSection(root,'Backup & restore'),copy=flag(backup,'Daily local backup',prefs.backup!==false);
  copy.onchange=()=>{prefs.backup=copy.checked;savePref();dailyCopy();hero.lastChild.textContent=(prefs.theme||'System')+' theme · PIN '+(ld('ros_pin',null)?'on':'off')+' · Daily copies '+(copy.checked?'on':'off')};
- const actions=el('div','cpFlex');backup.append(actions);btn(actions,'Export data',exportData,'sbtn');btn(actions,'Import data',importData);
- btn(backup,FS.h?'Manage folder':'Connect folder',openMenu);
+ btn(backup,'Local Storage',localStorageMenu,'sbtn');
  const backups=panel(root,'Daily copies');line(backups,'Last seven active days in this browser. Photos and PIN excluded.');
  ld('copy_dates',[]).forEach(day=>btn(backups,day,()=>ask('Restore '+day+'?','Replace current records with this local snapshot.',async()=>{let result=applyBackup(await idbGet('day_'+day));if(result==='ok')location.reload();else toast(result)})));
  if(localStorage.getItem('ros_sync'))line(backups,'Last folder sync · '+new Date(localStorage.getItem('ros_sync')).toLocaleString());const data=panel(root,'Storage by category'),snapshot=JSON.parse(makeBackup()).data;line(data,'JSON sizes only. Use a Routine OS category file to restore one section.');
@@ -3436,7 +3478,7 @@ function settings(root){
  btn(r,'Export',()=>saveLocalJSON(categoryName(g),text));btn(r,'Import',()=>{
  const i=el('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{
  const o=JSON.parse(await i.files[0].text());if(o.app!=='routine-os'||o.v!==2||o.category!==g||!o.data||Array.isArray(o.data)||typeof o.data!=='object'||!Object.keys(o.data).length||Object.keys(o.data).some(k=>!categories[g].includes(k)))throw Error();
- ask('Replace '+g+'?','Other categories will be kept.',()=>{let now=JSON.parse(makeBackup());categories[g].forEach(k=>delete now.data[k]);Object.assign(now.data,o.data);let result=applyBackup(JSON.stringify(now));if(result==='ok')location.reload();else toast(result)})
+ ask('Replace '+g+'?','Other categories will be kept.',()=>{let now=JSON.parse(makeBackup());(i.files[0].name==='routine-routine.json'&&g==='routine'?oldCategories.routine:categories[g]).forEach(k=>delete now.data[k]);Object.assign(now.data,o.data);let result=applyBackup(JSON.stringify(now));if(result==='ok')location.reload();else toast(result)})
  }catch(e){toast('Choose a valid '+g+' file.')}};i.click()
  })}
 
