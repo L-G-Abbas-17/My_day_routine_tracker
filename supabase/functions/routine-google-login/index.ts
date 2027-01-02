@@ -1,8 +1,7 @@
 import {createRemoteJWKSet,jwtVerify} from 'npm:jose@6.1.3';
 const keys=createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
-const origin='https://l-g-abbas-17.github.io';
+const origins=new Set(['https://l-g-abbas-17.github.io','https://routine-os-abbas17.onrender.com']);
 const audience='127668784130-m4fon2nf1k56o6t2t1vqgtmam5ql0fgu.apps.googleusercontent.com';
-const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'apikey,content-type','Access-Control-Allow-Methods':'OPTIONS, POST','Cache-Control':'no-store','Vary':'Origin'};
 async function identity(token:string){
  // The new Google button returns an ID token. Keep 4.1 clients working during rollout.
  if(token.startsWith('eyJ')&&token.split('.').length===3){
@@ -21,8 +20,10 @@ async function identity(token:string){
  return (info.sub??info.user_id)===user.sub?user:null
 }
 Deno.serve(async req=>{
+ const origin=req.headers.get('origin');
+ if(!origin||!origins.has(origin))return Response.json({error:'origin'},{status:403,headers:{'Vary':'Origin','Cache-Control':'no-store'}});
+ const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'apikey,content-type','Access-Control-Allow-Methods':'OPTIONS, POST','Cache-Control':'no-store','Vary':'Origin'};
  const fail=(error:string,status=401)=>Response.json({error},{status,headers:cors});
- if(req.headers.get('origin')!==origin)return fail('origin',403);
  if(req.method==='OPTIONS')return new Response(null,{headers:cors});
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json')||Number(req.headers.get('content-length'))>8192)return fail('request',400);
  let stage='google';
