@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: routine-os-abbas17
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: mkdir -p dist && cp routine-os/index.html routine-os/sw.js routine-os/manifest.webmanifest routine-os/icon-192.png routine-os/icon-512.png dist/
+    staticPublishPath: ./dist
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
